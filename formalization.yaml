@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A160324 Conjectures 1, 2, and 4 in Lean 4 (v3.1)"
+  description: >-
+    Zero-sorry, zero-native_decide Lean 4.36.0 formalization establishing unconditional
+    polynomial, super-polynomial, positive-density, and unbounded results for Zhi-Wei Sun's
+    OEIS A160324 Conjectures 1, 2, and 4, matching google-deepmind/formal-conjectures
+    verbatim. Includes from-scratch Ankeny (1957) proofs of two of the three congruence
+    classes of Legendre's three-square theorem (N = 3 mod 8 giving Gauss's Eureka theorem,
+    and 2M for all odd M), unconditional positive asymptotic density (~0.1216%) for Sun's
+    Conjecture 1 via orthogonal sphere rotations verified by pure kernel decide
+    (2401*k + 400 and 1225*k + 204), Conjecture 4 beyond the quadratic regime
+    (n <= m*(m + 2) for all m > 2) with forced square divisors (m >= d^2 + 2), and a
+    polygonal buffer-squaring engine proving Conjecture 2 in the cubic (m^3/4), quintic
+    (m^5/32), and arbitrary degree-doubling tower Omega(m^(2^t + 1)) regimes (reaching
+    quasi-exponential height exp(Omega(sqrt(m) log m)) when t ~ sqrt(m)/16). Unrestricted
+    Conjectures 1, 2, and 4 remain open.
+  authors:
+    - "Jeff Yong Kah Fai (杨家辉)"
+  responsible_maintainers:
+    - "Jeff Yong Kah Fai (@yongkahfai)"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11P05"
+    - "11E25"
+    - "11D09"
+    - "68V20"
+
+sources:
+  - title: "OEIS A160324: Number of ways to express n as sum of square, pentagonal, and hexagonal numbers"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "https://oeis.org/A160324"
+    type: "web post"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Source of the open Conjectures 1, 2, and 4; this formalization proves unconditional bounded, positive-density, and unbounded partial results."
+  - title: "Sums of three squares"
+    authors:
+      - "N. C. Ankeny"
+    id: "Proc. Amer. Math. Soc. 8 (1957), 316-319"
+    type: "article"
+    relationship: "adapts"
+    note: "Geometry-of-numbers proof adapted for GaussEureka.sum_three_squares_of_mod_eight_eq_three and OeisA160324.sum_three_squares_of_two_mul_odd."
+  - title: "Formalizing OEIS A160324 Conjectures 1, 2, and 4 in Lean 4: From Gauss's Eureka Theorem to Positive-Density Progressions and a Super-Polynomial Degree Tower (v3.1)"
+    authors:
+      - "Jeff Yong Kah Fai (杨家辉)"
+    id: "https://github.com/yongkahfai/Conjecture-A160324"
+    type: "original-proof"
+    location: "docs/WHITEPAPER_A160324_BILINGUAL.pdf"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/OEIS/160324.lean"
+    relationship: "builds-on"
+    note: "Exact definitions polygonalNumber, pentagonal, hexagonal, and a match upstream FormalConjectures.OEIS.«160324»."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+      tool_setup: "Lean 4 v4.36.0 + Mathlib v4.36.0 + Google Colab (Python/Numba numerical reconnaissance and XeLaTeX compilation)"
+      prompting_notes: "Human-directed multi-phase mathematical formalization with strict -DwarningAsError=true, zero sorry/native_decide, and #print axioms gates."
+  notes: "All theorem statements and proof scripts were mechanically kernel-checked in Lean 4 v4.36.0; numerical sieves used solely for reconnaissance and independent certificate checks."
+
+status:
+  scope: >-
+    Unconditional partial results for OEIS A160324 Conjectures 1, 2, and 4, plus two of the
+    three congruence classes of Legendre's three-square theorem from scratch. Full unrestricted
+    Conjectures 1, 2, and 4 remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "GaussEureka.sum_three_squares_of_mod_eight_eq_three"
+      file: "proofs/GaussEureka.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GaussEureka.gauss_eureka"
+      file: "proofs/GaussEureka.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.sum_three_squares_of_two_mul_odd"
+      file: "proofs/OeisA160324_SquareDivisors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture4_beyond_quadratic"
+      file: "proofs/OeisA160324_SuperQuadratic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.exists_remainder_dvd_sq"
+      file: "proofs/OeisA160324_SquareDivisors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture2_cubic"
+      file: "proofs/OeisA160324_SuperQuadratic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture2_quintic"
+      file: "proofs/OeisA160324_SquareDivisors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture2_degree_tower"
+      file: "proofs/OeisA160324_SquareDivisors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture1_pos_density_49"
+      file: "proofs/OeisA160324_SquareDivisors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture1_pos_density_35"
+      file: "proofs/OeisA160324_SquareDivisors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Jeff Yong Kah Fai (@yongkahfai)"
+  notes: "Verified via scripts/verify_lean.ps1 (-DwarningAsError=true, 52 audited theorems), lake comparator, and exact Python witness/certificate checks (pytest scripts/verify_witnesses.py: 5 passed)."

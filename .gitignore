@@ -7,9 +7,13 @@ __pycache__/
 # Upstream formal-conjectures clone (reproduce via README instructions)
 formal-conjectures/
 
-# Lean compiled artifacts
+# Lean compiled artifacts & Lake build directory
+.lake/
 proofs/.olean/
 *.olean
+
+# Private local email drafts
+docs/Email_Draft_*.docx
 
 # OS metadata
 .DS_Store
