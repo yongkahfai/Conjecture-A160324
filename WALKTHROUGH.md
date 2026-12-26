@@ -1,45 +1,48 @@
-# Walkthrough: OEIS A160324 Conjecture 4 & Conjecture 2 (Target 1)
+# Walkthrough: OEIS A160324 Conjecture 4 & Conjecture 2 (`v2.0`, Phases 1–3)
 
-This walkthrough summarizes the completed Lean 4 formalizations, strict verification suite, exact Python witness checks, and live Google Colab sieve runs for **`OeisA160324.conjecture4`** (and its corollary `conjecture2`).
+**Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`)  
+**Repository:** <https://github.com/yongkahfai/Conjecture-A160324>
 
-For the full bilingual (English / 简体中文) formal-mathematics paper, see:
+For the full bilingual (English / 简体中文) formal-mathematics paper (`v2.0`), see:
+- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
 - [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md)
 - [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex)
-- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
 
 > **Exact Scope & Honesty Statement**
-> - **Formally proved (zero `sorry`, zero `native_decide`, standard Lean axioms only):**
->   1. **Gauss's Eureka Theorem** from scratch in Lean 4 (Ankeny 1957 geometry-of-numbers proof; **not** in Mathlib4 `v4.36.0` or `v4.38.0-rc2`).
->   2. The **complete quadratic regime** `∀ m > 2, ∀ n ≤ m * (m + 1)` for both **`OeisA160324.conjecture4`** and **`OeisA160324.conjecture2`**.
-> - **Still open in mathematics:** The unrestricted conjecture (`∀ m > 2, ∀ n : ℕ`, i.e., `n > m * (m + 1)` — including `m = 3` for large squarefree `6n + 1`) remains an open research problem.
+> - **Formally proved (zero `sorry`, zero `native_decide`, standard Lean axioms only, 34 audited theorems across 3,105 lines):**
+>   1. **Gauss's Eureka Theorem** from scratch in Lean 4 (Ankeny 1957; absent from Mathlib4 `v4.36.0` / `v4.38.0-rc2`).
+>   2. **Phase 2 Quadratic Regime:** `∀ m > 2, ∀ n ≤ m * (m + 1)` for both `conjecture4` and `conjecture2`.
+>   3. **Phase 3 (`v2.0`) Extensions:**
+>      - Exact 6-permutation adjacent-spread covering (`canonical_covers_of_six_perm`, spread up to `2 * (m - 2)`).
+>      - Mod-3 triangular splitting (`tri_split_mod3`, `gauss_eureka_nonskew`) and **`conjecture4_beyond_quadratic`** (`∀ m > 2, ∀ n ≤ m * (m + 2)`).
+>      - Tightened `r ≤ m - 4` overlap (`eureka_step_overlap_tight`) & interval `[2m + 3, m * (m - 1)]` (`m ≥ 5`).
+>      - Unconditional **cubic `Ω(m³)` regime for `conjecture2`** (`conjecture2_cubic_exact` and `conjecture2_cubic`: `∀ m ≥ 12, ∀ n ≤ m ^ 3 / 4`).
+>      - Explicit **unbounded (`n → ∞`) infinite families** for both conjectures plus three exact zero-remainder `m = 3` families (`9k^2 + 1`, `3k^2 - k`, `9 * tri k + 3k`).
+> - **Still open in mathematics:** Unrestricted `conjecture4` (`n > m * (m + 2)`), unrestricted `conjecture2` (`n > m^3 / 4`), and `m = 3` for large squarefree `6n + 1`.
 
 ---
 
-## 1. Repository Layout & Upstream Target
+## 1. Zero-Regression Baseline & Upstream Target
 
-- **Project guardrails:** [GEMINI.md](GEMINI.md)
-- **Upstream target:** `FormalConjectures.OEIS.«160324»` from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (tested at commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`, pinned to `leanprover/lean4:v4.36.0`, 9,117/9,117 Mathlib4 cache files)
-  ```lean
-  def polygonalNumber (k x : ℕ) : ℕ :=
-    (k - 2) * (x * (x - 1) / 2) + x
-
-  theorem conjecture4 (m : ℕ) (hm : 2 < m) (n : ℕ) :
-      ∃ x1 x2 x3 r : ℕ, r ≤ m - 3 ∧
-        n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3 + r
-  ```
+- **Upstream target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`, Lean `v4.36.0`, 9,117/9,117 Mathlib4 cache files).
+- **Phase 1–2 `.lean` modules (100% untouched, verified via `git diff`):**
+  - [proofs/GaussEureka.lean](proofs/GaussEureka.lean) (1,006 lines)
+  - [proofs/OeisA160324_Target1.lean](proofs/OeisA160324_Target1.lean) (351 lines)
+  - [proofs/OeisA160324_Quadratic.lean](proofs/OeisA160324_Quadratic.lean) (637 lines)
+- **Phase 3 `.lean` module:**
+  - [proofs/OeisA160324_SuperQuadratic.lean](proofs/OeisA160324_SuperQuadratic.lean) (1,111 lines)
 
 ---
 
-## 2. Lean 4 Formalizations & `#print axioms` Audit
+## 2. Lean 4 Verification (`scripts/verify_lean.ps1`) & 34-Theorem `#print axioms` Audit
 
-All three modules are compiled and audited by [scripts/verify_lean.ps1](scripts/verify_lean.ps1) with [scripts/check_axioms.lean](scripts/check_axioms.lean):
-- [proofs/GaussEureka.lean](proofs/GaussEureka.lean) (1,006 lines) — from-scratch Ankeny (1957) proof of `sum_three_squares_of_mod_eight_eq_three` and `gauss_eureka`.
-- [proofs/OeisA160324_Target1.lean](proofs/OeisA160324_Target1.lean) (351 lines) — algebraic decompositions, covering lemmas, sharp `n ≤ 2 * m` bound, kernel-decided base cases (`m = 3, 4`, `n ≤ 40`), and `conjecture4 → conjecture2` implication.
-- [proofs/OeisA160324_Quadratic.lean](proofs/OeisA160324_Quadratic.lean) (637 lines) — canonical Eureka ordering, permutation + `0 ↔ 1` flip window stitching, polynomial `Q → Q + 1` overlap inequality (`eureka_step_overlap`), `[0, 3m + 3]` bridge, and headline theorems `conjecture4_quadratic` and `conjecture2_quadratic`.
+Run: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify_lean.ps1` → **`ALL LEAN CHECKS PASSED.`**
+- `[1/4]` Comment-stripped forbidden-token scan across all 4 modules: **OK: none found.**
+- `[2/4]` `lake build FormalConjectures.OEIS.«160324»`: **18,863 jobs succeeded.**
+- `[3/4]` Compile all 4 modules with `-DwarningAsError=true` to `proofs/.olean/*.olean`: **zero errors, zero warnings.**
+- `[4/4]` `#print axioms` audit via [scripts/check_axioms.lean](scripts/check_axioms.lean): **all 34 theorems use standard axioms only.**
 
-### Complete `#print axioms` Audit (19 Theorems)
-
-| Module | Theorem / Lemma | Axioms Used |
+| Module | Theorem / Lemma | Axioms |
 | :--- | :--- | :--- |
 | `GaussEureka` | `sum_three_squares_of_mod_eight_eq_three` | `[propext, Classical.choice, Quot.sound]` |
 | `GaussEureka` | `gauss_eureka` | `[propext, Classical.choice, Quot.sound]` |
@@ -58,59 +61,43 @@ All three modules are compiled and audited by [scripts/verify_lean.ps1](scripts/
 | `OeisA160324_Quadratic` | `gauss_eureka_canonical` | `[propext, Classical.choice, Quot.sound]` |
 | `OeisA160324_Quadratic` | `eureka_step_overlap` | `[propext, Classical.choice, Quot.sound]` |
 | `OeisA160324_Quadratic` | `conjecture4_le_three_mul_add_three` | `[propext, Quot.sound]` |
-| `OeisA160324_Quadratic` | **`conjecture4_quadratic`** (`∀ m > 2, ∀ n ≤ m * (m + 1)`) | `[propext, Classical.choice, Quot.sound]` |
-| `OeisA160324_Quadratic` | **`conjecture2_quadratic`** (`∀ m > 2, ∀ n ≤ m * (m + 1)`) | `[propext, Classical.choice, Quot.sound]` |
-
-### Strict Verification Output (`scripts/verify_lean.ps1`)
-- `[1/4]` Comment-stripped forbidden token scan (`sorry`, `admit`, `native_decide`, `decide +native`, `axiom`): **OK: none found across all 3 modules.**
-- `[2/4]` `lake build FormalConjectures.OEIS.«160324»`: **Build completed successfully (18863 jobs).**
-- `[3/4]` Compile all 3 modules with `-DwarningAsError=true` to `proofs/.olean/*.olean`: **OK: all 3 modules compiled with zero errors and zero warnings.**
-- `[4/4]` `#print axioms` audit via `check_axioms.lean`: **OK: axioms audit passed (only standard axioms or none).**
-- Final result: **`ALL LEAN CHECKS PASSED.`**
+| `OeisA160324_Quadratic` | `conjecture4_quadratic` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_Quadratic` | `conjecture2_quadratic` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `canonical_covers_of_six_perm` | `[propext, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `tri_split_mod3` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `gauss_eureka_nonskew` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | **`conjecture4_beyond_quadratic`** (`n ≤ m * (m + 2)`) | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `eureka_step_overlap_tight` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture4_tight_interval` (`r ≤ m - 4`) | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture2_cubic_exact` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | **`conjecture2_cubic`** (`∀ m ≥ 12, n ≤ m ^ 3 / 4`) | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture4_infinite_bands` | `[propext, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture2_infinite_bands` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture4_unbounded` | `[propext, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture2_unbounded` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture4_m3_nine_mul_sq_add_one` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture4_m3_three_mul_sq_sub` | `[propext, Classical.choice, Quot.sound]` |
+| `OeisA160324_SuperQuadratic` | `conjecture4_m3_diagonal` | `[propext, Quot.sound]` |
 
 ---
 
-## 3. Exact Local Witness Verification (`pytest`)
+## 3. Exact Python Verification (`pytest`)
 
-- Sieve script: [colab_jobs/sieve_window_coverage.py](colab_jobs/sieve_window_coverage.py)
-- Exact Python `int` verifier: [scripts/verify_witnesses.py](scripts/verify_witnesses.py)
-- Smoke certificates: [certificates/bounded_witnesses_smoke.json](certificates/bounded_witnesses_smoke.json) (484 witnesses), [certificates/window_coverage_summary.json](certificates/window_coverage_summary.json)
-- Command: `pytest -v scripts/verify_witnesses.py` -> **`3 passed in 0.12s`**
+- [scripts/verify_witnesses.py](scripts/verify_witnesses.py) → **`4 passed in 0.13s`**
+  - `bounded_witnesses_smoke.json` (484 exact witnesses)
+  - `window_coverage_summary.json` schema
+  - `colab_superquadratic_recon.json` schema & exact witness checks (`7,140` triples / `0` violations)
 
 ---
 
-## 4. Live Google Colab Verification
+## 4. Google Colab Verification Runs
 
-Runtime: Python `3.13.18`, Linux x86_64, 2 CPUs, Numba `0.64.0`, PyTorch `2.14.1+cpu`.
-
-### A. Deep Verification Run — 27,000,017 `(m, n)` Pairs Checked, 0 Counterexamples
-Saved in [certificates/colab_deep_verification.json](certificates/colab_deep_verification.json) (4.16s total):
-
-| `m` | Check Limit `n` | Counterexample | Min Ways (`n ≥ 0`) | Min Ways (`n ≥ 100`) | `arg min` (`n ≥ 100`) | `Raw0` (`r = 0` gaps) | Time (s) |
-| ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |
-| 3 | 2,000,000 | NONE | 1 | 2 | 111 | 0 | 0.890 |
-| 4 | 2,000,000 | NONE | 1 | 2 | 129 | 7 | 0.615 |
-| 5 | 2,000,000 | NONE | 1 | 2 | 145 | 18 | 0.481 |
-| 6 | 2,000,000 | NONE | 1 | 4 | 126 | 33 | 0.422 |
-| 7 | 2,000,000 | NONE | 1 | 5 | 104 | 75 | 0.355 |
-| 8 | 2,000,000 | NONE | 1 | 4 | 278 | 119 | 0.285 |
-| 9 | 2,000,000 | NONE | 1 | 4 | 104 | 179 | 0.264 |
-| 10 | 2,000,000 | NONE | 1 | 5 | 125 | 253 | 0.254 |
-| 12 | 2,000,000 | NONE | 1 | 2 | 107 | 594 | 0.215 |
-| 15 | 2,000,000 | NONE | 1 | 2 | 131 | 1,049 | 0.183 |
-| 20 | 1,000,000 | NONE | 1 | 2 | 106 | 2,719 | 0.049 |
-| 25 | 1,000,000 | NONE | 1 | 2 | 131 | 5,823 | 0.042 |
-| 30 | 1,000,000 | NONE | 1 | 2 | 156 | 10,412 | 0.035 |
-| 40 | 1,000,000 | NONE | 1 | 2 | 206 | 25,866 | 0.026 |
-| 50 | 1,000,000 | NONE | 1 | 1 | 102 | 48,065 | 0.021 |
-| 75 | 1,000,000 | NONE | 1 | 1 | 152 | 145,900 | 0.014 |
-| 100 | 1,000,000 | NONE | 1 | 1 | 100 | 258,854 | 0.011 |
-
-### B. Patch v1.1 Ordered Triangular Coverage Run
-Saved in [certificates/window_coverage_summary_colab.json](certificates/window_coverage_summary_colab.json) (1.63s total):
-- For every tested `m ∈ {3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 30, 50}`, strict ordering `x1 ≥ x2 ≥ x3` hits `N_tri(m) = 2m + 1`, matching our sharp Lean theorem `conjecture4_le_two_mul`.
-- Allowing permutations + `0 ↔ 1` flips closes all intermediate gaps in the quadratic regime (`n ≤ m * (m + 1)`), formally proved in `proofs/OeisA160324_Quadratic.lean`.
-- At `m = 100`, all **258,854** gaps present without remainders (`r = 0`) are eliminated completely by `r ∈ [0, 97]`.
+1. **Deep Sieve (`certificates/colab_deep_verification.json`, 4.16 s):** **27,000,017** `(m, n)` pairs across `m ∈ [3..100]`, **0 counterexamples** (`Raw0 = 258,854` at `m = 100` closed by `r ∈ [0, 97]`).
+2. **Ordered Coverage (`certificates/window_coverage_summary_colab.json`, 1.63 s):** `N_tri(m) = 2m + 1` for every tested `m ∈ [3..50]`.
+3. **Phase 3 Reconnaissance (`certificates/colab_superquadratic_recon.json`, 1.693 s):**
+   - Exact 6-permutation criterion verified across **`7,140`** canonical triples with **`0`** violations.
+   - Multi-layer union fully covered for all 17 tested `m ∈ [4..120]`.
+   - Isolated gap diagnostics: `(m=4, Q=33)` missed values (e.g., `134, 137..140`) are covered by neighboring-`Q` witnesses such as `[4,134,3,6,5,1]` and `[4,138,0,8,3,0]`; `(m=6, Q=8)` unique rep `[4,2,2]` misses `{55, 60}`, covered by `[6,55,0,2,4,1]` (`Q=7`) and `[6,60,3,4,0,2]` (`Q=9`).
 
 ---
 
