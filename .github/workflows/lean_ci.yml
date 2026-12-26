@@ -1,0 +1,114 @@
+name: Lean 4 Proof Suite & Certificate CI
+
+on:
+  push:
+    branches: [main, phase5-v4]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" default "$(cat lean-toolchain)"
+
+      - name: Fetch prebuilt Mathlib cache
+        run: lake exe cache get
+
+      - name: Comment-stripped forbidden token audit
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          files = [
+              "proofs/GaussEureka.lean",
+              "proofs/OeisA160324_Target1.lean",
+              "proofs/OeisA160324_Quadratic.lean",
+              "proofs/OeisA160324_SuperQuadratic.lean",
+              "proofs/OeisA160324_SquareDivisors.lean",
+              "proofs/LegendreThreeSquares.lean",
+              "proofs/OeisA160324_MultiLayer.lean",
+              "artifacts/SumThreeSquares_MathlibPR.lean",
+          ]
+          def strip_comments(text: str) -> str:
+              out = []
+              i, n, depth = 0, len(text), 0
+              while i < n:
+                  if depth == 0 and i + 1 < n and text[i:i+2] == "--":
+                      while i < n and text[i] != "\n":
+                          i += 1
+                      continue
+                  if i + 1 < n and text[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                      continue
+                  if depth > 0 and i + 1 < n and text[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                      continue
+                  if depth == 0:
+                      out.append(text[i])
+                  elif text[i] == "\n":
+                      out.append("\n")
+                  i += 1
+              return "".join(out)
+          pat = re.compile(r"\b(sorry|admit|native_decide|axiom)\b|\bdecide\s*\+native\b")
+          bad = []
+          for f in files:
+              p = pathlib.Path(f)
+              if not p.exists():
+                  bad.append(f"MISSING: {f}")
+                  continue
+              for ln, line in enumerate(strip_comments(p.read_text(encoding="utf-8")).splitlines(), 1):
+                  if pat.search(line):
+                      bad.append(f"{f}:{ln}: {line}")
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: {len(files)} files clean of forbidden tokens.")
+          PY
+
+      - name: Build all proof libraries, Challenge, and Solution
+        run: >-
+          lake build
+          GaussEureka
+          OeisA160324_Target1
+          OeisA160324_Quadratic
+          OeisA160324_SuperQuadratic
+          OeisA160324_SquareDivisors
+          LegendreThreeSquares
+          OeisA160324_MultiLayer
+          Challenge
+          Solution
+
+      - name: Verify standalone Mathlib4 PR artifact (-DwarningAsError=true)
+        run: lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
+
+      - name: Strict warning-as-error compile on Phase 5 modules
+        run: |
+          lake env lean -DwarningAsError=true proofs/LegendreThreeSquares.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_MultiLayer.lean
+
+      - name: Run #print axioms audit
+        run: |
+          lake env lean scripts/check_axioms.lean | tee axioms.log
+          if grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' axioms.log; then
+            echo "ERROR: non-standard axiom detected!" >&2
+            exit 1
+          fi
+          echo "OK: all audited theorems use standard Lean axioms only."
+
+      - name: Set up Python and run exact certificate verifier
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - run: pytest -v scripts/verify_witnesses.py

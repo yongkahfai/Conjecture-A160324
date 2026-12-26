@@ -5,9 +5,11 @@ public import OeisA160324_Target1
 public import OeisA160324_Quadratic
 public import OeisA160324_SuperQuadratic
 public import OeisA160324_SquareDivisors
+public import LegendreThreeSquares
+public import OeisA160324_MultiLayer
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–4, 52 Theorems)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–5, All 7 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -66,3 +68,32 @@ public import OeisA160324_SquareDivisors
 #print axioms OeisA160324.conjecture1_of_conjecture4At_three
 #print axioms OeisA160324.conjecture1_pos_density_49
 #print axioms OeisA160324.conjecture1_pos_density_35
+
+#print axioms LegendreThreeSquares.sum_three_squares_of_mod_eight_eq_one_or_five
+#print axioms LegendreThreeSquares.not_sum_three_squares_of_four_pow_mul_eight_add_seven
+#print axioms LegendreThreeSquares.legendre_sum_three_squares_int_iff
+#print axioms LegendreThreeSquares.legendre_sum_three_squares_iff
+
+#print axioms OeisA160324.rot3_tri_balance
+#print axioms OeisA160324.skew_layer_bridged_by_neighbors
+#print axioms OeisA160324.conjecture4_beyond_quadratic_v4
+#print axioms OeisA160324.conjecture2_cubic_sharpened
+#print axioms OeisA160324.conjecture2_degree_tower_sharpened
+#print axioms OeisA160324.conjecture4_of_rotation_cover_0split
+#print axioms OeisA160324.conjecture4_of_rotation_cover_2split
+#print axioms OeisA160324.conjecture1_of_rotation_cover_0split
+#print axioms OeisA160324.conjecture1_of_rotation_cover_2split
+#print axioms OeisA160324.conjecture4_m3_pos_density_31
+#print axioms OeisA160324.conjecture4_m3_pos_density_43
+#print axioms OeisA160324.conjecture4_m3_pos_density_53
+#print axioms OeisA160324.conjecture4_m3_pos_density_55
+#print axioms OeisA160324.conjecture2_m3_pos_density_31
+#print axioms OeisA160324.conjecture2_m3_pos_density_43
+#print axioms OeisA160324.conjecture2_m3_pos_density_53
+#print axioms OeisA160324.conjecture2_m3_pos_density_55
+#print axioms OeisA160324.conjecture1_pos_density_31
+#print axioms OeisA160324.conjecture1_pos_density_43
+#print axioms OeisA160324.conjecture1_pos_density_53
+#print axioms OeisA160324.conjecture1_pos_density_55
+#print axioms OeisA160324.conjecture1_of_dvd_union_phase5
+#print axioms OeisA160324.conjecture1_union_density_gt_quarter_percent
