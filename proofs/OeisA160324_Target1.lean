@@ -1,4 +1,6 @@
-import FormalConjectures.OEIS.«160324»
+module
+
+public import FormalConjectures.OEIS.«160324»
 
 /-!
 # OEIS A160324 Conjecture 4 (Target 1) — Algebraic Reductions & Certified Bounds
@@ -11,6 +13,8 @@ Zero-gap Lean 4 formalizations supporting the attack on `OeisA160324.conjecture4
 - Kernel-checked finite certificates `conjecture4_m3_le_40` and `conjecture4_m4_le_40`.
 - Patch v1.1 implication `conjecture2At_of_conjecture4At` (`conjecture4 → conjecture2`) and corollaries.
 -/
+
+@[expose] public section
 
 namespace OeisA160324
 

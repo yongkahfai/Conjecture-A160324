@@ -1,7 +1,9 @@
-import FormalConjectures.OEIS.«160324»
-import OeisA160324_Target1
-import GaussEureka
-import OeisA160324_Quadratic
+module
+
+public import FormalConjectures.OEIS.«160324»
+public import OeisA160324_Target1
+public import GaussEureka
+public import OeisA160324_Quadratic
 
 /-!
 # OEIS A160324 Phase 3 — 6-Permutation Covering, Cubic `conjecture2`, & Unbounded Families
@@ -23,6 +25,8 @@ zero `native_decide`, standard Lean axioms only):
 5. Explicit unbounded (`n → ∞`) infinite families for both `conjecture4` and `conjecture2`,
    plus three exact quadratic infinite families for the zero-remainder `m = 3` case.
 -/
+
+@[expose] public section
 
 namespace OeisA160324
 
