@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.85cm,top=1.95cm,bottom=1.95cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{xeCJK}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!60!black,citecolor=blue!55!black]{hyperref}
+
+% Cross-platform CJK font fallback (Linux Colab / Windows / TeX Live)
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{
+  \IfFontExistsTF{Noto Serif SC}{
+    \setCJKmainfont{Noto Serif SC}
+  }{
+    \IfFontExistsTF{FandolSong}{
+      \setCJKmainfont{FandolSong}
+    }{
+      \IfFontExistsTF{SimSun}{
+        \setCJKmainfont{SimSun}
+      }{}
+    }
+  }
+}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans CJK SC}
+}{
+  \IfFontExistsTF{Noto Sans SC}{
+    \setCJKsansfont{Noto Sans SC}
+    \setCJKmonofont{Noto Sans SC}
+  }{
+    \IfFontExistsTF{FandolHei}{
+      \setCJKsansfont{FandolHei}
+      \setCJKmonofont{FandolHei}
+    }{}
+  }
+}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Clean callout box without needing tcolorbox (uses lrbox for balanced braces)
+\newsavebox{\scopeboxsave}
+\newenvironment{scopebox}[1]{%
+  \par\medskip
+  \begin{lrbox}{\scopeboxsave}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+  \vspace{0.3em}\textbf{#1}\par\vspace{0.25em}%
+}{%
+  \vspace{0.3em}%
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\fcolorbox{blue!45!black}{blue!4!white}{\usebox{\scopeboxsave}}%
+  \par\medskip
+}
+
+% Lean 4 listing style with Unicode math literals
+\lstdefinelanguage{Lean4}{
+  keywords={def,theorem,lemma,example,by,let,have,show,from,fun,if,then,else,match,with,import,namespace,end,open,private,forall,exists,Prop,Type,Bool,true,false,decide,omega,ring,simp,rw,exact,apply,refine,obtain,rcases,induction,cases,intro,calc,linarith,nlinarith,subst},
+  sensitive=true,
+  comment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  string=[b]"
+}
+\lstset{
+  language=Lean4,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!65!black}\bfseries,
+  commentstyle=\color{gray!75!black}\itshape,
+  backgroundcolor=\color{gray!6!white},
+  frame=single,
+  rulecolor=\color{gray!35!white},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  mathescape=true,
+  aboveskip=0.6em,
+  belowskip=0.6em
+}
+
+% Running headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{OEIS A160324: Quadratic Regime in Lean 4}}
+\fancyhead[R]{\small\textit{EN / 简体中文}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\textbf{Formalizing the Quadratic Regime of OEIS A160324 Conjectures 4 and 2 in Lean 4\\--- With a From-Scratch Proof of Gauss's Eureka Theorem}\\[0.5em]
+\Large OEIS A160324 猜想 4 与猜想 2 二次区间的 Lean 4 形式化证明\\--- 附高斯尤里卡定理的从零形式化}
+
+\author{\texttt{yongkahfai}\\[0.3em]
+\small Repository: \url{https://github.com/yongkahfai/Conjecture-A160324}\\
+\small Upstream Target: \texttt{FormalConjectures.OEIS.\guillemotleft 160324\guillemotright} (Lean \texttt{v4.36.0}, commit \texttt{685248b9})}
+
+\date{December 26, 2026}
+
+\begin{document}
+\sloppy
+\emergencystretch=2em
+\maketitle
+
+\begin{abstract}
+\textbf{English.}
+We present a complete, zero-\texttt{sorry}, zero-\texttt{native\_decide} Lean~4 formalization establishing the \textbf{entire quadratic regime} $0 \le n \le m(m+1)$ for all $m > 2$ of \textbf{Zhi-Wei Sun's Conjecture~4 and Conjecture~2} from OEIS~A160324, exactly matching the formal statements in \texttt{google-deepmind/formal-conjectures}. Because neither Gauss's Eureka theorem nor Legendre's three-square theorem is available in Mathlib4 (\texttt{v4.36.0} or \texttt{v4.38.0-rc2}), we first formalize \textbf{Gauss's Eureka theorem} from scratch in Lean~4 (\texttt{proofs/GaussEureka.lean}, 1,006 lines) following Ankeny's (1957) geometry-of-numbers proof. We then combine canonical Eureka triples, permutation and $0 \leftrightarrow 1$ flip window stitching, a uniform polynomial overlap inequality across consecutive triangular levels $Q \to Q+1$, and an explicit base bridge $[0, 3m+3]$ to prove unconditionally that for all $m > 2$ and all $n \le m(m+1)$, both \texttt{conjecture4} and \texttt{conjecture2} hold (\texttt{proofs/OeisA160324\_Quadratic.lean}, 637 lines; building on \texttt{proofs/OeisA160324\_Target1.lean}, 351 lines). All \textbf{19 audited theorems} across 1,994 lines of Lean~4 compile cleanly with \texttt{-DwarningAsError=true} and depend exclusively on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (or strict subsets). We pair the formal proofs with exact arbitrary-precision Python witness verification (\texttt{pytest}: 3/3 passed) and high-throughput Google Colab Numba sieves checking \textbf{27,000,017} $(m, n)$ pairs across $m \in [3, 100]$ with \textbf{zero counterexamples}. Finally, we state explicitly that the unrestricted conjectures ($n > m(m+1)$, including $m = 3$ for large squarefree $6n+1$) remain open problems in mathematics.
+
+\medskip
+\noindent\textbf{简体中文。}
+本文给出 \textbf{OEIS A160324} 中孙智伟\textbf{猜想 4 与猜想 2}（精确匹配 \texttt{google-deepmind/formal-conjectures} 的形式化陈述）在\textbf{完整二次区间} $0 \le n \le m(m+1)$（对所有 $m > 2$）上的完整 Lean~4 形式化证明，全程零 \texttt{sorry}、零 \texttt{native\_decide}。由于 Mathlib4（\texttt{v4.36.0} 与 \texttt{v4.38.0-rc2}）均未收录高斯尤里卡定理（Gauss's Eureka theorem）或勒让德三平方和定理，我们首先依据 Ankeny（1957）的几何数论证明，在 Lean~4 中\textbf{从零形式化了高斯尤里卡定理}（\texttt{proofs/GaussEureka.lean}，1,006 行）。随后，结合规范化尤里卡三元组、置换与 $0 \leftrightarrow 1$ 翻转的窗口拼接引理、相邻三角数层级 $Q \to Q+1$ 之间的一致多项式重叠不等式以及显式基础区间桥接 $[0, 3m+3]$，我们无条件地证明了对一切 $m > 2$ 和一切 $n \le m(m+1)$，猜想 4 与猜想 2 均成立（\texttt{proofs/OeisA160324\_Quadratic.lean}，637 行；基于 \texttt{proofs/OeisA160324\_Target1.lean}，351 行）。全部 3 个 Lean 模块共 1,994 行代码、\textbf{19 个审计定理}均在 \texttt{-DwarningAsError=true} 下零警告零错误编译通过，且仅依赖标准公理 \texttt{[propext, Classical.choice, Quot.sound]}（或其真子集）。同时，我们提供精确任意精度 Python \texttt{int} 见证验证（\texttt{pytest} 3/3 通过）以及在 Google Colab 上使用 Numba 执行的高吞吐筛法验证：在 $m \in [3, 100]$ 范围内共检验 \textbf{27,000,017} 个 $(m, n)$ 组合，\textbf{零反例}。最后，我们明确说明无限制猜想（$n > m(m+1)$，包括 $m=3$ 时大无平方因子 $6n+1$ 的情形）仍为数学中的未解问题。
+\end{abstract}
+
+\tableofcontents
+\medskip
+
+% =====================================================================
+\section{Introduction \& Problem Statement / 引言与精确问题描述}
+% =====================================================================
+
+\subsection{Exact Formal Statement / 精确形式化陈述}
+
+\textbf{English.} For an integer $k \ge 3$ and $x \in \mathbb{N}$, the $x$-th $k$-gonal number (0-indexed) is defined in \texttt{FormalConjectures/OEIS/160324.lean} as:
+\begin{lstlisting}
+def polygonalNumber (k x : $\mathbb{N}$) : $\mathbb{N}$ :=
+  (k - 2) * (x * (x - 1) / 2) + x
+\end{lstlisting}
+Setting $T_x := \mathrm{tri}(x) = x(x-1)/2$, we have $p_k(x) = (k-2)T_x + x$, with $p_k(0) = 0$, $p_k(1) = 1$, and $p_k(2) = k$. Zhi-Wei Sun's conjectures (August 21, 2009; OEIS~A160324~\cite{sun2009}) state:
+\begin{itemize}
+  \item \textbf{Conjecture 4 (\texttt{OeisA160324.conjecture4}):} For every $m > 2$ and every $n \in \mathbb{N}$, there exist $x_1, x_2, x_3, r \in \mathbb{N}$ with $r \le m - 3$ such that
+  \[
+    n = p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3) + r.
+  \]
+  \item \textbf{Conjecture 2 (\texttt{OeisA160324.conjecture2}):} For every $m > 2$ and every $n \in \mathbb{N}$, there exists $x : \mathrm{Fin}\,m \to \mathbb{N}$ such that
+  \[
+    n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i).
+  \]
+\end{itemize}
+When $m = 3$, the remainder budget satisfies $r \le 0$, so Conjecture~4 asks to represent every $n \in \mathbb{N}$ as a sum of one square, one pentagonal number, and one hexagonal number ($p_4 + p_5 + p_6$).
+
+\textbf{简体中文。} 对整数 $k \ge 3$ 与 $x \in \mathbb{N}$，\texttt{FormalConjectures/OEIS/160324.lean} 中第 $x$ 个 $k$-边形数（从 0 开始索引）定义为 $p_k(x) = (k-2)\cdot\frac{x(x-1)}{2} + x$。记第 $x$ 个三角数为 $T_x = \mathrm{tri}(x) = x(x-1)/2$，则 $p_k(x) = (k-2)T_x + x$，且 $p_k(0)=0, p_k(1)=1, p_k(2)=k$。孙智伟（2009 年 8 月 21 日，OEIS~A160324~\cite{sun2009}）提出的两个猜想表述为：
+\begin{itemize}
+  \item \textbf{猜想 4（\texttt{OeisA160324.conjecture4}）：} 对任意 $m > 2$ 与任意 $n \in \mathbb{N}$，存在 $x_1, x_2, x_3, r \in \mathbb{N}$ 且 $r \le m - 3$，使得
+  $n = p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3) + r$。
+  \item \textbf{猜想 2（\texttt{OeisA160324.conjecture2}）：} 对任意 $m > 2$ 与任意 $n \in \mathbb{N}$，存在 $x : \mathrm{Fin}\,m \to \mathbb{N}$，使得
+  $n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i)$。
+\end{itemize}
+特别地，当 $m = 3$ 时余数上界为 $r \le 0$，猜想 4 退化为将每个自然数 $n$ 表示为一个正方形数、一个五边形数与一个六边形数之和（$p_4 + p_5 + p_6$）。
+
+\begin{scopebox}{Scope \& Honesty Declaration / 证明边界与严谨性声明}
+\textbf{Formally proved (zero \texttt{sorry}, zero \texttt{native\_decide}, standard Lean axioms only):}
+\begin{enumerate}
+  \item \textbf{Gauss's Eureka Theorem} (\texttt{GaussEureka.gauss\_eureka}) and the congruence case $N \equiv 3 \pmod 8$ of Legendre's three-square theorem (\texttt{GaussEureka.sum\_three\_squares\_of\_mod\_eight\_eq\_three}), proved \emph{from scratch} in Lean~4 (neither theorem exists in Mathlib4 \texttt{v4.36.0} or \texttt{v4.38.0-rc2}~\cite{mathlib4}).
+  \item The \textbf{complete quadratic regime} $\forall m > 2,\; \forall n \le m(m+1)$ of both \texttt{OeisA160324.conjecture4} and \texttt{OeisA160324.conjecture2}.
+\end{enumerate}
+\textbf{Not claimed / 尚未解决的部分：} The unrestricted conjectures ($\forall m > 2,\; \forall n \in \mathbb{N}$, i.e., $n > m(m+1)$)---including $m = 3$ for large squarefree $6n+1$---remain \textbf{open research problems} in mathematics.
+\end{scopebox}
+
+\subsection{Summary of Main Contributions / 主要贡献概要}
+
+\textbf{English.} (1) A complete Ankeny (1957) Lean~4 proof of Gauss's Eureka theorem; (2) exact $\mathbb{N}$-decompositions, sharp linear coverage $n \le 2m$, kernel-checked base cases ($m=3,4$, $n \le 40$), and the formal implication \texttt{conjecture4} $\to$ \texttt{conjecture2}; (3) the unconditional quadratic-regime theorem $n \le m(m+1)$ for all $m > 2$ via canonical Eureka triples and uniform polynomial overlap; and (4) strict automated Lean verification (19 audited theorems) paired with exact Python checks and 27,000,017 Google Colab sieve tests.
+
+\textbf{简体中文。}（1）按 Ankeny（1957）思路在 Lean~4 中从零形式化高斯尤里卡定理；（2）建立精确自然数分解、锐利线性界 $n \le 2m$、内核验证基础算例（$m=3,4$，$n \le 40$）及 \texttt{conjecture4} $\to$ \texttt{conjecture2} 的形式化推论；（3）通过规范尤里卡三元组与一致多项式重叠不等式无条件证明一切 $m > 2$ 的完整二次区间 $n \le m(m+1)$；（4）提供自动化严格公理审计（19 个定理）、精确 Python 见证校验以及 Google Colab 27,000,017 对筛法实验。
+
+% =====================================================================
+\section{Algebraic Reductions \& Conjecture 2 Corollary / 代数约简与猜想 2 推论}
+% =====================================================================
+
+\noindent\textbf{Source module / 对应模块：} \texttt{proofs/OeisA160324\_Target1.lean} (351 lines)
+
+\begin{theorem}[\texttt{three\_polygonal\_decomp}]
+For all $m \ge 1$ and $x_1, x_2, x_3 \in \mathbb{N}$,
+\[
+  p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3)
+  = (m - 1)(T_{x_1} + T_{x_2} + T_{x_3}) + (T_{x_2} + 2T_{x_3}) + (x_1 + x_2 + x_3).
+\]
+\end{theorem}
+
+\textbf{English.} Proved purely over $\mathbb{N}$ without subtraction truncation, this identity separates the triangular \emph{level} $Q = T_{x_1} + T_{x_2} + T_{x_3}$ (weighted by $m-1$) from the permutation-sensitive shift $T_{x_2} + 2T_{x_3}$ and the linear sum $x_1 + x_2 + x_3$.
+
+\textbf{简体中文。} 该恒等式完全在 $\mathbb{N}$ 上建立（避免了减法截断），将三项多边形数之和拆分为主层级项 $(m-1)Q$、对置换敏感的偏移项 $T_{x_2} + 2T_{x_3}$ 以及线性项 $x_1 + x_2 + x_3$。
+
+\begin{theorem}[\texttt{completing\_the\_square\_int}, \texttt{weighted\_three\_squares\_int}]
+For $k \ge 2$ and $x \in \mathbb{N}$, $8(k-2)p_k(x) + (k-4)^2 = \bigl(2(k-2)x - (k-4)\bigr)^2$ in $\mathbb{Z}$. Setting $a = m-1$, $b = m$, $c = m+1$, and $u_1 = 2ax_1 - (a-2)$, $u_2 = 2bx_2 - (b-2)$, $u_3 = 2cx_3 - (c-2)$, every representation $n = p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3) + r$ yields
+\[
+  8abc(n-r) + bc(a-2)^2 + ac(b-2)^2 + ab(c-2)^2 = bc\,u_1^2 + ac\,u_2^2 + ab\,u_3^2.
+\]
+\end{theorem}
+
+\begin{lemma}[\texttt{overlap\_covers\_interval}, \texttt{overlap\_covers\_all\_residues}]
+For $m \ge 3$ and shifts $s_1 \le s_2$:
+\begin{enumerate}
+  \item If $s_2 - s_1 \le m - 2$, then $[s_1, s_1 + m - 3] \cup [s_2, s_2 + m - 3] = [s_1, s_2 + m - 3]$.
+  \item If $1 \le s_2 - s_1 \le m - 2$, then the two windows cover every residue class modulo $m - 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[\texttt{conjecture4\_le\_two\_mul}, \texttt{conjecture4\_m3\_le\_40}, \texttt{conjecture4\_m4\_le\_40}]
+For all $m > 2$ and all $n \le 2m$, \texttt{Conjecture4At m n} holds (using $\{0,1\}$-triples together with $(2,0,0)$, $(1,2,0)$, and $(2,1,1)$). Moreover, explicit lookup tables verified by Lean's kernel \texttt{decide} tactic (zero \texttt{native\_decide}; axioms: \texttt{[propext]}) prove \texttt{Conjecture4At m n} for $m \in \{3, 4\}$ and all $n \le 40$.
+\end{theorem}
+
+\begin{theorem}[\texttt{conjecture2At\_of\_conjecture4At}]
+For all $m > 2$ and $n \in \mathbb{N}$, \texttt{Conjecture4At m n} $\to$ \texttt{Conjecture2At m n}.
+\end{theorem}
+\begin{proof}
+Given $(x_1, x_2, x_3, r)$ with $r \le m - 3$, define $x : \mathrm{Fin}\,m \to \mathbb{N}$ by setting $x_0 = x_1$, $x_1 = x_2$, $x_2 = x_3$, the next $r$ coordinates to $1$ (each contributing $p_{m+i+1}(1) = 1$), and the remaining $m - 3 - r$ coordinates to $0$ (each contributing $0$).
+\end{proof}
+
+\textbf{简体中文。} \texttt{conjecture4\_le\_two\_mul} 无条件证明了对所有 $m > 2, n \le 2m$ 猜想 4 成立，恰好匹配 Colab 实验中有序三元组的首个缺口 $N_{\mathrm{tri}}(m) = 2m+1$。\texttt{conjecture2At\_of\_conjecture4At} 通过在后 $m-3$ 个坐标中放置 $r$ 个 $1$ 和 $m-3-r$ 个 $0$，形式化证明了猜想 4 蕴含猜想 2。
+
+% =====================================================================
+\section{From-Scratch Proof of Gauss's Eureka Theorem / 高斯尤里卡定理从零形式化}
+% =====================================================================
+
+\noindent\textbf{Source module / 对应模块：} \texttt{proofs/GaussEureka.lean} (1,006 lines)
+
+\textbf{English.} Because Mathlib4 (\texttt{v4.36.0} and \texttt{v4.38.0-rc2}) contains only \texttt{SumTwoSquares.lean} and \texttt{SumFourSquares.lean}, we formalize Ankeny's (1957) geometry-of-numbers proof~\cite{ankeny1957} completely from scratch in five stages:
+\begin{enumerate}
+  \item \textbf{2$\times$2 unimodular reduction (\texttt{unimodular\_two\_exists\_orthonormal}):} For any symmetric $B \in M_2(\mathbb{Z})$ with $B_{00}, B_{11} > 0$ and $\det B = 1$, there exists $U \in \mathrm{GL}_2(\mathbb{Z})$ with $U^\top B U = I_2$. Proved by strong induction on $2(B_{00}+B_{11}) + \mathbf{1}_{B_{00}>B_{11}}$, alternating swaps $S = \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ and shears $E = \bigl(\begin{smallmatrix}1&s\\0&1\end{smallmatrix}\bigr)$ with $s = -\operatorname{sgn}(B_{01})$.
+  \item \textbf{Minkowski convex body step (\texttt{unimodular\_three\_exists\_unit}):} Given symmetric $A = L^\top L \in M_3(\mathbb{Z})$ with $\det A = 1$ and $|\det L| = 1$, the lattice $\Lambda = L\mathbb{Z}^3$ has covolume $1$. An open Euclidean 3-ball $B(0, r)$ with $\frac{4}{3}\pi r^3 > 8$ and $r^2 \le 2$ satisfies $\operatorname{vol}(B(0,r)) > 2^3 \operatorname{covol}(\Lambda)$, so Minkowski's theorem yields a nonzero $v \in \mathbb{Z}^3$ with $0 < v^\top A v < 2$, hence $v^\top A v = 1$.
+  \item \textbf{PID orthogonal splitting (\texttt{unimodular\_three\_represents\_sq}):} Since $\mathbb{Z}$ is a PID (\texttt{FreeModule.PID}), the orthogonal complement $v_1^\perp = \{w \in \mathbb{Z}^3 : v_1^\top A w = 0\}$ is a free $\mathbb{Z}$-module of rank $2$. Extending $v_1$ by a basis of $v_1^\perp$ block-diagonalizes $A$ to $\operatorname{diag}(1, B)$ with $B \in M_2(\mathbb{Z})$ unimodular positive-definite; Stage~1 then yields $U^\top A U = I_3$, so $w^\top A w$ is a sum of three integer squares.
+  \item \textbf{Ankeny's auxiliary prime} (\texttt{sum\_three\_squares\_of\_mod\_eight\_}\penalty0\texttt{eq\_three\_squarefree})\textbf{:} For squarefree $m \equiv 3 \pmod 8$, combining CRT (\texttt{Nat.chineseRemainder}), Dirichlet's theorem on primes in arithmetic progressions (\texttt{PrimesInAP}), and Jacobi reciprocity (\texttt{JacobiSymbol}) produces an auxiliary prime $q$ and an explicit $3\times 3$ unimodular symmetric positive-definite Gram matrix $A$ with $A_{00} = m$ and explicit factorization $A = L^\top L$ ($|\det L| = 1$). Stage~3 gives $m = x^2 + y^2 + z^2$.
+  \item \textbf{Square-factor descent and Eureka theorem (\texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three}, \texttt{gauss\_eureka}):} Strong induction divides out any odd prime square $p^2 \mid N$ (preserving $N/p^2 \equiv 3 \pmod 8$). Applying this to $N = 8Q+3$ forces all three squares $u^2, v^2, w^2$ to be odd modulo $8$; setting $a = \lfloor u/2\rfloor+1$, $b = \lfloor v/2\rfloor+1$, $c = \lfloor w/2\rfloor+1$ gives $Q = T_a + T_b + T_c$.
+\end{enumerate}
+
+\textbf{简体中文。} \texttt{proofs/GaussEureka.lean}（1,006 行）按 Ankeny（1957）~\cite{ankeny1957} 分五步从零完成形式化：（1）通过强归纳证明 $2\times 2$ 正定对称整幺模矩阵合同于 $I_2$；（2）利用三维欧氏球体积 $\frac{4}{3}\pi r^3 > 8$ 与闵可夫斯基凸体定理在 $3\times 3$ 幺模格中找到范数为 $1$ 的非零整向量；（3）利用 $\mathbb{Z}$ 是主理想整环（\texttt{FreeModule.PID}）分解正交补 $v_1^\perp$，将其合同于 $I_3$；（4）对无平方因子 $m \equiv 3 \pmod 8$，结合中国剩余定理、狄利克雷素数定理与雅可比互反律构造辅助素数 $q$ 与满足 $A_{00} = m$、$A = L^\top L$ 的 $3\times 3$ 幺模 Gram 矩阵，从而得出三平方和表示；（5）对奇素数平方因子 $p^2 \mid N$ 作强归纳下降，最后代入 $N = 8Q+3$ 即得高斯尤里卡定理。
+
+% =====================================================================
+\section{Proof of the Complete Quadratic Regime / 完整二次区间的证明}
+% =====================================================================
+
+\noindent\textbf{Source module / 对应模块：} \texttt{proofs/OeisA160324\_Quadratic.lean} (637 lines)
+
+\subsection{Canonical Triples \& Intra-Level Stitching / 规范三元组与同层级拼接}
+
+\textbf{English.} Replacing any $1$ by $0$ (since $T_1 = T_0 = 0$) and sorting descending yields \texttt{gauss\_eureka\_canonical}: every $Q \in \mathbb{N}$ equals $T_a + T_b + T_c$ with $\mathrm{Canonical}(a,b,c) :\iff b \le a \land c \le b \land a,b,c \ne 1$. Letting $z := \mathrm{zCount}(a,b,c)$ be the number of zeros in $(a,b,c)$, define
+\begin{align*}
+  \mathrm{Bmin}_m(a,b,c) &:= (m-1)Q + (T_b + 2T_c) + (a+b+c),\\
+  \mathrm{Bmax}_m(a,b,c) &:= (m-1)Q + (T_b + 2T_a) + (a+b+c) + z.
+\end{align*}
+
+\begin{theorem}[\texttt{canonical\_covers\_of\_spread\_le}]
+If $m \ge 3$, $\mathrm{Canonical}(a,b,c)$, and $T_a - T_c \le m - 2$, then the 4-permutation chain $(a,b,c) \to (a,c,b) \to (c,a,b) \to (c,b,a)$ (plus $0 \leftrightarrow 1$ flips on $(c,b,a)$) covers the entire interval $[\mathrm{Bmin}_m(a,b,c),\, \mathrm{Bmax}_m(a,b,c) + m - 3]$.
+\end{theorem}
+
+\begin{theorem}[\texttt{canonical\_covers\_upto\_quad}]
+If $m \ge 4$, $Q \le m + 1$, and $\mathrm{Canonical}(a,b,c)$ sums to $Q$, then every $n \in [\mathrm{Bmin}_m(a,b,c),\, \min(\mathrm{Bmax}_m(a,b,c) + m - 3,\, m(m+1))]$ satisfies \texttt{Conjecture4At m n}.
+\end{theorem}
+
+\textbf{简体中文。} 当极差 $T_a - T_c \le m - 2$ 时，4 种置换及 $0 \leftrightarrow 1$ 翻转可无缝覆盖整个 $[\mathrm{Bmin}_m, \mathrm{Bmax}_m + m - 3]$。当 $Q \le m+1$ 且 $T_a - T_c > m - 2$ 时，必有 $c = 0$ 且 $b \in \{0, 2\}$；我们分别用 6 个与 8 个显式三元组（含 $0 \leftrightarrow 1$ 翻转）通过 \texttt{stitch\_intervals} 闭合了 $(a,0,0)$ 与 $(a,2,0)$ 两种边界情形。
+
+\subsection{Uniform Polynomial Overlap ($Q \to Q+1$) / 一致多项式重叠不等式}
+
+\begin{theorem}[\texttt{eureka\_step\_overlap}]
+For all $m \ge 3$, all $Q \ge 3$, and \emph{any} canonical triples $(a,b,c)$ summing to $Q$ and $(a',b',c')$ summing to $Q+1$,
+\[
+  \mathrm{Bmin}_m(a',b',c') \le \mathrm{Bmax}_m(a,b,c) + (m - 2).
+\]
+\end{theorem}
+\begin{proof}[Proof sketch]
+Expanding $\mathrm{Bmin}_m$ and $\mathrm{Bmax}_m$ cancels $(m-1)Q$ identically, reducing the statement to the $m$-independent inequality
+\[
+  S' + 2 \le (T_{a'} - T_{c'}) + f, \qquad f := (T_a - T_c) + S + \mathrm{zCount}(a,b,c),
+\]
+where $S = a+b+c$ and $S' = a'+b'+c'$. For $3 \le Q \le 8$, \texttt{small\_overlap\_all} verifies all tuples over \texttt{Fin 5} via kernel \texttt{decide}. For $Q \ge 9$, we establish two quadratic bounds over $\mathbb{Z}$:
+\[
+  \text{(\texttt{f\_sq\_lower}): } 24Q + 9 \le (2f - 3)^2, \qquad
+  \text{(\texttt{g\_sq\_upper}): } (2S' - 3)^2 \le 24(Q+1) + 9.
+\]
+\begin{itemize}
+  \item \textbf{Case A (flat, $a' = c'$):} Then $b' = a'$, $Q+1 = 3T_{a'}$, and $a' \ge 4$. One deduces $a \ge a'+1$ and $c \le a'-1$, giving $T_a - T_c \ge 2a'-1$, while \texttt{caseA\_S\_bound} yields $S \ge a'+3$, so $(T_a - T_c) + S \ge 3a'+2 = S'+2$.
+  \item \textbf{Case B (non-flat, $c' < a'$):} Here $a' \ge 4$ implies $T_{a'} - T_{c'} \ge 3$, and \texttt{caseB\_bound} derives $S' \le f$ from $(2S'-5)^2 < 24Q+9 \le (2f-3)^2$, so $S'+2 < 3+f \le (T_{a'}-T_{c'}) + f$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Base Bridge \& Headline Theorems / 基础桥接与主定理}
+
+\begin{theorem}[\texttt{conjecture4\_le\_three\_mul\_add\_three}]
+For all $m \ge 4$ and all $n \le 3m + 3$, \texttt{Conjecture4At m n} holds.
+\end{theorem}
+
+\begin{theorem}[\texttt{conjecture4\_quadratic} and \texttt{conjecture2\_quadratic}]
+For all $m > 2$ and all $n \le m(m+1)$, both \texttt{Conjecture4At m n} and \texttt{Conjecture2At m n} hold unconditionally.
+\end{theorem}
+\begin{proof}
+For $m = 3$, $m(m+1) = 12 \le 40$, discharged directly by \texttt{conjecture4\_m3\_le\_40}. For $m \ge 4$, induction on $Q \in [3, m+1]$ (\texttt{covers\_upto\_Q}) starts from $(3,0,0)$ at $Q = 3$ (whose $\mathrm{Bmin}_m(3,0,0) = 3m \le 3m+3$ overlaps \texttt{conjecture4\_le\_three\_mul\_add\_three}) and steps via \texttt{gauss\_eureka\_canonical}, \texttt{canonical\_covers\_upto\_quad}, and \texttt{eureka\_step\_overlap}. At $Q = m+1$, $\mathrm{Bmax}_m(a,b,c) + (m-3) \ge (m-1)(m+1) + (m+1) = m(m+1)$, proving \texttt{conjecture4\_quadratic}. Applying \texttt{conjecture2At\_of\_conjecture4At} yields \texttt{conjecture2\_quadratic}.
+\end{proof}
+
+\textbf{简体中文。} 对 $m=3$，直接由 \texttt{conjecture4\_m3\_le\_40}（$12 \le 40$）给出；对 $m \ge 4$，从基础桥接 $[0, 3m+3]$ 出发，沿规范尤里卡三元组对 $Q \in [3, m+1]$ 归纳并利用重叠不等式无缝衔接至 $Q=m+1$，从而达到 $\mathrm{Bmax}_m + (m-3) \ge m(m+1)$，证毕主定理 \texttt{conjecture4\_quadratic}，再由推论即得 \texttt{conjecture2\_quadratic}。
+
+% =====================================================================
+\section{Verification Engineering \& Axiom Audit / 形式化验证工程与公理审计}
+% =====================================================================
+
+\textbf{English.} All proofs are verified by \texttt{scripts/verify\_lean.ps1} and \texttt{scripts/check\_axioms.lean}: (1) a nested-comment-aware lexer strips all comments and verifies zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{decide +native}, or \texttt{axiom}; (2) \texttt{lake build FormalConjectures.OEIS.\guillemotleft 160324\guillemotright} succeeds (18,863 jobs); (3) all three modules compile to \texttt{.olean} with \texttt{-DwarningAsError=true} (zero errors, zero warnings); and (4) every theorem in Table~\ref{tab:axioms} uses only standard Lean axioms.
+
+\textbf{简体中文。} 自动化脚本 \texttt{scripts/verify\_lean.ps1} 与 \texttt{scripts/check\_axioms.lean} 完成四重校验：剥离嵌套注释后的禁用词扫描零命中、上游目标构建成功（18,863 jobs）、三个模块在 \texttt{-DwarningAsError=true} 下零警告零错误编译，以及全部 19 个定理仅依赖标准公理（表~\ref{tab:axioms}）。
+
+\begin{table}[htbp]
+\centering
+\caption{Complete \texttt{\#print axioms} audit of all 19 verified theorems / 19 个审计定理的公理依赖表}
+\label{tab:axioms}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
+\midrule
+\texttt{GaussEureka} & \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{GaussEureka} & \texttt{gauss\_eureka} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Target1} & \texttt{three\_polygonal\_decomp} & \texttt{[propext, Quot.sound]} \\
+\texttt{Target1} & \texttt{completing\_the\_square\_int} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Target1} & \texttt{weighted\_three\_squares\_int} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Target1} & \texttt{overlap\_covers\_interval} & \texttt{[propext, Quot.sound]} \\
+\texttt{Target1} & \texttt{overlap\_covers\_all\_residues} & \texttt{[propext, Quot.sound]} \\
+\texttt{Target1} & \texttt{conjecture4\_le\_two\_mul} & \texttt{[propext, Quot.sound]} \\
+\texttt{Target1} & \texttt{conjecture4\_m3\_le\_40} & \texttt{[propext]} \\
+\texttt{Target1} & \texttt{conjecture4\_m4\_le\_40} & \texttt{[propext]} \\
+\texttt{Target1} & \texttt{conjecture2At\_of\_conjecture4At} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Target1} & \texttt{conjecture2\_le\_two\_mul} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Target1} & \texttt{conjecture2\_m3\_le\_40} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Target1} & \texttt{conjecture2\_m4\_le\_40} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Quadratic} & \texttt{gauss\_eureka\_canonical} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Quadratic} & \texttt{eureka\_step\_overlap} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Quadratic} & \texttt{conjecture4\_le\_three\_mul\_add\_three} & \texttt{[propext, Quot.sound]} \\
+\texttt{Quadratic} & \textbf{\texttt{conjecture4\_quadratic}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{Quadratic} & \textbf{\texttt{conjecture2\_quadratic}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =====================================================================
+\section{Computational Verification / 计算验证}
+% =====================================================================
+
+\textbf{English.} Locally, \texttt{scripts/verify\_witnesses.py} checks 484 saved witnesses using exact arbitrary-precision Python \texttt{int} arithmetic (\texttt{pytest}: \textbf{3 passed in 0.12s}). On Google Colab (Python~\texttt{3.13.18}, Linux x86\_64, 2 CPUs, Numba~\texttt{0.64.0}, PyTorch~\texttt{2.14.1+cpu}), two Numba-accelerated runs verify ordered coverage (Table~\ref{tab:ordered}, 1.63\,s) and full conjecture coverage across \textbf{27,000,017} $(m, n)$ pairs with \textbf{zero counterexamples} (Table~\ref{tab:deep}, 4.16\,s).
+
+\textbf{简体中文。} 本地 \texttt{scripts/verify\_witnesses.py} 以任意精度 Python \texttt{int} 验证了 484 组见证（\texttt{pytest}：\textbf{3/3 通过，0.12\,s}）。在 Google Colab（Numba~\texttt{0.64.0}）上完成了有序覆盖基准（表~\ref{tab:ordered}，1.63\,s）及总计 \textbf{27,000,017} 个 $(m, n)$ 组合的深度筛法检验（表~\ref{tab:deep}，4.16\,s），\textbf{零反例}。
+
+\begin{table}[htbp]
+\centering
+\caption{Ordered triangular coverage benchmark (\texttt{window\_coverage\_summary\_colab.json}, 1.63\,s)}
+\label{tab:ordered}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & $N_{\mathrm{tri}}(m)$ & $N_{\mathrm{tri}}(m)/m^2$ & Check Limit & Counterex. & Min Ways & \texttt{Raw0} ($r=0$) \\
+\midrule
+3  & 7 ($2m+1$)   & 0.7778 & 500,000   & NONE & 1 & 0 \\
+4  & 9 ($2m+1$)   & 0.5625 & 500,000   & NONE & 1 & 7 \\
+5  & 11 ($2m+1$)  & 0.4400 & 500,000   & NONE & 1 & 18 \\
+6  & 13 ($2m+1$)  & 0.3611 & 500,000   & NONE & 1 & 33 \\
+7  & 15 ($2m+1$)  & 0.3061 & 500,000   & NONE & 1 & 75 \\
+8  & 17 ($2m+1$)  & 0.2656 & 500,000   & NONE & 1 & 119 \\
+10 & 21 ($2m+1$)  & 0.2100 & 500,000   & NONE & 1 & 253 \\
+12 & 25 ($2m+1$)  & 0.1736 & 1,000,000 & NONE & 1 & 594 \\
+15 & 31 ($2m+1$)  & 0.1378 & 1,000,000 & NONE & 1 & 1,049 \\
+20 & 41 ($2m+1$)  & 0.1025 & 1,000,000 & NONE & 1 & 2,719 \\
+30 & 61 ($2m+1$)  & 0.0678 & 1,000,000 & NONE & 1 & 10,412 \\
+50 & 101 ($2m+1$) & 0.0404 & 1,000,000 & NONE & 1 & 48,065 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Deep Colab sieve: 27,000,017 $(m, n)$ pairs, 0 counterexamples (\texttt{colab\_deep\_verification.json}, 4.16\,s)}
+\label{tab:deep}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$ & Limit $n$ & Counterex. & Min ($n\ge 0$) & Min ($n\ge 100$) & $\arg\min$ & \texttt{Raw0} ($r=0$) & Time (s) \\
+\midrule
+3   & 2,000,000 & NONE & 1 & 2 & 111 & 0       & 0.890 \\
+4   & 2,000,000 & NONE & 1 & 2 & 129 & 7       & 0.615 \\
+5   & 2,000,000 & NONE & 1 & 2 & 145 & 18      & 0.481 \\
+6   & 2,000,000 & NONE & 1 & 4 & 126 & 33      & 0.422 \\
+7   & 2,000,000 & NONE & 1 & 5 & 104 & 75      & 0.355 \\
+8   & 2,000,000 & NONE & 1 & 4 & 278 & 119     & 0.285 \\
+9   & 2,000,000 & NONE & 1 & 4 & 104 & 179     & 0.264 \\
+10  & 2,000,000 & NONE & 1 & 5 & 125 & 253     & 0.254 \\
+12  & 2,000,000 & NONE & 1 & 2 & 107 & 594     & 0.215 \\
+15  & 2,000,000 & NONE & 1 & 2 & 131 & 1,049   & 0.183 \\
+20  & 1,000,000 & NONE & 1 & 2 & 106 & 2,719   & 0.049 \\
+25  & 1,000,000 & NONE & 1 & 2 & 131 & 5,823   & 0.042 \\
+30  & 1,000,000 & NONE & 1 & 2 & 156 & 10,412  & 0.035 \\
+40  & 1,000,000 & NONE & 1 & 2 & 206 & 25,866  & 0.026 \\
+50  & 1,000,000 & NONE & 1 & 1 & 102 & 48,065  & 0.021 \\
+75  & 1,000,000 & NONE & 1 & 1 & 152 & 145,900 & 0.014 \\
+100 & 1,000,000 & NONE & 1 & 1 & 100 & 258,854 & 0.011 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key observations / 核心发现：} (i) Strictly ordered triples hit $N_{\mathrm{tri}}(m) = 2m+1$ for every tested $m \in [3, 50]$, confirming sharpness of \texttt{conjecture4\_le\_two\_mul}; (ii) in permutation diagnostics ($Q \le 120$), $m=4$ had 41 single-triple gaps and 1 union gap ($Q=33$), $m=6$ had 4 single-triple gaps and 1 union gap ($Q=8$), and $m \in \{5,7,8,10\}$ had 0 union gaps; and (iii) at $m = 100$, all \textbf{258,854} gaps at $r = 0$ are completely eliminated by $r \in [0, 97]$.
+
+% =====================================================================
+\section{Related Work, Limitations \& Open Problems / 相关工作、局限性与未解问题}
+% =====================================================================
+
+\textbf{English.} Sun~\cite{sun2009} posed the conjectures in OEIS~A160324, formalized as open targets in \texttt{google-deepmind/formal-conjectures}~\cite{fc}. Recent partial work includes Yu's unformalized AI-assisted preprint on superquadratic bounds $n \le \max\{m(m+1), c\,m^{2+\eta}\}$~\cite{yu2026} and the square-divisor study for $m=3$ when $6n+1$ is non-squarefree~\cite{ranbaixin}. Beyond $n = m(m+1)$, the spread $T_a - T_c$ of a single Eureka triple can exceed $m$, breaking single-level window stitching. For $m = 3$ ($r = 0$), large squarefree $6n+1$ requires genus theory and equidistribution on ternary ellipsoids not yet formalized in Mathlib4. Future work includes (1) extending \texttt{GaussEureka.lean} to the full Legendre three-square theorem for upstreaming to Mathlib4, (2) formalizing multi-level density arguments into the superquadratic regime, and (3) formalizing the $m=3$ square-divisor reduction.
+
+\textbf{简体中文。} 孙智伟~\cite{sun2009} 提出该系列猜想并由 \texttt{formal-conjectures}~\cite{fc} 收录。近期相关工作包括 Yu 的超二次界预印本（AI 辅助、未形式化）~\cite{yu2026} 以及针对 $m=3$ 非无平方因子 $6n+1$ 的研究~\cite{ranbaixin}。当 $n > m(m+1)$ 时，单一三元组极差 $T_a - T_c$ 可超过 $m$，单层级窗口拼接不再闭合；而 $m=3$ 大无平方因子 $6n+1$ 情形涉及属理论与椭球整点等分布等尚未形式化的深层工具。后续计划包括：将 \texttt{GaussEureka.lean} 补全为一般勒让德三平方和定理、推进超二次区间多层级密度形式化，以及形式化 $m=3$ 的平方因子约化。
+
+% =====================================================================
+\begin{thebibliography}{9}
+\bibitem{ankeny1957} N. C. Ankeny, \emph{Sums of three squares}, Proc. Amer. Math. Soc. \textbf{8} (1957), 316--319.
+\bibitem{sun2009} Z.-W. Sun, \emph{OEIS A160324}, On-Line Encyclopedia of Integer Sequences (2009), \url{https://oeis.org/A160324}.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures} (\texttt{FormalConjectures/OEIS/160324.lean}, commit \texttt{685248b9d6c7d694d8f07fa39723ebd7d4c32768}), \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{mathlib4} The mathlib Community, \emph{Mathlib4} (\texttt{v4.36.0} / \texttt{v4.38.0-rc2}), \url{https://github.com/leanprover-community/mathlib4}.
+\bibitem{yu2026} Y. Yu, \emph{Preprint on superquadratic bounds for OEIS A160324 Conjecture 4}, Zenodo (Dec 2026), \url{https://doi.org/10.5281/zenodo.24803509} (AI-assisted, unformalized).
+\bibitem{ranbaixin} \texttt{Ranbaixin/a160324-square-divisors}, \emph{Partial results on $m=3$ when $6n+1$ has a non-trivial square divisor}, \url{https://github.com/Ranbaixin/a160324-square-divisors}.
+\bibitem{repo2026} \texttt{yongkahfai/Conjecture-A160324}, \emph{Lean 4 quadratic-regime formalization and Colab verification artifacts} (2026), \url{https://github.com/yongkahfai/Conjecture-A160324}.
+\end{thebibliography}
+
+\end{document}
