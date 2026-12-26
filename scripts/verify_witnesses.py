@@ -97,3 +97,24 @@ def test_window_coverage_summary_schema() -> None:
         assert row["m"] >= 3
         assert row["counterexample"] == -1, f"Counterexample reported: {row}"
         assert row["min_representations"] >= 1
+
+
+def test_superquadratic_recon_schema() -> None:
+    recon_path = CERT_DIR / "colab_superquadratic_recon.json"
+    if not recon_path.exists():
+        pytest.skip("colab_superquadratic_recon.json not generated yet")
+    data: Dict[str, Any] = json.loads(recon_path.read_text(encoding="utf-8"))
+    assert data.get("problem") == "OeisA160324.conjecture4_phase3_recon"
+    check = data.get("six_perm_criterion_check", {})
+    assert check.get("checked_triples", 0) > 1000
+    assert check.get("violations") == 0
+    results = data.get("results", [])
+    assert len(results) >= 10
+    for row in results:
+        m = row["m"]
+        assert row["q_single_6perm"] >= row["q_single_4perm"]
+        assert row["gap_adv_mod3"] > m * (m + 1)
+        assert row["multi_layer_fully_covered"] is True
+    for diag in data.get("isolated_gap_diagnostics", []):
+        for w in diag.get("covered_in_full_conjecture_by", []):
+            verify_witness(w)
