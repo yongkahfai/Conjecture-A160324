@@ -1,0 +1,46 @@
+name = "conjecture_a160324"
+version = "3.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "FormalConjectures"
+srcDir = "palomar_shim"
+globs = ["FormalConjectures.OEIS.+"]
+
+[[lean_lib]]
+name = "GaussEureka"
+srcDir = "proofs"
+roots = ["GaussEureka"]
+
+[[lean_lib]]
+name = "OeisA160324_Target1"
+srcDir = "proofs"
+roots = ["OeisA160324_Target1"]
+
+[[lean_lib]]
+name = "OeisA160324_Quadratic"
+srcDir = "proofs"
+roots = ["OeisA160324_Quadratic"]
+
+[[lean_lib]]
+name = "OeisA160324_SuperQuadratic"
+srcDir = "proofs"
+roots = ["OeisA160324_SuperQuadratic"]
+
+[[lean_lib]]
+name = "OeisA160324_SquareDivisors"
+srcDir = "proofs"
+roots = ["OeisA160324_SquareDivisors"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
