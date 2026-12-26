@@ -48,6 +48,16 @@ srcDir = "proofs"
 roots = ["OeisA160324_MultiLayer"]
 
 [[lean_lib]]
+name = "CauchyPolygonal"
+srcDir = "proofs"
+roots = ["CauchyPolygonal"]
+
+[[lean_lib]]
+name = "OeisA160324_EllipsoidAndC3"
+srcDir = "proofs"
+roots = ["OeisA160324_EllipsoidAndC3"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 

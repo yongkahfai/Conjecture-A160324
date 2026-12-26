@@ -248,3 +248,78 @@ def test_phase5_multilayer_recon_schema() -> None:
         for rl, cov in zip(entry["rays"], entry["covers"]):
             assert len(cov) <= 25
             _check_rotation_cover(cov, d, rl)
+
+
+def _check_mat_quad(R: list[list[int]], ds: tuple[int, int, int], scale: int) -> bool:
+    for i in range(3):
+        for j in range(3):
+            lhs = sum(ds[k] * R[k][i] * R[k][j] for k in range(3))
+            rhs = (scale * scale * ds[i]) if i == j else 0
+            if lhs != rhs:
+                return False
+    return True
+
+
+def _eval_a_exact(n: int) -> int:
+    import math
+    b = math.isqrt(n) + 2
+    cnt = 0
+    for y in range(b):
+        p5 = polygonal_number(5, y)
+        if p5 > n:
+            break
+        for z in range(b):
+            rem = n - p5 - polygonal_number(6, z)
+            if rem < 0:
+                break
+            x = math.isqrt(rem)
+            if x * x == rem and x < b:
+                cnt += 1
+    return cnt
+
+
+def test_phase6_recon_schema() -> None:
+    cert = CERT_DIR / "colab_phase6_recon.json"
+    assert cert.exists(), f"Missing {cert}"
+    data = json.loads(cert.read_text(encoding="utf-8"))
+    assert data["problem"] == "OeisA160324.phase6_ellipsoid_cauchy_recon"
+    assert data["total_elapsed_sec"] > 0
+
+    # Probe 1: 291-node universal Cauchy small-n chain + large-n check
+    p1 = data["probe1_cauchy_polygonal"]
+    assert p1["small_m_failures"] == 0
+    assert p1["large_failures"] == 0
+    assert p1["large_checked"] == 290551
+    chain = p1["chain"]
+    assert len(chain) == p1["chain_length"] == 291
+    assert chain[0][0] == 0 and chain[0][1] == 0
+    assert chain[-1][0] == 145
+    tri = lambda x: x * (x - 1) // 2
+    for i, (a, s, xs) in enumerate(chain):
+        assert len(xs) == 4
+        assert sum(tri(x) for x in xs) == a
+        assert sum(xs) == s
+        if i > 0:
+            pa, ps, _ = chain[i - 1]
+            assert (a == pa and ps < s <= ps + 2) or (a == pa + 1 and s <= ps - 1)
+
+    # Probe 2: m = 4 Clifford/Cayley automorphs + m = 5 orthogonal sphere bijection
+    p2 = data["probe2_ellipsoid_and_m5"]
+    for entry in p2["m4_primitive_scales"]:
+        assert _check_mat_quad(entry["R"], (5, 15, 3), entry["d"])
+    assert p2["m4_best_lift"]["exact_check"] is True
+    assert _check_mat_quad(p2["m4_best_lift"]["R"], (5, 15, 3), p2["m4_best_lift"]["d"])
+    assert p2["m4_universal_lift"]["exact_check"] is True
+    assert _check_mat_quad(p2["m4_universal_lift"]["R"], (5, 15, 3), p2["m4_universal_lift"]["d"])
+    assert p2["m5_sphere_bijection"]["failures"] == 0
+    assert p2["m5_sphere_bijection"]["checks"] > 1_500_000
+    assert p2["m5_euler_lift"] is not None
+    assert _check_mat_quad(p2["m5_euler_lift"]["R"], (1, 1, 1), p2["m5_euler_lift"]["d"])
+
+    # Probe 3: exact Conjecture 3 witnesses (k = 1..30)
+    p3 = data["probe3_c3_and_c5"]
+    c3 = p3["conjecture3_1_30"]
+    assert len(c3) == 30
+    for k, n in c3:
+        assert _eval_a_exact(n) == k, f"a({n}) != {k}"
+
