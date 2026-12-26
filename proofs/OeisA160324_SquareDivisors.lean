@@ -1,8 +1,10 @@
-import FormalConjectures.OEIS.«160324»
-import GaussEureka
-import OeisA160324_Target1
-import OeisA160324_Quadratic
-import OeisA160324_SuperQuadratic
+module
+
+public import FormalConjectures.OEIS.«160324»
+public import GaussEureka
+public import OeisA160324_Target1
+public import OeisA160324_Quadratic
+public import OeisA160324_SuperQuadratic
 
 /-!
 # OEIS A160324 Phase 4 (`v3.1`) — Square-Divisor Rotations, `conjecture1` Bridge & Super-Cubic Degree Tower
@@ -41,6 +43,8 @@ we prove unconditionally (zero `sorry`, zero `native_decide`, standard Lean axio
    - `conjecture1_pos_density_49` and `conjecture1_pos_density_35`: unconditional positive-density
      progressions directly for Sun's `conjecture1` (`2401 * k + 400` and `1225 * k + 204`).
 -/
+
+@[expose] public section
 
 namespace OeisA160324
 

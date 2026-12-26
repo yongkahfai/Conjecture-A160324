@@ -1,6 +1,8 @@
-import FormalConjectures.OEIS.«160324»
-import OeisA160324_Target1
-import GaussEureka
+module
+
+public import FormalConjectures.OEIS.«160324»
+public import OeisA160324_Target1
+public import GaussEureka
 
 /-!
 # OEIS A160324 Conjecture 4 & Conjecture 2 — Complete Quadratic Regime (`n ≤ m * (m + 1)`)
@@ -13,6 +15,8 @@ we prove unconditionally (zero gaps, zero `native_decide`, standard axioms only)
 - `OeisA160324.conjecture2_quadratic`: for all `m > 2` and all `n ≤ m * (m + 1)`,
   `∃ x : Fin m → ℕ, n = ∑ i : Fin m, p_{m + i + 1}(x i)`.
 -/
+
+@[expose] public section
 
 namespace OeisA160324
 

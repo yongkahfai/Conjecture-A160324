@@ -1,7 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.Nat.GCD.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.Nat.GCD.Basic
 
 /-!
 # OEIS A160324 Conjectures 1, 2, and 4 — Palomar Challenge Surface
@@ -14,6 +16,8 @@ Definitions `polygonalNumber`, `pentagonal`, `hexagonal`, and `a` match
 `google-deepmind/formal-conjectures` (`FormalConjectures/OEIS/160324.lean`,
 commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`) verbatim.
 -/
+
+@[expose] public section
 
 namespace GaussEureka
 

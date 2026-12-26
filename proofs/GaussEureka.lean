@@ -1,13 +1,15 @@
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.MeasureTheory.Group.GeometryOfNumbers
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic
+module
+
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Tactic
 
 /-!
 # Gauss's Eureka Theorem via Ankeny's 1957 Geometry-of-Numbers Proof
@@ -23,6 +25,8 @@ Proves `gauss_eureka`: every natural number `Q` is a sum of three triangular num
    reciprocity) to represent every squarefree `m ≡ 3 (mod 8)` as a sum of three squares.
 5. Square-factor descent for all `N ≡ 3 (mod 8)` and specialization to `N = 8 * Q + 3`.
 -/
+
+@[expose] public section
 
 namespace GaussEureka
 

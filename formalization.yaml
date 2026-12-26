@@ -54,7 +54,7 @@ sources:
     id: "https://github.com/yongkahfai/Conjecture-A160324"
     type: "original-proof"
     location: "docs/WHITEPAPER_A160324_BILINGUAL.pdf"
-    relationship: "formalizes"
+    relationship: "other"
     license: "Apache-2.0"
 
 related_formalizations:

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # OEIS A160324 — Minimal Mathlib-Only Definition Shim
@@ -9,6 +11,8 @@ commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`), enabling standalone
 verification of `proofs/*.lean` with Mathlib `v4.36.0` only (no external
 `TauCeti` or `FormalConjecturesUtil` dependency).
 -/
+
+@[expose] public section
 
 namespace OeisA160324
 
