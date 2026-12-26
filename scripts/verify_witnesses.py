@@ -171,6 +171,7 @@ def test_phase4_sqdiv_recon_schema() -> None:
     assert p1["n_max"] == 100_000
     assert p1["bijection_failures"] == 0
     assert p1["m3_zero_rem_missing_count"] == 0
+    assert 0 < p1["elapsed_sec"] <= data["total_elapsed_sec"] + 1.0
     c49 = p1["cover_d49"]
     assert c49["empirical_failures"] == 0
     assert c49["covered_mod12"] == 288

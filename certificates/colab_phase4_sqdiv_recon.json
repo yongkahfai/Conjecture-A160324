@@ -116,7 +116,7 @@
       "empirical_failures": 0
     },
     "combined_union_density": 0.0012161599333610996,
-    "elapsed_sec": 14385.341
+    "elapsed_sec": 40.856
   },
   "probe2_forced_square_divisors": {
     "m_range": [12, 100],
@@ -131,7 +131,7 @@
       {"m": 52, "d": 7, "d_sq": 49, "C_m": 20272508, "fails": 0},
       {"m": 100, "d": 7, "d_sq": 49, "C_m": 288091196, "fails": 0}
     ],
-    "elapsed_sec": 0.353
+    "elapsed_sec": 0.18
   },
   "probe3_buffer_squaring_tower": {
     "overlap_by_t": [
@@ -164,7 +164,7 @@
       {"t": 3, "m_min": 7744, "Q0": 631, "L_bound": 4888357, "U0": 59923077, "degree": 9, "invariant_pass": true},
       {"t": 4, "m_min": 10816, "Q0": 901, "L_bound": 9747919, "U0": 116910150, "degree": 17, "invariant_pass": true}
     ],
-    "elapsed_sec": 0.336
+    "elapsed_sec": 0.162
   },
-  "total_elapsed_sec": 40.685
+  "total_elapsed_sec": 41.198
 }

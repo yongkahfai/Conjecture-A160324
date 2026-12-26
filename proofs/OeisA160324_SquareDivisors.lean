@@ -5,7 +5,7 @@ import OeisA160324_Quadratic
 import OeisA160324_SuperQuadratic
 
 /-!
-# OEIS A160324 Phase 4 (`v3.0`) — Square-Divisor Rotations & Super-Cubic Degree Tower
+# OEIS A160324 Phase 4 (`v3.1`) — Square-Divisor Rotations, `conjecture1` Bridge & Super-Cubic Degree Tower
 
 Building strictly on the immutable `v2.0` proof suite (`GaussEureka`,
 `OeisA160324_Target1`, `OeisA160324_Quadratic`, `OeisA160324_SuperQuadratic`),
@@ -21,7 +21,8 @@ we prove unconditionally (zero `sorry`, zero `native_decide`, standard Lean axio
    - `euler_rot_norm_sq`: integer `3×3` orthogonal similarities `Rᵀ R = d² I₃`.
    - `conjecture4_m3_pos_density_49`: `∀ k, Conjecture4At 3 (2401 * k + 400)` (0-split Weyl cover, 22 matrices, density `1/2401`).
    - `conjecture4_m3_pos_density_35`: `∀ k, Conjecture4At 3 (1225 * k + 204)` (2-way Weyl split, 19+17 matrices, density `1/1225`).
-   - Immediate `Conjecture2At 3` corollaries (`~0.1216%` combined union density).
+   - Immediate `Conjecture2At 3` corollaries and direct `OeisA160324.conjecture1` (`0 < a n`)
+     bridge corollaries (`~0.1216%` combined union density).
 
 3. **Part 3 (General `m ≥ 4` Remainder-Window Forced Square Divisors):**
    - `exists_remainder_dvd_sq`: for odd `d` coprime to `(m - 1)m(m + 1)` with `m ≥ d² + 2`,
@@ -33,6 +34,12 @@ we prove unconditionally (zero `sorry`, zero `native_decide`, standard Lean axio
    - `conjecture2_quintic`: `∀ m ≥ 40, ∀ n ≤ m^5 / 32, Conjecture2At m n`.
    - `eureka_step_overlap_general` and `conjecture2_degree_tower`:
      `∀ t m n, max 128 (16 * (4 * t + 10)^2) ≤ m → n ≤ 32 * m * (m / 64)^(2^t) → Conjecture2At m n`.
+
+5. **Part 5 (Direct `OeisA160324.conjecture1` Bridge Corollaries):**
+   - `conjecture1_exists_of_conjecture4At_three`: unpacks `Conjecture4At 3 n` to `∃ x y z, x² + p₅(y) + p₆(z) = n`.
+   - `conjecture1_of_conjecture4At_three`: proves `0 < OeisA160324.a n` directly from `Conjecture4At 3 n`.
+   - `conjecture1_pos_density_49` and `conjecture1_pos_density_35`: unconditional positive-density
+     progressions directly for Sun's `conjecture1` (`2401 * k + 400` and `1225 * k + 204`).
 -/
 
 namespace OeisA160324
@@ -1856,5 +1863,93 @@ theorem conjecture2_degree_tower (t m n : ℕ)
             hLU hstep hcovU
     obtain ⟨U_t, hUt_lb, hcov_t⟩ := htower t le_rfl
     exact conjecture2At_of_windowFree (hcov_t n (by omega) (by omega))
+
+/- Part 5: Direct `OeisA160324.conjecture1` (`0 < a n`) Bridge Corollaries -/
+
+/-- Exact unpacking of `Conjecture4At 3 n` into Sun's `conjecture1` existential form:
+`x² + p₅(y) + p₆(z) = n`. -/
+theorem conjecture1_exists_of_conjecture4At_three (n : ℕ) (h : Conjecture4At 3 n) :
+    ∃ x y z : ℕ, x ^ 2 + pentagonal y + hexagonal z = n := by
+  obtain ⟨x, y, z, r, hr, hsum⟩ := h
+  have hr0 : r = 0 := by omega
+  subst hr0
+  have hp4 : polygonalNumber 4 x = x ^ 2 := by
+    rw [polygonalNumber_eq_tri]
+    have ht := two_mul_tri x
+    rcases x with _ | x'
+    · simp [tri_zero]
+    · have : (4 - 2) * tri (x' + 1) + (x' + 1) = (x' + 1) * x' + (x' + 1) := by
+        show 2 * tri (x' + 1) + (x' + 1) = (x' + 1) * x' + (x' + 1)
+        simpa [Nat.add_sub_cancel] using congrArg (· + (x' + 1)) ht
+      rw [this]; ring
+  refine ⟨x, y, z, ?_⟩
+  change x ^ 2 + polygonalNumber 5 y + polygonalNumber 6 z = n
+  rw [← hp4]
+  simpa using hsum.symm
+
+/-- Direct bridge from `Conjecture4At 3 n` to the upstream `OeisA160324.conjecture1`
+target `0 < a n`. -/
+theorem conjecture1_of_conjecture4At_three (n : ℕ) (h : Conjecture4At 3 n) :
+    0 < a n := by
+  obtain ⟨x, y, z, heq⟩ := conjecture1_exists_of_conjecture4At_three n h
+  have hy_sq : y ^ 2 ≤ pentagonal y := by
+    change y ^ 2 ≤ polygonalNumber 5 y
+    rw [polygonalNumber_eq_tri]
+    have ht := two_mul_tri y
+    rcases y with _ | y'
+    · simp [tri_zero]
+    · have ht' : 2 * tri (y' + 1) = (y' + 1) * y' := by simpa [Nat.add_sub_cancel] using ht
+      show (y' + 1) ^ 2 ≤ 3 * tri (y' + 1) + (y' + 1)
+      nlinarith
+  have hz_sq : z ^ 2 ≤ hexagonal z := by
+    change z ^ 2 ≤ polygonalNumber 6 z
+    rw [polygonalNumber_eq_tri]
+    have ht := two_mul_tri z
+    rcases z with _ | z'
+    · simp [tri_zero]
+    · have ht' : 2 * tri (z' + 1) = (z' + 1) * z' := by simpa [Nat.add_sub_cancel] using ht
+      show (z' + 1) ^ 2 ≤ 4 * tri (z' + 1) + (z' + 1)
+      nlinarith
+  have hx_mem : x ∈ Finset.range (n.sqrt + 2) :=
+    Finset.mem_range.mpr (by have := Nat.le_sqrt.mpr (show x * x ≤ n by nlinarith); omega)
+  have hy_mem : y ∈ Finset.range (n.sqrt + 2) :=
+    Finset.mem_range.mpr (by have := Nat.le_sqrt.mpr (show y * y ≤ n by nlinarith); omega)
+  have hz_mem : z ∈ Finset.range (n.sqrt + 2) :=
+    Finset.mem_range.mpr (by have := Nat.le_sqrt.mpr (show z * z ≤ n by nlinarith); omega)
+  unfold a
+  dsimp only
+  have h1 : 1 ≤ ∑ z' ∈ Finset.range (n.sqrt + 2),
+      if x ^ 2 + pentagonal y + hexagonal z' = n then 1 else 0 := by
+    have hle := Finset.single_le_sum
+      (f := fun z' => if x ^ 2 + pentagonal y + hexagonal z' = n then 1 else 0)
+      (fun _ _ => Nat.zero_le _) hz_mem
+    simpa [heq] using hle
+  have h2 : 1 ≤ ∑ y' ∈ Finset.range (n.sqrt + 2),
+      ∑ z' ∈ Finset.range (n.sqrt + 2),
+        if x ^ 2 + pentagonal y' + hexagonal z' = n then 1 else 0 :=
+    le_trans h1 (Finset.single_le_sum
+      (f := fun y' => ∑ z' ∈ Finset.range (n.sqrt + 2),
+        if x ^ 2 + pentagonal y' + hexagonal z' = n then 1 else 0)
+      (fun _ _ => Nat.zero_le _) hy_mem)
+  have h3 : 1 ≤ ∑ x' ∈ Finset.range (n.sqrt + 2),
+      ∑ y' ∈ Finset.range (n.sqrt + 2),
+        ∑ z' ∈ Finset.range (n.sqrt + 2),
+          if x' ^ 2 + pentagonal y' + hexagonal z' = n then 1 else 0 :=
+    le_trans h2 (Finset.single_le_sum
+      (f := fun x' => ∑ y' ∈ Finset.range (n.sqrt + 2),
+        ∑ z' ∈ Finset.range (n.sqrt + 2),
+          if x' ^ 2 + pentagonal y' + hexagonal z' = n then 1 else 0)
+      (fun _ _ => Nat.zero_le _) hx_mem)
+  omega
+
+/-- Unconditional positive-density progression for Sun's `conjecture1` (`d = 49`,
+density `1/2401`). -/
+theorem conjecture1_pos_density_49 (k : ℕ) : 0 < a (2401 * k + 400) :=
+  conjecture1_of_conjecture4At_three _ (conjecture4_m3_pos_density_49 k)
+
+/-- Unconditional positive-density progression for Sun's `conjecture1` (`d = 35`,
+density `1/1225`). -/
+theorem conjecture1_pos_density_35 (k : ℕ) : 0 < a (1225 * k + 204) :=
+  conjecture1_of_conjecture4At_three _ (conjecture4_m3_pos_density_35 k)
 
 end OeisA160324

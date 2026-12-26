@@ -5,7 +5,7 @@ import OeisA160324_SuperQuadratic
 import OeisA160324_SquareDivisors
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–4, 48 Theorems)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–4, 52 Theorems)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -60,3 +60,7 @@ import OeisA160324_SquareDivisors
 #print axioms OeisA160324.conjecture2_quintic
 #print axioms OeisA160324.eureka_step_overlap_general
 #print axioms OeisA160324.conjecture2_degree_tower
+#print axioms OeisA160324.conjecture1_exists_of_conjecture4At_three
+#print axioms OeisA160324.conjecture1_of_conjecture4At_three
+#print axioms OeisA160324.conjecture1_pos_density_49
+#print axioms OeisA160324.conjecture1_pos_density_35
