@@ -193,3 +193,58 @@ def test_phase4_sqdiv_recon_schema() -> None:
     assert p3["quintic_all_m_ge_40_pass"] is True
     for row in p3["tower_invariant_checks"]:
         assert row["invariant_pass"] is True
+
+
+def test_phase5_multilayer_recon_schema() -> None:
+    from fractions import Fraction
+    import itertools
+    import math
+
+    recon_path = CERT_DIR / "colab_phase5_multilayer_recon.json"
+    if not recon_path.exists():
+        pytest.skip("colab_phase5_multilayer_recon.json not generated yet")
+    data: Dict[str, Any] = json.loads(recon_path.read_text(encoding="utf-8"))
+    assert data.get("problem") == "OeisA160324.phase5_multilayer_recon"
+
+    p1 = data["probe1_multilayer_and_r3"]
+    assert p1["m_range"] == [3, 120]
+    assert p1["r3_balancing"]["strict_failures_mod01"] == 0
+    assert p1["r3_balancing"]["checked_triples_q_3_360_mod01"] >= 1000
+    assert p1["multi_layer_union"]["gaps_under_1p5_m2"] == []
+    assert p1["multi_layer_union"]["gaps_under_2_m2"] == []
+    for k, v in p1["unconditional_m_add_K_check"].items():
+        assert v["all_m_5_120_pass"] is True, f"Failed {k}: {v}"
+    for row in p1["tight_union_check"]:
+        assert row["passes_m_mul_m"] is True and row["passes_1p5_m2"] is True
+    for row in p1["conjecture2_sharpening"]["tower_4m_m8_checks"]:
+        assert row["ok_base_4m_m8"] is True and row["ok_step_9_8"] is True
+
+    p2 = data["probe2_conjecture1_density_boost"]
+    assert p2["base_moduli"] == [49, 35]
+    selected = p2["selected_moduli"]
+    assert 3 <= len(selected) <= 4
+    union_moduli = p2["union_moduli"]
+    assert union_moduli == [49, 35] + selected
+
+    # Independently recompute exact inclusion-exclusion density
+    dens = Fraction(0, 1)
+    for r in range(1, len(union_moduli) + 1):
+        sign = 1 if r % 2 == 1 else -1
+        for combo in itertools.combinations(union_moduli, r):
+            L = 1
+            for d in combo:
+                L = math.lcm(L, d)
+            dens += Fraction(sign, L * L)
+    assert dens.numerator == p2["union_density_num"]
+    assert dens.denominator == p2["union_density_den"]
+    assert dens > Fraction(1, 400), f"Density {float(dens):.6f} <= 0.25%"
+
+    # Independently verify every selected rotation cover
+    assert len(p2["selected_covers"]) == len(selected)
+    for entry in p2["selected_covers"]:
+        d = entry["d"]
+        assert d * d == 6 * entry["r"] + 1
+        assert p2["empirical_failures_by_d"][str(d)] == 0
+        for rl, cov in zip(entry["rays"], entry["covers"]):
+            assert len(cov) <= 25
+            _check_rotation_cover(cov, d, rl)

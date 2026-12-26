@@ -38,6 +38,16 @@ srcDir = "proofs"
 roots = ["OeisA160324_SquareDivisors"]
 
 [[lean_lib]]
+name = "LegendreThreeSquares"
+srcDir = "proofs"
+roots = ["LegendreThreeSquares"]
+
+[[lean_lib]]
+name = "OeisA160324_MultiLayer"
+srcDir = "proofs"
+roots = ["OeisA160324_MultiLayer"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 
