@@ -11,6 +11,14 @@ theorem conjecture4 (m : ℕ) (hm : 2 < m) (n : ℕ) :
       n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3 + r
 ```
 
+## Documentation & White Paper
+
+- **Bilingual White Paper (English + 简体中文, arXiv / ITP / CPP style):**
+  - PDF: [`docs/WHITEPAPER_A160324_BILINGUAL.pdf`](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
+  - Markdown: [`docs/WHITEPAPER_A160324_BILINGUAL.md`](docs/WHITEPAPER_A160324_BILINGUAL.md)
+  - XeLaTeX source: [`docs/WHITEPAPER_A160324_BILINGUAL.tex`](docs/WHITEPAPER_A160324_BILINGUAL.tex)
+- **Verification Walkthrough:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
+
 ## Scope & Status
 
 - **Formally proved in Lean 4** (compiled with `-DwarningAsError=true`, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
@@ -22,6 +30,8 @@ theorem conjecture4 (m : ℕ) (hm : 2 < m) (n : ℕ) :
 
 | Path | Description |
 | :--- | :--- |
+| `docs/WHITEPAPER_A160324_BILINGUAL.*` | Bilingual (EN / 简体中文) white paper in Markdown, XeLaTeX, and compiled PDF formats. |
+| `WALKTHROUGH.md` | Sanitized repository walkthrough covering proofs, axiom audit, and Colab runs. |
 | `proofs/GaussEureka.lean` | From-scratch Ankeny (1957) proof of `sum_three_squares_of_mod_eight_eq_three` and `gauss_eureka`. |
 | `proofs/OeisA160324_Target1.lean` | Polygonal decompositions, covering lemmas, sharp `n ≤ 2 * m` bound, kernel-checked base cases (`m = 3, 4`, `n ≤ 40`), and `conjecture2At_of_conjecture4At`. |
 | `proofs/OeisA160324_Quadratic.lean` | Canonical Eureka ordering, window stitching, polynomial `Q → Q + 1` overlap inequality (`eureka_step_overlap`), `[0, 3m + 3]` bridge, and headline theorems `conjecture4_quadratic` and `conjecture2_quadratic`. |
