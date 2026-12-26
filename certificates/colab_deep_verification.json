@@ -1,0 +1,25 @@
+{
+  "problem": "OeisA160324.conjecture4",
+  "backend": "colab-numba-cpu-deep",
+  "elapsed_sec": 4.16,
+  "total_pairs_checked": 27000017,
+  "results": [
+    {"m": 3, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 111, "raw_zeros_r0": 0, "elapsed_s": 0.89},
+    {"m": 4, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 129, "raw_zeros_r0": 7, "elapsed_s": 0.615},
+    {"m": 5, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 145, "raw_zeros_r0": 18, "elapsed_s": 0.481},
+    {"m": 6, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 4, "arg_min_ways_n_ge_100": 126, "raw_zeros_r0": 33, "elapsed_s": 0.422},
+    {"m": 7, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 5, "arg_min_ways_n_ge_100": 104, "raw_zeros_r0": 75, "elapsed_s": 0.355},
+    {"m": 8, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 4, "arg_min_ways_n_ge_100": 278, "raw_zeros_r0": 119, "elapsed_s": 0.285},
+    {"m": 9, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 4, "arg_min_ways_n_ge_100": 104, "raw_zeros_r0": 179, "elapsed_s": 0.264},
+    {"m": 10, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 5, "arg_min_ways_n_ge_100": 125, "raw_zeros_r0": 253, "elapsed_s": 0.254},
+    {"m": 12, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 107, "raw_zeros_r0": 594, "elapsed_s": 0.215},
+    {"m": 15, "limit_n": 2000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 131, "raw_zeros_r0": 1049, "elapsed_s": 0.183},
+    {"m": 20, "limit_n": 1000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 106, "raw_zeros_r0": 2719, "elapsed_s": 0.049},
+    {"m": 25, "limit_n": 1000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 131, "raw_zeros_r0": 5823, "elapsed_s": 0.042},
+    {"m": 30, "limit_n": 1000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 156, "raw_zeros_r0": 10412, "elapsed_s": 0.035},
+    {"m": 40, "limit_n": 1000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 2, "arg_min_ways_n_ge_100": 206, "raw_zeros_r0": 25866, "elapsed_s": 0.026},
+    {"m": 50, "limit_n": 1000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 1, "arg_min_ways_n_ge_100": 102, "raw_zeros_r0": 48065, "elapsed_s": 0.021},
+    {"m": 75, "limit_n": 1000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 1, "arg_min_ways_n_ge_100": 152, "raw_zeros_r0": 145900, "elapsed_s": 0.014},
+    {"m": 100, "limit_n": 1000000, "counterexample": -1, "min_ways": 1, "min_ways_n_ge_100": 1, "arg_min_ways_n_ge_100": 100, "raw_zeros_r0": 258854, "elapsed_s": 0.011}
+  ]
+}
