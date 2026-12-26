@@ -1,5 +1,7 @@
 # OEIS A160324 Conjecture 4 & Conjecture 2 — Lean 4 Quadratic-Regime Proofs
 
+**Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`)
+
 Formal Lean 4 proofs and computational verification certificates for **OEIS A160324 Conjecture 4** (Zhi-Wei Sun, 2009) and its corollary **Conjecture 2**, matching the upstream statement in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/OEIS/160324.lean`):
 
 ```lean
