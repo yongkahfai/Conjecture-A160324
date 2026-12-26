@@ -148,7 +148,7 @@ def sum_three_squares_fast(target: int) -> Tuple[int, int, int]:
 
 
 def run_probe_1() -> Dict[str, Any]:
-    t0 = time.perf_counter()
+    t_start = time.perf_counter()
     # 1a. Verify m=3 orthogonal sphere bijection across 0 <= n <= 100,000
     n_max = 100_000
     covered = bytearray(n_max + 1)
@@ -266,7 +266,7 @@ def run_probe_1() -> Dict[str, Any]:
         if not hit35:
             emp35_fails += 1
 
-    elapsed = time.perf_counter() - t0
+    elapsed = time.perf_counter() - t_start
     return {
         "n_max": n_max,
         "bijection_checks": bijection_checks,
@@ -313,7 +313,7 @@ def run_probe_1() -> Dict[str, Any]:
 
 
 def run_probe_2() -> Dict[str, Any]:
-    t0 = time.perf_counter()
+    t_start = time.perf_counter()
     checked_pairs = 0
     checked_triples = 0
     failures = 0
@@ -341,7 +341,7 @@ def run_probe_2() -> Dict[str, Any]:
             if m in (12, 27, 52, 100):
                 sample_stats.append({"m": m, "d": d, "d_sq": d2, "C_m": C_m, "fails": pair_fails})
 
-    elapsed = time.perf_counter() - t0
+    elapsed = time.perf_counter() - t_start
     return {
         "m_range": [12, 100],
         "d_values": [3, 5, 7],
@@ -380,7 +380,7 @@ def zcount(a: int, b: int, c: int) -> int:
 
 
 def run_probe_3() -> Dict[str, Any]:
-    t0 = time.perf_counter()
+    t_start = time.perf_counter()
     # 3a. Exact Lean Canonical overlap failure sweep for t in [1..8], Q in [1..500]
     cache: Dict[int, List[Tuple[int, int, int]]] = {Q: canonical_triples(Q) for Q in range(1, 502)}
     overlap_by_t = []
@@ -477,7 +477,7 @@ def run_probe_3() -> Dict[str, Any]:
             "invariant_pass": step_ok,
         })
 
-    elapsed = time.perf_counter() - t0
+    elapsed = time.perf_counter() - t_start
     return {
         "overlap_by_t": overlap_by_t,
         "quintic_smallest_m_for_m5_div_32": smallest_m_div32,
