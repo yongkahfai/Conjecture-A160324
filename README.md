@@ -1,4 +1,4 @@
-# OEIS A160324 Conjecture 4 & Conjecture 2 — Lean 4 Formalization (`v2.0`)
+# OEIS A160324 Conjecture 4 & Conjecture 2 — Lean 4 Formalization (`v3.0`)
 
 **Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`)
 
@@ -13,7 +13,7 @@ theorem conjecture4 (m : ℕ) (hm : 2 < m) (n : ℕ) :
       n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3 + r
 ```
 
-## Documentation & White Paper (`v2.0`)
+## Documentation & White Paper (`v3.0`)
 
 - **Bilingual White Paper (English + 简体中文, arXiv / ITP / CPP style):**
   - PDF: [`docs/WHITEPAPER_A160324_BILINGUAL.pdf`](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
@@ -21,37 +21,50 @@ theorem conjecture4 (m : ℕ) (hm : 2 < m) (n : ℕ) :
   - XeLaTeX source: [`docs/WHITEPAPER_A160324_BILINGUAL.tex`](docs/WHITEPAPER_A160324_BILINGUAL.tex)
 - **Verification Walkthrough:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
 
-## Headline Verified Results (`34` Audited Theorems, `3,105` Lines of Lean 4)
+## Headline Verified Results (`48` Audited Theorems, `4,965` Lines of Lean 4)
 
-All 4 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` (or strict subsets) only:
+All 5 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` (or strict subsets) only:
 
 1. **Gauss's Eureka Theorem (`proofs/GaussEureka.lean`, 1,006 lines):** From-scratch Ankeny (1957) geometry-of-numbers proof (not in Mathlib4 `v4.36.0` or `v4.38.0-rc2`).
 2. **Quadratic Regime (`proofs/OeisA160324_Target1.lean`, 351 lines; `proofs/OeisA160324_Quadratic.lean`, 637 lines):** `∀ m > 2, ∀ n ≤ m * (m + 1)` for both `conjecture4` and `conjecture2`.
-3. **Phase 3 (`v2.0`) Breakthroughs (`proofs/OeisA160324_SuperQuadratic.lean`, 1,111 lines — Phase 1–2 files 100% untouched):**
+3. **Phase 3 (`v2.0`) Breakthroughs (`proofs/OeisA160324_SuperQuadratic.lean`, 1,111 lines):**
    - Exact **6-permutation covering theorem** (`canonical_covers_of_six_perm`), doubling allowable spread to `2 * (m - 2)`.
    - Exact **mod-3 triangular splitting** (`tri_split_mod3`, `gauss_eureka_nonskew`) & **`conjecture4_beyond_quadratic`**: `∀ m > 2, ∀ n ≤ m * (m + 2), Conjecture4At m n`.
    - Tightened overlap (`eureka_step_overlap_tight`) giving `r ≤ m - 4` on `[2m + 3, m * (m - 1)]` (`m ≥ 5`).
-   - Unconditional **cubic `Ω(m³)` theorem for `conjecture2`**: `conjecture2_cubic_exact` (`∀ m > 2`) and **`conjecture2_cubic`**: `∀ m ≥ 12, ∀ n ≤ m ^ 3 / 4, Conjecture2At m n`.
+   - Unconditional **cubic `Ω(m³)` theorem for `conjecture2`**: `conjecture2_cubic_exact` & **`conjecture2_cubic`** (`∀ m ≥ 12, ∀ n ≤ m ^ 3 / 4`).
    - Explicit **unbounded (`n → ∞`) infinite families** for both conjectures plus three exact zero-remainder `m = 3` quadratic families (`9k^2 + 1`, `3k^2 - k`, `9 * tri k + 3k`).
+4. **Phase 4 (`v3.0`) Breakthroughs (`proofs/OeisA160324_SquareDivisors.lean`, 1,860 lines — all 4 `v2.0` modules byte-identical):**
+   - **`m = 3` orthogonal octant sphere bijection & even-sphere Ankeny theorem:** `m3_orthogonal_sphere_int`, `m3_of_orthogonal_cone`, and `sum_three_squares_of_two_mul_odd` (via `GaussEureka.unimodular_three_represents_sq`).
+   - **Unconditional positive-density arithmetic progressions for `m = 3` (pure kernel `decide`, zero lookup tables):**
+     - `conjecture4_m3_pos_density_49` (`∀ k, Conjecture4At 3 (2401 * k + 400)`, 0-split Weyl cover, 22 matrices, density `1/2401`).
+     - `conjecture4_m3_pos_density_35` (`∀ k, Conjecture4At 3 (1225 * k + 204)`, 2-way Weyl split, 19+17 matrices, density `1/1225`).
+     - Combined union asymptotic density: **`≈ 0.1216%`**, with immediate `Conjecture2At 3` corollaries.
+   - **Forced square divisors for general `m ≥ d² + 2`:** `exists_remainder_dvd_sq` forces `d² ∣ 8(m - 1)m(m + 1)(n - r) + C_m` via `r ≤ m - 3`.
+   - **Polygonal buffer-squaring engine for `conjecture2`:**
+     - `conjecture2_buffer_extend` (generic `Nat.findGreatest` buffer-squaring step).
+     - **`conjecture2_quintic`**: `∀ m ≥ 40, ∀ n ≤ m ^ 5 / 32, Conjecture2At m n`.
+     - **`conjecture2_degree_tower` (`Ω(m^(2^t + 1))` super-polynomial tower)**: `∀ t m n, max 128 (16 * (4 * t + 10)^2) ≤ m → n ≤ 32 * m * (m / 64) ^ (2 ^ t) → Conjecture2At m n`.
 
-> **Open-Problem Status:** Unrestricted `conjecture4` (`n > m * (m + 2)`), unrestricted `conjecture2` (`n > m^3 / 4`), and `m = 3` for large squarefree `6n + 1` remain open research problems in mathematics.
+> **Open-Problem Status:** Unrestricted `conjecture4` (`n > m * (m + 2)`), unrestricted `conjecture2` (fixed `m`, arbitrarily large `n`), and `m = 3` for large squarefree `6n + 1` remain open research problems in mathematics.
 
 ## Repository Layout
 
 | Path | Description |
 | :--- | :--- |
-| `docs/WHITEPAPER_A160324_BILINGUAL.*` | Bilingual `v2.0` (EN / 简体中文) white paper in Markdown, XeLaTeX, and compiled PDF. |
-| `WALKTHROUGH.md` | Sanitized repository walkthrough covering Phases 1–3, 34-theorem axiom audit, and Colab runs. |
+| `docs/WHITEPAPER_A160324_BILINGUAL.*` | Bilingual `v3.0` (EN / 简体中文) white paper in Markdown, XeLaTeX, and compiled PDF. |
+| `WALKTHROUGH.md` | Sanitized repository walkthrough covering Phases 1–4, 48-theorem axiom audit, and Colab runs. |
 | `proofs/GaussEureka.lean` | From-scratch Ankeny (1957) proof of `sum_three_squares_of_mod_eight_eq_three` and `gauss_eureka`. |
 | `proofs/OeisA160324_Target1.lean` | Polygonal decompositions, covering lemmas, sharp `n ≤ 2 * m` bound, base cases (`m = 3, 4`), and `conjecture2At_of_conjecture4At`. |
 | `proofs/OeisA160324_Quadratic.lean` | Canonical Eureka ordering, 4-perm stitching, unbounded `Q → Q + 1` overlap, and quadratic regime theorems. |
 | `proofs/OeisA160324_SuperQuadratic.lean` | Phase 3: 6-perm covering, `tri_split_mod3`, `conjecture4_beyond_quadratic`, `conjecture2_cubic`, and unbounded families. |
-| `scripts/verify_lean.ps1` | Strict PowerShell verifier across all 4 Lean modules (`-DwarningAsError=true`, `#print axioms`). |
-| `scripts/check_axioms.lean` | `#print axioms` audit across all 34 theorems. |
-| `scripts/verify_witnesses.py` | Exact Python `int` witness verifier and `pytest` schema suite (`4 passed`). |
+| `proofs/OeisA160324_SquareDivisors.lean` | Phase 4: `m = 3` sphere bijection, even-sphere Ankeny, positive-density APs (`d = 49, 35`), `exists_remainder_dvd_sq`, `conjecture2_quintic`, and `conjecture2_degree_tower`. |
+| `scripts/verify_lean.ps1` | Strict PowerShell verifier across all 5 Lean modules (`-DwarningAsError=true`, `#print axioms`). |
+| `scripts/check_axioms.lean` | `#print axioms` audit across all 48 theorems. |
+| `scripts/verify_witnesses.py` | Exact Python `int` witness verifier and `pytest` schema suite (`5 passed`). |
 | `colab_jobs/sieve_window_coverage.py` | Numba / PyTorch / NumPy sieve for ordered triangular coverage and full checks. |
 | `colab_jobs/sieve_superquadratic.py` | Phase 3 reconnaissance script (6-perm criterion, mod-3 split, multi-`Q` union, gap diagnostics). |
-| `certificates/` | Verified smoke witnesses, Colab 27M deep sieve, ordered coverage, and Phase 3 recon JSON summaries. |
+| `colab_jobs/sieve_phase4_sqdiv.py` | Phase 4 reconnaissance script (`m = 3` sphere bijection, `d = 49/35` covers, square divisors, quintic & tower bounds). |
+| `certificates/` | Verified smoke witnesses, Colab 27M deep sieve, ordered coverage, Phase 3 recon, and Phase 4 recon JSON summaries. |
 | `GEMINI.md` | Project conventions and verification guardrails. |
 
 ## Reproduction

@@ -118,3 +118,77 @@ def test_superquadratic_recon_schema() -> None:
     for diag in data.get("isolated_gap_diagnostics", []):
         for w in diag.get("covered_in_full_conjecture_by", []):
             verify_witness(w)
+
+
+def _check_rotation_cover(
+    matrices: List[List[List[int]]],
+    d: int,
+    rays: List[List[int]],
+) -> None:
+    d2 = d * d
+    valid_res = [
+        (a, b, c)
+        for a in range(12)
+        for b in range(12)
+        for c in range(12)
+        if (a * a + b * b + c * c) % 12 == 2
+    ]
+    assert len(valid_res) == 288
+    covered: Set[Tuple[int, int, int]] = set()
+    for R in matrices:
+        assert len(R) == 3 and all(len(row) == 3 for row in R)
+        # Check R^T R = d^2 I_3
+        for j in range(3):
+            for k in range(3):
+                dot = sum(R[i][j] * R[i][k] for i in range(3))
+                assert dot == (d2 if j == k else 0), f"Orthogonality failed for d={d}: {R}"
+        # Check rays map to nonnegative octant
+        for rx, ry, rz in rays:
+            s = R[0][0] * rx + R[0][1] * ry + R[0][2] * rz
+            t = R[1][0] * rx + R[1][1] * ry + R[1][2] * rz
+            u = R[2][0] * rx + R[2][1] * ry + R[2][2] * rz
+            assert s - t >= 0 and s + t - 2 * u >= 0 and s + t + u >= 0, (
+                f"Ray {(rx, ry, rz)} left cone under {R}"
+            )
+        # Accumulate mod-12 coverage
+        for a, b, c in valid_res:
+            s = R[0][0] * a + R[0][1] * b + R[0][2] * c
+            t = R[1][0] * a + R[1][1] * b + R[1][2] * c
+            u = R[2][0] * a + R[2][1] * b + R[2][2] * c
+            if (s - t + 1) % 6 == 0 and (s + t - 2 * u + 3) % 12 == 0 and (s + t + u) % 6 == 0:
+                covered.add((a, b, c))
+    assert len(covered) == 288, f"Incomplete mod-12 cover for d={d}: {len(covered)}/288"
+
+
+def test_phase4_sqdiv_recon_schema() -> None:
+    recon_path = CERT_DIR / "colab_phase4_sqdiv_recon.json"
+    if not recon_path.exists():
+        pytest.skip("colab_phase4_sqdiv_recon.json not generated yet")
+    data: Dict[str, Any] = json.loads(recon_path.read_text(encoding="utf-8"))
+    assert data.get("problem") == "OeisA160324.phase4_square_divisors_recon"
+
+    p1 = data["probe1_m3_sphere_and_rotations"]
+    assert p1["n_max"] == 100_000
+    assert p1["bijection_failures"] == 0
+    assert p1["m3_zero_rem_missing_count"] == 0
+    c49 = p1["cover_d49"]
+    assert c49["empirical_failures"] == 0
+    assert c49["covered_mod12"] == 288
+    _check_rotation_cover(c49["matrices"], 49, c49["rays"])
+
+    c35 = p1["cover_d35"]
+    assert c35["empirical_failures"] == 0
+    assert c35["covered_mod12_a"] == 288 and c35["covered_mod12_b"] == 288
+    _check_rotation_cover(c35["matrices_a"], 35, c35["rays_a"])
+    _check_rotation_cover(c35["matrices_b"], 35, c35["rays_b"])
+
+    p2 = data["probe2_forced_square_divisors"]
+    assert p2["checked_m_d_pairs"] > 0
+    assert p2["failures"] == 0
+
+    p3 = data["probe3_buffer_squaring_tower"]
+    ov_by_t = {row["t"]: row for row in p3["overlap_by_t"]}
+    assert ov_by_t[2]["max_fail_Q"] == 2
+    assert p3["quintic_all_m_ge_40_pass"] is True
+    for row in p3["tower_invariant_checks"]:
+        assert row["invariant_pass"] is True

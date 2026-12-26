@@ -2,9 +2,10 @@ import GaussEureka
 import OeisA160324_Target1
 import OeisA160324_Quadratic
 import OeisA160324_SuperQuadratic
+import OeisA160324_SquareDivisors
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–3, 34 Theorems)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–4, 48 Theorems)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -44,3 +45,18 @@ import OeisA160324_SuperQuadratic
 #print axioms OeisA160324.conjecture4_m3_nine_mul_sq_add_one
 #print axioms OeisA160324.conjecture4_m3_three_mul_sq_sub
 #print axioms OeisA160324.conjecture4_m3_diagonal
+
+#print axioms OeisA160324.m3_orthogonal_sphere_int
+#print axioms OeisA160324.m3_of_orthogonal_cone
+#print axioms OeisA160324.sum_three_squares_of_two_mul_odd
+#print axioms OeisA160324.euler_rot_norm_sq
+#print axioms OeisA160324.conjecture4_m3_pos_density_49
+#print axioms OeisA160324.conjecture4_m3_pos_density_35
+#print axioms OeisA160324.conjecture2_m3_pos_density_49
+#print axioms OeisA160324.conjecture2_m3_pos_density_35
+#print axioms OeisA160324.exists_remainder_dvd_sq
+#print axioms OeisA160324.conjecture2_buffer_extend
+#print axioms OeisA160324.conjecture4_slack2_interval
+#print axioms OeisA160324.conjecture2_quintic
+#print axioms OeisA160324.eureka_step_overlap_general
+#print axioms OeisA160324.conjecture2_degree_tower

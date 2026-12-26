@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=1.8cm,top=1.9cm,bottom=1.9cm]{geometry}
+\usepackage[margin=1.75cm,top=1.85cm,bottom=1.85cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -12,7 +12,6 @@
 \usepackage{xeCJK}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!60!black,citecolor=blue!55!black]{hyperref}
 
-% Cross-platform CJK font fallback (Linux Colab / Windows / TeX Live)
 \IfFontExistsTF{Noto Serif CJK SC}{
   \setCJKmainfont{Noto Serif CJK SC}
 }{
@@ -43,36 +42,29 @@
   }
 }
 
-\setlength{\parskip}{0.42em}
+\setlength{\parskip}{0.4em}
 \setlength{\parindent}{0pt}
 \setlength{\headheight}{14pt}
 
-% Theorem environments
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 
-% Clean callout box without needing tcolorbox (uses lrbox for balanced braces)
 \newsavebox{\scopeboxsave}
 \newenvironment{scopebox}[1]{%
   \par\medskip
   \begin{lrbox}{\scopeboxsave}%
   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
-  \vspace{0.28em}\textbf{#1}\par\vspace{0.22em}%
+  \vspace{0.26em}\textbf{#1}\par\vspace{0.2em}%
 }{%
-  \vspace{0.28em}%
+  \vspace{0.26em}%
   \end{minipage}%
   \end{lrbox}%
   \noindent\fcolorbox{blue!45!black}{blue!4!white}{\usebox{\scopeboxsave}}%
   \par\medskip
 }
 
-% Lean 4 listing style
 \lstdefinelanguage{Lean4}{
   keywords={def,theorem,lemma,example,by,let,have,show,from,fun,if,then,else,match,with,import,namespace,end,open,private,forall,exists,Prop,Type,Bool,true,false,decide,omega,ring,simp,rw,exact,apply,refine,obtain,rcases,induction,cases,intro,calc,linarith,nlinarith,subst},
   sensitive=true,
@@ -92,26 +84,25 @@
   columns=fullflexible,
   keepspaces=true,
   mathescape=true,
-  aboveskip=0.5em,
-  belowskip=0.5em
+  aboveskip=0.45em,
+  belowskip=0.45em
 }
 
-% Running headers and footers
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textit{OEIS A160324 in Lean 4 (\texttt{v2.0}: Quadratic \& Cubic Regimes)}}
+\fancyhead[L]{\small\textit{OEIS A160324 in Lean 4 (\texttt{v3.0}: Positive-Density $m{=}3$ \& Degree Tower)}}
 \fancyhead[R]{\small\textit{EN / 简体中文}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-\title{\textbf{Formalizing OEIS A160324 Conjectures 4 and 2 in Lean 4:\\From Gauss's Eureka Theorem to the Quadratic \& Cubic Regimes (\texttt{v2.0})}\\[0.45em]
-\Large OEIS A160324 猜想 4 与猜想 2 的 Lean 4 形式化证明：\\从高斯尤里卡定理到二次与三次区间（\texttt{v2.0}）}
+\title{\textbf{Formalizing OEIS A160324 Conjectures 4 and 2 in Lean 4:\\Positive-Density Progressions \& a Super-Polynomial Degree Tower (\texttt{v3.0})}\\[0.45em]
+\Large OEIS A160324 猜想 4 与猜想 2 的 Lean 4 形式化证明：\\正密度等差数列与超多项式次数塔（\texttt{v3.0}）}
 
 \author{Jeff Yong Kah Fai (杨家辉)\\[0.3em]
 \small Repository: \url{https://github.com/yongkahfai/Conjecture-A160324}\\
 \small Upstream Target: \texttt{FormalConjectures.OEIS.\guillemotleft 160324\guillemotright} (Lean \texttt{v4.36.0}, commit \texttt{685248b9})}
 
-\date{December 26, 2026 \quad (\texttt{v2.0}, Phases 1--3)}
+\date{December 26, 2026 \quad (\texttt{v3.0}, Phases 1--4)}
 
 \begin{document}
 \sloppy
@@ -120,155 +111,124 @@
 
 \begin{abstract}
 \textbf{English.}
-We present a complete, zero-\texttt{sorry}, zero-\texttt{native\_decide} Lean~4 formalization establishing unconditional polynomial and unbounded results for \textbf{Zhi-Wei Sun's Conjecture~4 and Conjecture~2} from OEIS~A160324, matching \texttt{google-deepmind/formal-conjectures}. Because neither Gauss's Eureka theorem nor Legendre's three-square theorem exists in Mathlib4 (\texttt{v4.36.0} or \texttt{v4.38.0-rc2}), we first formalize \textbf{Gauss's Eureka theorem} from scratch in Lean~4 (\texttt{proofs/GaussEureka.lean}, 1,006 lines) following Ankeny's (1957) proof. Building on Phase~2's complete quadratic regime $n \le m(m+1)$ (\texttt{Target1}, 351 lines; \texttt{Quadratic}, 637 lines), \textbf{Phase~3 (\texttt{v2.0}, \texttt{proofs/OeisA160324\_SuperQuadratic.lean}, 1,111 lines)} keeps all Phase~1--2 modules byte-identical and proves: (1) the \textbf{exact 6-permutation adjacent-spread covering theorem}, doubling allowable spread to $2(m-2)$; (2) the \textbf{mod-3 triangular splitting identity} (\texttt{tri\_split\_mod3}), extending \textbf{\texttt{conjecture4} unconditionally to $n \le m(m+2)$}; (3) a \textbf{tightened cross-level overlap theorem} yielding \texttt{conjecture4} with $r \le m-4$ on $[2m+3, m(m-1)]$ for $m \ge 5$; (4) an \textbf{unconditional cubic $\Omega(m^3)$ theorem for \texttt{conjecture2}} (\texttt{conjecture2\_cubic}: $\forall m \ge 12,\; n \le \lfloor m^3/4 \rfloor$); and (5) \textbf{explicit unbounded ($n \to \infty$) infinite families} for both conjectures plus three exact quadratic families for $m=3$. All \textbf{34 audited theorems} across 4 Lean modules (3,105 lines) compile with \texttt{-DwarningAsError=true} using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (or subsets). Computational checks include exact Python verification (\texttt{pytest}: 4/4 passed), live Google Colab deep sieves across \textbf{27,000,017} $(m,n)$ pairs (0 counterexamples), and Phase~3 reconnaissance across $m \in [4,120]$ (\textbf{7,140} triples verifying the 6-permutation criterion with \textbf{0 violations}). Unrestricted conjectures ($n > m(m+2)$ for \texttt{conjecture4}, $n > m^3/4$ for \texttt{conjecture2}, and $m=3$ large squarefree $6n+1$) remain open.
+We present a complete, zero-\texttt{sorry}, zero-\texttt{native\_decide} Lean~4 formalization establishing unconditional polynomial, super-polynomial, positive-density, and unbounded results for \textbf{Zhi-Wei Sun's Conjecture~4 and Conjecture~2} from OEIS~A160324, exactly matching \texttt{google-deepmind/formal-conjectures}. All four \texttt{v2.0} modules (3,105 lines: \texttt{GaussEureka}, \texttt{Target1}, \texttt{Quadratic}, \texttt{SuperQuadratic}) remain byte-for-byte untouched. \textbf{New in \texttt{v3.0} (Phase~4, \texttt{proofs/OeisA160324\_SquareDivisors.lean}, 1,860 lines)}, we prove unconditionally: (1)~the exact $m=3$ orthogonal octant sphere bijection $s^2+t^2+u^2=2(6n+1)$ and a direct Ankeny even-sphere theorem (\texttt{sum\_three\_squares\_of\_two\_mul\_odd}); (2)~\textbf{two positive-density arithmetic progressions for $m=3$} verified by pure kernel \texttt{decide} (zero lookup tables): $n=2401k+400$ (22 matrices, 0-split Weyl cover, density $1/2401$) and $n=1225k+204$ ($19+17$ matrices, 2-way Weyl split, density $1/1225$; \textbf{combined union density $\approx 0.1216\%$}) with \texttt{Conjecture2At 3} corollaries; (3)~\texttt{exists\_remainder\_dvd\_sq} forcing $d^2 \mid 8(m-1)m(m+1)(n-r)+C_m$ via $r\le m-3$ whenever $m\ge d^2+2$; and (4)~the \textbf{polygonal buffer-squaring engine} for \texttt{conjecture2}, yielding \textbf{\texttt{conjecture2\_quintic}} ($\forall m\ge 40, n\le \lfloor m^5/32\rfloor$) and the \textbf{super-polynomial degree-doubling tower} \textbf{\texttt{conjecture2\_degree\_tower}} ($\forall t, m\ge\max(128,16(4t+10)^2), n\le 32m\lfloor m/64\rfloor^{2^t}=\Omega(m^{2^t+1})$). All \textbf{48 audited theorems} across 5 modules (\textbf{4,965 lines}) compile under \texttt{-DwarningAsError=true} using standard axioms only. Live Google Colab runs confirm \textbf{27,000,017} $(m,n)$ pairs (0 counterexamples), \textbf{7,140} Phase~3 triples (0 violations), \textbf{9,667,737} $m=3$ sphere bijection checks (0 failures), and \textbf{295,059} forced square-divisor triples (0 failures).
 
 \medskip
 \noindent\textbf{简体中文。}
-本文给出 \textbf{OEIS A160324} 中孙智伟\textbf{猜想 4 与猜想 2}（匹配 \texttt{google-deepmind/formal-conjectures}）的完整 Lean~4 形式化成果（\texttt{v2.0}），全程零 \texttt{sorry}、零 \texttt{native\_decide}。我们首先按 Ankeny（1957）从零形式化\textbf{高斯尤里卡定理}（1,006 行）。在第二阶段完整二次区间 $n \le m(m+1)$（\texttt{Target1}，351 行；\texttt{Quadratic}，637 行）的基础上，\textbf{第三阶段（\texttt{OeisA160324\_SuperQuadratic.lean}，1,111 行）}保持前两阶段模块零改动，无条件证明了：（1）\textbf{精确 6 置换相邻极差覆盖定理}（允许总极差翻倍至 $2(m-2)$）；（2）\textbf{模 3 三角数分裂恒等式}（\texttt{tri\_split\_mod3}），将 \textbf{\texttt{conjecture4} 推进至 $n \le m(m+2)$}；（3）\textbf{收紧跨层级重叠定理}，给出 $m \ge 5, n \in [2m+3, m(m-1)]$ 上 $r \le m-4$ 的加强界；（4）\textbf{\texttt{conjecture2} 的无条件三次区间 $\Omega(m^3)$ 定理}（$\forall m \ge 12,\; n \le \lfloor m^3/4 \rfloor$）；以及（5）面向 $n \to \infty$ 的\textbf{显式无界无穷族}与 $m=3$ 的三个精确二次族。全部 4 个模块（3,105 行）、\textbf{34 个审计定理}在 \texttt{-DwarningAsError=true} 下零警告零错误通过，仅依赖标准公理。计算验证包括 \texttt{pytest}（4/4）、Google Colab 深度筛法（\textbf{27,000,017} 对零反例）与第三阶段侦察（$m\in[4,120]$，\textbf{7,140} 组三元组 0 违例）。无限制猜想仍为开放问题。
+本文给出 \textbf{OEIS A160324} 猜想~4 与猜想~2 的完整 Lean~4 形式化成果（\texttt{v3.0}），全程零 \texttt{sorry}、零 \texttt{native\_decide}，并在保持前四模块（3,105 行）零改动的基础上新增 \texttt{proofs/OeisA160324\_SquareDivisors.lean}（1,860 行），无条件证明：（1）~$m=3$ 正交八分球面双射 $s^2+t^2+u^2=2(6n+1)$ 与直接 Ankeny 偶球面三平方和定理；（2）~纯内核 \texttt{decide} 验证的两条 $m=3$ 正密度等差数列：$n=2401k+400$（22 矩阵，密度 $1/2401$）与 $n=1225k+204$（$19+17$ 矩阵，密度 $1/1225$；\textbf{合并并集密度约 $0.1216\%$}）；（3）~$m\ge d^2+2$ 的强迫平方因子引理 \texttt{exists\_remainder\_dvd\_sq}；以及（4）~多边形数缓冲平方引擎，证毕\textbf{五次界 \texttt{conjecture2\_quintic}}（$\forall m\ge 40, n\le \lfloor m^5/32\rfloor$）与\textbf{超多项式倍次塔 \texttt{conjecture2\_degree\_tower}}（$\Omega(m^{2^t+1})$）。全部 5 模块（\textbf{4,965 行}）、\textbf{48 个审计定理}在 \texttt{-DwarningAsError=true} 下仅依赖标准公理通过；Google Colab 计算验证全部零失败。
 \end{abstract}
 
 \tableofcontents
 \medskip
 
 % =====================================================================
-\section{Introduction \& Problem Statement / 引言与精确问题描述}
+\section{Introduction \& Scope / 引言与证明边界}
 % =====================================================================
 
-\textbf{English.} For $k \ge 3$ and $x \in \mathbb{N}$, \texttt{FormalConjectures/OEIS/160324.lean}~\cite{fc} defines the 0-indexed $k$-gonal number by:
-\begin{lstlisting}
-def polygonalNumber (k x : $\mathbb{N}$) : $\mathbb{N}$ :=
-  (k - 2) * (x * (x - 1) / 2) + x
-\end{lstlisting}
-Writing $T_x := \mathrm{tri}(x) = x(x-1)/2$, we have $p_k(x) = (k-2)T_x + x$. Zhi-Wei Sun's conjectures (2009; OEIS~A160324~\cite{sun2009}) ask whether for all $m > 2$ and $n \in \mathbb{N}$:
+For $k \ge 3$ and $x \in \mathbb{N}$, \texttt{FormalConjectures/OEIS/160324.lean}~\cite{fc} defines $p_k(x) = (k-2)\cdot\frac{x(x-1)}{2} + x$. Writing $T_x := \mathrm{tri}(x) = x(x-1)/2$, Zhi-Wei Sun's conjectures (2009; OEIS~A160324~\cite{sun2009}) ask whether for all $m > 2$ and $n \in \mathbb{N}$:
 \begin{itemize}
-  \item \textbf{Conjecture 4 (\texttt{conjecture4}):} $\exists x_1, x_2, x_3, r \in \mathbb{N},\; r \le m-3 \land n = p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$.
-  \item \textbf{Conjecture 2 (\texttt{conjecture2}):} $\exists x : \mathrm{Fin}\,m \to \mathbb{N},\; n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i)$.
+  \item \textbf{Conjecture 4:} $\exists x_1, x_2, x_3, r \in \mathbb{N},\; r \le m-3 \land n = p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$.
+  \item \textbf{Conjecture 2:} $\exists x : \mathrm{Fin}\,m \to \mathbb{N},\; n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i)$.
 \end{itemize}
 
-\textbf{简体中文。} 孙智伟（2009，OEIS~A160324~\cite{sun2009}）提出：对任意 $m>2, n\in\mathbb{N}$，猜想 4 询问是否存在 $r\le m-3$ 使 $n=p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$；猜想 2 询问是否存在 $x:\mathrm{Fin}\,m\to\mathbb{N}$ 使 $n=\sum_{i=0}^{m-1}p_{m+i+1}(x_i)$。
-
-\begin{scopebox}{Scope \& Honesty Declaration / 证明边界与严谨性声明}
-\textbf{Formally proved (34 audited theorems, 3,105 lines, zero \texttt{sorry}, zero \texttt{native\_decide}):}
+\begin{scopebox}{Scope \& Honesty Declaration / 证明边界与严谨性声明 (\texttt{v3.0})}
+\textbf{Formally proved (5 modules, 4,965 lines, 48 audited theorems, zero \texttt{sorry}, zero \texttt{native\_decide}):}
 \begin{enumerate}
-  \item \textbf{Gauss's Eureka Theorem} (\texttt{GaussEureka.gauss\_eureka}) and $N \equiv 3 \pmod 8$ of Legendre's three-square theorem, proved \emph{from scratch} (not in Mathlib4 \texttt{v4.36.0} or \texttt{v4.38.0-rc2}~\cite{mathlib4}).
-  \item \textbf{\texttt{conjecture4} beyond quadratic:} $\forall m > 2,\; \forall n \le m(m+2)$ (\texttt{conjecture4\_beyond\_quadratic}).
-  \item \textbf{\texttt{conjecture2} cubic ($\Omega(m^3)$) regime:} $\forall m > 2,\; n \le \max(m(m+1), p_{m+4}(m-4)+m(m-1))$, implying $\forall m \ge 12,\; n \le \lfloor m^3/4 \rfloor$ (\texttt{conjecture2\_cubic}).
-  \item \textbf{Unbounded ($n \to \infty$) infinite families} for both conjectures plus three exact $m=3$ quadratic families.
+  \item \textbf{Gauss's Eureka Theorem} from scratch (\texttt{GaussEureka.lean}, Ankeny 1957~\cite{ankeny1957}; absent from Mathlib4~\cite{mathlib4}).
+  \item \textbf{\texttt{conjecture4}:} $\forall m > 2, n \le m(m+2)$, unbounded bands, and \textbf{positive asymptotic density $\approx 0.1216\%$ at $m=3$} ($2401k+400$ and $1225k+204$).
+  \item \textbf{\texttt{conjecture2}:} cubic ($\forall m\ge 12, n\le \lfloor m^3/4\rfloor$), \textbf{quintic} ($\forall m\ge 40, n\le \lfloor m^5/32\rfloor$), and \textbf{super-polynomial degree-doubling tower} $\Omega(m^{2^t+1})$ ($\forall t, m\ge \max(128,16(4t+10)^2), n\le 32m\lfloor m/64\rfloor^{2^t}$).
 \end{enumerate}
-\textbf{Not claimed / 尚未解决的部分：} Unrestricted \texttt{conjecture4} ($n > m(m+2)$), unrestricted \texttt{conjecture2} ($n > m^3/4$), and $m=3$ for large squarefree $6n+1$ remain \textbf{open research problems}.
+\textbf{Not claimed / 尚未解决的部分：} Unrestricted \texttt{conjecture4} ($n > m(m+2)$), unrestricted \texttt{conjecture2} (fixed $m$, arbitrarily large $n$), and $m=3$ for large squarefree $6n+1$ remain \textbf{open research problems}.
 \end{scopebox}
 
 % =====================================================================
-\section{Algebraic Reductions \& Conjecture 2 Corollary / 代数约简与猜想 2 推论}
+\section{Immutable \texttt{v2.0} Foundation (Phases 1--3) / 基础模块回顾}
 % =====================================================================
 
-\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_Target1.lean} (351 lines, unchanged since \texttt{v1.0})
+All four \texttt{v2.0} modules remain byte-for-byte unchanged (\texttt{git diff} empty):
+\begin{itemize}
+  \item \textbf{\texttt{OeisA160324\_Target1.lean} (351 lines):} exact $\mathbb{N}$ decomposition \texttt{three\_polygonal\_decomp}, completing-the-square identities, overlap lemmas, sharp bound $n \le 2m$, kernel \texttt{decide} tables for $m\in\{3,4\}, n\le 40$, and \texttt{conjecture2At\_of\_conjecture4At}.
+  \item \textbf{\texttt{GaussEureka.lean} (1,006 lines):} Ankeny (1957) proof exporting \texttt{unimodular\_three\_represents\_sq}, \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three}, and \texttt{gauss\_eureka}.
+  \item \textbf{\texttt{OeisA160324\_Quadratic.lean} (637 lines):} canonical Eureka triples, 4-perm stitching, unbounded \texttt{eureka\_step\_overlap} ($Q\ge 3$), and $n \le m(m+1)$ for both conjectures.
+  \item \textbf{\texttt{OeisA160324\_SuperQuadratic.lean} (1,111 lines):} exact 6-permutation covering ($2\min(d_1,d_2)\le m-2 \land |d_1-d_2|\le m-2$), mod-3 triangular splitting \texttt{tri\_split\_mod3}, \texttt{conjecture4\_beyond\_quadratic} ($n \le m(m+2)$), tightened $r \le m-4$ interval, cubic \texttt{conjecture2\_cubic} ($\forall m \ge 12, n \le \lfloor m^3/4\rfloor$), unbounded bands, and three exact $m=3$ quadratic families ($9k^2+1, 3k^2-k, 9T_k+3k$).
+\end{itemize}
 
-\begin{theorem}[\texttt{three\_polygonal\_decomp}, \texttt{completing\_the\_square\_int}, \texttt{weighted\_three\_squares\_int}]
-For $m \ge 1$, $p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3) = (m-1)(T_{x_1}+T_{x_2}+T_{x_3}) + (T_{x_2}+2T_{x_3}) + (x_1+x_2+x_3)$ in $\mathbb{N}$. Over $\mathbb{Z}$, $8(k-2)p_k(x)+(k-4)^2=(2(k-2)x-(k-4))^2$, yielding the weighted ternary sum-of-squares identity for $(a,b,c)=(m-1,m,m+1)$.
-\end{theorem}
-
-\begin{theorem}[\texttt{conjecture4\_le\_two\_mul}, \texttt{conjecture2At\_of\_conjecture4At}]
-For all $m > 2$, \texttt{Conjecture4At m n} holds for all $n \le 2m$ (sharp for ordered triples $x_1 \ge x_2 \ge x_3$). Kernel-\texttt{decide} lookup tables prove $m \in \{3,4\}, n \le 40$ (axioms: \texttt{[propext]}). Moreover, \texttt{Conjecture4At m n} $\to$ \texttt{Conjecture2At m n} by setting $r$ trailing coordinates to $1$ and $m-3-r$ to $0$.
-\end{theorem}
-
-\textbf{简体中文。} \texttt{Target1} 建立精确自然数分解、配方恒等式、余数窗口重叠引理、锐利线性界 $n \le 2m$、$m=3,4$（$n\le 40$）内核 \texttt{decide} 证书及 \texttt{conjecture4} $\to$ \texttt{conjecture2} 推论。
+\textbf{简体中文。} 前四模块（3,105 行）在 \texttt{v3.0} 中完全未改动，为第四阶段提供坚实的零回归基础。
 
 % =====================================================================
-\section{From-Scratch Proof of Gauss's Eureka Theorem / 高斯尤里卡定理从零形式化}
+\section{Phase 4: Square-Divisor Rotations \& Degree Tower / 第四阶段突破}
 % =====================================================================
 
-\noindent\textbf{Source:} \texttt{proofs/GaussEureka.lean} (1,006 lines, unchanged since \texttt{v1.0})
+\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_SquareDivisors.lean} (1,860 lines)
 
-\textbf{English.} Following Ankeny (1957)~\cite{ankeny1957}, five stages establish \texttt{gauss\_eureka}: (1) \texttt{unimodular\_two\_exists\_orthonormal} (strong induction reducing positive-definite symmetric $B \in M_2(\mathbb{Z}), \det B=1$ to $I_2$); (2) \texttt{unimodular\_three\_exists\_unit} (Minkowski's convex body theorem on $B(0,r) \subset \mathbb{R}^3$ with $\frac{4}{3}\pi r^3 > 8$ yielding a norm-1 vector); (3) \texttt{unimodular\_three\_represents\_sq} (PID orthogonal complement splitting over $\mathbb{Z}$ reducing $A$ to $I_3$); (4) \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_\penalty0 three\_squarefree} (CRT + Dirichlet's primes in AP + Jacobi reciprocity constructing a $3\times 3$ unimodular Gram matrix with $A_{00}=m$); and (5) odd prime square-factor descent and specialization to $N=8Q+3$.
+\subsection{\texttt{m = 3} Orthogonal Sphere Bijection \& Even-Sphere Theorem / 正交球面双射与偶球面定理}
 
-\textbf{简体中文。} 按 Ankeny（1957）~\cite{ankeny1957} 分五步从零完成形式化：二维幺模二次型约化、三维欧氏球闵可夫斯基凸体定理、主理想整环正交分裂、CRT+狄利克雷素数定理+雅可比互反律构造 Gram 矩阵，以及奇素数平方因子下降至 $N=8Q+3$。
-
-% =====================================================================
-\section{Complete Quadratic Regime ($n \le m(m+1)$) / 完整二次区间的证明}
-% =====================================================================
-
-\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_Quadratic.lean} (637 lines, unchanged since \texttt{v1.0})
-
-\textbf{English.} Canonical Eureka triples (\texttt{gauss\_eureka\_canonical}: $a \ge b \ge c$, $a,b,c \ne 1$) with $z := \mathrm{zCount}(a,b,c)$ define $\mathrm{Bmin}_m(a,b,c) = (m-1)Q + (T_b + 2T_c) + S$ and $\mathrm{Bmax}_m(a,b,c) = (m-1)Q + (T_b + 2T_a) + S + z$. Phase~2 proves 4-permutation stitching (\texttt{canonical\_covers\_of\_spread\_le}, $T_a - T_c \le m-2$), the \textbf{unbounded} cross-level overlap theorem (\texttt{eureka\_step\_overlap}: $\mathrm{Bmin}_m(Q+1) \le \mathrm{Bmax}_m(Q)+(m-2)$ for \emph{all} $Q \ge 3$ and any canonical witnesses), and the base bridge $[0,3m+3]$, establishing \texttt{conjecture4\_quadratic} and \texttt{conjecture2\_quadratic} for all $m > 2, n \le m(m+1)$.
-
-\textbf{简体中文。} 结合规范尤里卡三元组、4 置换拼接、对一切 $Q \ge 3$ 成立的跨层级重叠不等式 \texttt{eureka\_step\_overlap} 与 $[0,3m+3]$ 桥接引理，闭合了全部 $m>2, n\le m(m+1)$ 的二次区间证明。
-
-% =====================================================================
-\section{Phase 3: 6-Perm, Cubic \texttt{conjecture2}, \& Unbounded Families / 第三阶段突破}
-% =====================================================================
-
-\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_SuperQuadratic.lean} (1,111 lines, zero edits to Phases 1--2)
-
-\subsection{Exact 6-Permutation Adjacent-Spread Covering / 精确 6 置换覆盖定理}
-
-\begin{theorem}[\texttt{canonical\_covers\_of\_six\_perm}]
-Let $m \ge 3$, $\mathrm{Canonical}(a,b,c)$, $d_1 = T_a - T_b$, and $d_2 = T_b - T_c$. If
+\begin{theorem}[\texttt{m3\_orthogonal\_sphere\_int}, \texttt{m3\_of\_orthogonal\_cone}]
+For $s=2x+3y+2z-1$, $t=2x-3y+2z$, $u=2x-4z+1$ over $\mathbb{Z}$,
 \[
-  2\min(d_1, d_2) \le m - 2 \qquad \text{and} \qquad |d_1 - d_2| \le m - 2,
+  s^2 + t^2 + u^2 = 12x^2 + 6(3y^2-y) + 12(2z^2-z) + 2 = 2(6n+1).
 \]
-then all 6 permutations together with $\mathrm{zCount}$ zero-flips cover $[\mathrm{Bmin}_m(a,b,c),\, \mathrm{Bmax}_m(a,b,c) + (m - 3)]$, doubling the allowable total spread $T_a - T_c$ up to $2(m-2)$.
+Its inverse cone normals $(1,-1,0), (1,1,-2), (1,1,1)$ are mutually orthogonal (an exact $1/8$-sphere octant). Any sphere point with $s-t+1 \in 6\mathbb{N}$, $s+t-2u+3 \in 12\mathbb{N}$, and $s+t+u \in 6\mathbb{N}$ yields \texttt{Conjecture4At 3 n}.
+\end{theorem}
+
+\begin{theorem}[\texttt{sum\_three\_squares\_of\_two\_mul\_odd}]
+For every odd natural number $M$, there exist $s,t,u \in \mathbb{Z}$ with $2M = s^2 + t^2 + u^2$.
 \end{theorem}
 \begin{proof}[Proof sketch]
-Shifting the 6 permutation offsets by $T_b + 2T_c$ yields $\{0, d_1, d_2, 2d_1+d_2, d_1+2d_2, 2d_1+2d_2\}$. When $d_1 \le d_2$, the ordered gaps are $(d_1, d_2-d_1, 2d_1, d_2-d_1, d_1)$; when $d_2 \le d_1$, they are $(d_2, d_1-d_2, 2d_2, d_1-d_2, d_2)$. In both cases every consecutive gap is bounded by $\max(2\min(d_1,d_2), |d_1-d_2|) \le m-2$.
+Handle $M=1$ via $2=1^2+1^2+0^2$. For odd $M\ge 3$, pick a prime $q>2M$ via CRT and Dirichlet's theorem with $q\equiv -1\pmod M$ and $q\equiv 1\pmod 8$ ($M\equiv 1\pmod 4$) or $q\equiv 3\pmod 8$ ($M\equiv 3\pmod 4$). Then $2M\mid q+1$ and $(-2M/q)=1$, yielding an integer unimodular Gram matrix $A=\bigl(\begin{smallmatrix}2M&0&1\\0&q&b\\1&b&c\end{smallmatrix}\bigr)$ with $\det A=1$, to which \texttt{GaussEureka.unimodular\_three\_represents\_sq} applies directly.
 \end{proof}
 
-\subsection{Mod-3 Triangular Splitting \& \texttt{conjecture4\_beyond\_quadratic} / 模 3 分裂与突破二次界}
+\subsection{Positive-Density Arithmetic Progressions at $m = 3$ / $m=3$ 正密度等差数列}
 
-\begin{theorem}[\texttt{tri\_split\_mod3}, \texttt{gauss\_eureka\_nonskew}]
-For every $a \ge 4$, $T_a$ decomposes into three strictly smaller triangular numbers forming a non-skew canonical triple with $2(T_{a'} - T_{c'}) \le T_a$:
+\begin{theorem}[\texttt{euler\_rot\_norm\_sq}, \texttt{conjecture4\_m3\_pos\_density\_49}, \texttt{conjecture4\_m3\_pos\_density\_35}]
+For every $k \in \mathbb{N}$, both \texttt{Conjecture4At 3} and \texttt{Conjecture2At 3} hold unconditionally on
 \[
-  T_{3k} = T_{2k} + T_{2k} + T_{k+1}, \qquad
-  T_{3k+1} = T_{2k+1} + T_{2k+1} + T_k, \qquad
-  T_{3k+2} = T_{2k+2} + T_{2k+1} + T_{k+1}.
+  n = 2401k + 400 \quad (\text{density } 1/2401) \qquad\text{and}\qquad n = 1225k + 204 \quad (\text{density } 1/1225),
 \]
-Consequently, every $Q \ge 4$ admits a non-skew canonical Eureka triple ($\neg(b = 0 \land c = 0)$).
-\end{theorem}
-
-\begin{theorem}[\texttt{conjecture4\_beyond\_quadratic}]
-For all $m > 2$ and all $n \le m(m+2)$, \texttt{Conjecture4At m n} holds unconditionally.
+giving a combined union asymptotic density of $1/1225 + 1/2401 - 1/60025 \approx 0.1216\%$.
 \end{theorem}
 \begin{proof}[Proof sketch]
-For $m \in \{3,4\}$, $m(m+2) \le 24 \le 40$ is discharged by the kernel certificates. For $m \ge 5$, induction on $Q \in [3, m+2]$ uses \texttt{gauss\_eureka\_nonskew}, \texttt{eureka\_step\_overlap}, and \texttt{canonical\_covers\_of\_six\_perm}, closing the only residual cases: $(m=7, Q=9, (4,3,0))$ via $(3,4,1)$, the 9-triple $(a,2,0)$ chain for $T_a = m+1$, and $(a,2,2)$ alone for $T_a = m$.
+Sort any seed $v_0$ ($\|v_0\|^2=2(6k+1)$) into the $1/48$ Weyl chamber $s_0\ge t_0\ge u_0\ge 0$. Every integer similarity $R^\top R=d^2 I_3$ mapping the corner rays into $\{n_1,n_2,n_3\ge 0\}$ maps the entire cone into the positivity octant by linear nonnegativity. Pure kernel \texttt{decide} on a mod-12 \texttt{Nat} representation verifies full $288/288$ residue coverage using 22 explicit matrices for $d=49$ (0-split) and $19+17$ matrices for $d=35$ (2-way split along $s_0-t_0 \ge t_0-u_0$).
 \end{proof}
 
-\subsection{Tightened Overlap \& Cubic $\Omega(m^3)$ Regime for \texttt{conjecture2} / 三次区间突破}
+\subsection{Forced Square Divisors ($m \ge d^2 + 2$) / 强迫平方因子引理}
 
-\begin{theorem}[\texttt{eureka\_step\_overlap\_tight}, \texttt{conjecture4\_tight\_interval}]
-For all $m \ge 4$, $Q \ge 3$, and any canonical triples for $Q$ and $Q+1$, $\mathrm{Bmin}_m(Q+1) \le \mathrm{Bmax}_m(Q) + (m-3)$. Consequently, for all $m \ge 5$ and all $n \in [2m+3,\, m(m-1)]$, \texttt{conjecture4} holds with the stricter remainder budget $r \le m-4$ (\texttt{Conjecture4TightAt m n}).
+\begin{theorem}[\texttt{exists\_remainder\_dvd\_sq}]
+For any odd $d$ coprime to $(m-1)m(m+1)$ with $m \ge d^2+2$ and every $n\in\mathbb{N}$, there exists $r\le m-3$ such that $d^2 \mid 8(m-1)m(m+1)(n-r)+C_m$, where $C_m$ is the constant term of \texttt{weighted\_three\_squares\_int}.
 \end{theorem}
 
-\begin{theorem}[\texttt{conjecture2\_cubic\_exact}, \texttt{conjecture2\_cubic}]
-For all $m > 2$ and all $n \le \max\!\bigl(m(m+1),\, p_{m+4}(m-4) + m(m-1)\bigr)$, \texttt{Conjecture2At m n} holds unconditionally. In particular,
-\[
-  \forall m \ge 12,\; \forall n \le \lfloor m^3 / 4 \rfloor,\quad \mathrm{Conjecture2At}\,m\,n.
-\]
+\subsection{Polygonal Buffer-Squaring Engine for \texttt{conjecture2} / 多边形数缓冲平方引擎}
+
+\begin{theorem}[\texttt{conjecture2\_buffer\_extend}, \texttt{conjecture2\_quintic}, \texttt{conjecture2\_degree\_tower}]
+Let \texttt{Conjecture2WindowFree m a b n} denote a representation whose coordinates in $[a,b)$ vanish. Whenever $[L,U]$ is covered with $(m+a-1)(X-1)+1\le U-L$, greedy \texttt{Nat.findGreatest} sliding of $p_{m+a+1}$ extends \texttt{Conjecture2WindowFree m (a+1) b} to $[L, p_{m+a+1}(X)+U]$. In particular:
+\begin{enumerate}
+  \item \textbf{Quintic (\texttt{conjecture2\_quintic}):} $\forall m \ge 40,\; \forall n \le \lfloor m^5/32\rfloor,\; \mathrm{Conjecture2At}\,m\,n$ (two steps $X_1=m-10$, $X_2=\lfloor(m-20)m/2\rfloor$ from \texttt{conjecture4\_slack2\_interval} on $[3m,(m-1)(m-4)]$).
+  \item \textbf{Super-polynomial tower (\texttt{conjecture2\_degree\_tower}):} For every $t, m, n \in \mathbb{N}$ with $m \ge \max(128, 16(4t+10)^2)$ and $n \le 32m\lfloor m/64\rfloor^{2^t}$, \texttt{Conjecture2At m n} holds unconditionally.
+\end{enumerate}
 \end{theorem}
 \begin{proof}[Proof sketch]
-For $n > m(m+1)$ (forcing $m \ge 6$), choose $x_3 := \mathrm{findGreatest}(\lambda x.\; p_{m+4}(x) + (2m+3) \le n,\, m-4)$. Then $p_{m+4}(x_3+1)-p_{m+4}(x_3) = (m+2)x_3+1$ guarantees $2m+3 \le n - p_{m+4}(x_3) \le m(m-1)$, so \texttt{conjecture4\_tight\_interval} supplies the remaining $m-1$ summands (with $r$ trailing $1$s and $m-4-r$ trailing $0$s). For $m \ge 12$, direct integer algebra verifies $m^3 \le 4(p_{m+4}(m-4) + m(m-1))$.
+For general $t$, the exact identity $(3a'-S)(3a'+S-3)=(a-b)^2+(b-c)^2+(a-c)^2+6$ establishes cross-level overlap \texttt{eureka\_step\_overlap\_general} for all $Q \ge 3T_{4t+9}+1$. Stitching $[0,L_t]$ onto \texttt{conjecture2\_cubic} removes all small-$Q$ casework, and induction on $j\le t$ maintains $U_j - L_t \ge 32m\lfloor m/64\rfloor^{2^j}$.
 \end{proof}
 
-\subsection{Explicit Unbounded ($n \to \infty$) Families / 显式无界无穷族}
-
-\textbf{English.} For all $m > 2$ and $k \in \mathbb{N}$, diagonal witnesses $(k,k,k)$ cover the entire band $[3mT_k + 3k,\; 3mT_k + 3k + (m-3)]$ for both conjectures (\texttt{conjecture4\_infinite\_bands}, \texttt{conjecture2\_infinite\_bands}, yielding \texttt{conjecture4\_unbounded} and \texttt{conjecture2\_unbounded}). For $m=3$ ($r=0$), three exact quadratic families hold for all $k \in \mathbb{N}$: $9k^2+1 = p_4(k+1)+p_5(0)+p_6(2k)$, $3k^2-k = p_4(k)+p_5(0)+p_6(k)$, and $9T_k+3k = p_4(k)+p_5(k)+p_6(k)$.
-
-\textbf{简体中文。} 对所有 $m>2, k\in\mathbb{N}$，对角见证 $(k,k,k)$ 覆盖无界区间族 $[3mT_k+3k, 3mT_k+3k+(m-3)]$（含无界性定理）。对零余数 $m=3$，证明了 $9k^2+1$、$3k^2-k$ 与 $9T_k+3k$ 三个精确二次无穷族（并指出 $3k^2$ 不存在线性见证族，因 $a^2+\frac{3}{2}c^2+2e^2=3$ 强迫 $(1,0,1)$ 且一次项 $2b+4f-1=0$ 无整数解）。
-
 % =====================================================================
-\section{Verification Engineering \& 34-Theorem Axiom Audit / 形式化验证与公理审计}
+\section{Complete 48-Theorem \texttt{\#print axioms} Audit / 48 个定理公理审计}
 % =====================================================================
 
-\textbf{English.} \texttt{scripts/verify\_lean.ps1} passes \texttt{ALL LEAN CHECKS PASSED.} across all 4 modules (3,105 lines): comment-stripped forbidden-token scan clean, \texttt{FormalConjectures.OEIS.\guillemotleft 160324\guillemotright} built (18,863 jobs), \texttt{-DwarningAsError=true} zero errors/warnings, Phase~1--2 \texttt{git diff} empty, and all 34 theorems audited below using standard axioms only.
+\texttt{scripts/verify\_lean.ps1} exits with \texttt{ALL LEAN CHECKS PASSED.} across all 5 modules (4,965 lines, \texttt{-DwarningAsError=true}, zero forbidden tokens, zero warnings).
 
-\begin{table}[htbp]
-\centering
-\caption{Complete \texttt{\#print axioms} audit of all 34 verified theorems / 34 个审计定理的公理依赖表}
-\label{tab:axioms}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lll@{}}
+\begin{footnotesize}
+\begin{longtable}{@{}lll@{}}
+\caption{Complete \texttt{\#print axioms} audit of all 48 verified theorems / 48 个审计定理公理表}\label{tab:axioms}\\
 \toprule
 Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
 \midrule
+\endfirsthead
+\toprule
+Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 \texttt{GaussEureka} & \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{GaussEureka} & \texttt{gauss\_eureka} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{Target1} & \texttt{three\_polygonal\_decomp} & \texttt{[propext, Quot.sound]} \\
@@ -291,11 +251,11 @@ Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
 \texttt{SuperQuadratic} & \texttt{canonical\_covers\_of\_six\_perm} & \texttt{[propext, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{tri\_split\_mod3} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{gauss\_eureka\_nonskew} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \textbf{\texttt{conjecture4\_beyond\_quadratic}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SuperQuadratic} & \texttt{conjecture4\_beyond\_quadratic} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{eureka\_step\_overlap\_tight} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{conjecture4\_tight\_interval} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{conjecture2\_cubic\_exact} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \textbf{\texttt{conjecture2\_cubic}} ($\forall m \ge 12, n \le m^3/4$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SuperQuadratic} & \texttt{conjecture2\_cubic} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{conjecture4\_infinite\_bands} & \texttt{[propext, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{conjecture2\_infinite\_bands} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{conjecture4\_unbounded} & \texttt{[propext, Quot.sound]} \\
@@ -303,59 +263,54 @@ Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
 \texttt{SuperQuadratic} & \texttt{conjecture4\_m3\_nine\_mul\_sq\_add\_one} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{conjecture4\_m3\_three\_mul\_sq\_sub} & \texttt{[propext, Classical.choice, Quot.sound]} \\
 \texttt{SuperQuadratic} & \texttt{conjecture4\_m3\_diagonal} & \texttt{[propext, Quot.sound]} \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
+\texttt{SquareDivisors} & \texttt{m3\_orthogonal\_sphere\_int} & \texttt{[propext, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{m3\_of\_orthogonal\_cone} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{sum\_three\_squares\_of\_two\_mul\_odd} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{euler\_rot\_norm\_sq} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \textbf{\texttt{conjecture4\_m3\_pos\_density\_49}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \textbf{\texttt{conjecture4\_m3\_pos\_density\_35}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{conjecture2\_m3\_pos\_density\_49} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{conjecture2\_m3\_pos\_density\_35} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{exists\_remainder\_dvd\_sq} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{conjecture2\_buffer\_extend} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{conjecture4\_slack2\_interval} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \textbf{\texttt{conjecture2\_quintic}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \texttt{eureka\_step\_overlap\_general} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{SquareDivisors} & \textbf{\texttt{conjecture2\_degree\_tower}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\end{longtable}
+\end{footnotesize}
 
 % =====================================================================
 \section{Computational Verification (Python \& Google Colab) / 计算验证}
 % =====================================================================
 
-\textbf{English.} Local exact witness and schema verification (\texttt{pytest -v scripts/verify\_witnesses.py}) passes \textbf{4/4 in 0.13\,s}. Phase~1--2 Google Colab deep sieves verified \textbf{27,000,017} $(m,n)$ pairs across $m \in [3,100]$ with \textbf{0 counterexamples} (4.16\,s; at $m=100$, all 258,854 gaps at $r=0$ are closed by $r \in [0,97]$), and ordered coverage hit $N_{\mathrm{tri}}(m)=2m+1$ for all $m \in [3,50]$ (1.63\,s). Table~\ref{tab:recon} summarizes the live Phase~3 Colab reconnaissance (\texttt{colab\_superquadratic\_recon.json}, 1.693\,s), confirming \textbf{0 violations across 7,140 triples} for the exact 6-permutation criterion and full multi-layer union coverage across all 17 values $m \in [4,120]$.
-
-\textbf{简体中文。} 本地 \texttt{pytest}（4/4，0.13\,s）与 Google Colab 深度筛法（27,000,017 对零反例，4.16\,s）均通过。表~\ref{tab:recon} 列出第三阶段 Colab 侦察结果（1.693\,s，7,140 组三元组验证 6 置换精确判据 0 违例，$m \in [4,120]$ 全部 17 项多层并集完全覆盖）。
+\textbf{Local \texttt{pytest}:} \texttt{scripts/verify\_witnesses.py} passes \textbf{5/5 in 0.35\,s}.
+\textbf{Phases 1--3 Colab runs:} 27,000,017 $(m,n)$ pairs (0 counterexamples, 4.16\,s); $N_{\mathrm{tri}}(m)=2m+1$ for $m\in[3,50]$ (1.63\,s); 7,140 Phase~3 triples (0 violations, 1.693\,s).
+\textbf{Phase 4 Colab reconnaissance (\texttt{colab\_phase4\_sqdiv\_recon.json}, 40.685\,s):}
+\begin{itemize}
+  \item \textbf{Probe 1 ($m=3$):} 9,667,737 sphere bijection checks (0 failures, 0 missing $n\in[0,10^5]$); $d=49$ cover (22 matrices, $288/288$, 0 fails on $k\le 10^4$); $d=35$ 2-way split ($19+17$ matrices, $288/288$ each, 0 fails on $k\le 10^4$); combined density $0.00121616$.
+  \item \textbf{Probe 2 ($m\ge 4$):} 59 $(m,d)$ pairs / 295,059 forced square-divisor triples (0 failures).
+  \item \textbf{Probe 3 (\texttt{conjecture2}):} $t=2$ fails only $Q\in\{1,2\}$; quintic $U_2(m)\ge m^5/32$ holds for all $m\ge 30$; tower invariants $t\in[1..4]$ (degrees $3,5,9,17$) all pass.
+\end{itemize}
 
 \begin{table}[htbp]
 \centering
-\caption{Phase 3 Colab reconnaissance (\texttt{colab\_superquadratic\_recon.json}, 1.693\,s, 7,140 triples / 0 violations)}
-\label{tab:recon}
+\caption{Phase 4 buffer-squaring quintic/nonic bounds ($L=3m$, $U_0=(m-1)(m-4)$)}
+\label{tab:quintic}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}rrrrrrrrrr@{}}
+\begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
-$m$ & $Q_{\mathrm{4perm}}$ & $Q_{\mathrm{6perm}}$ & $Q_{\mathrm{6perm}}/m$ & \texttt{gap\_bal} & \texttt{gap\_bal}/$m^2$ & \texttt{gap\_adv\_mod3} & \texttt{gap\_adv\_mod3}/$m^2$ & Union Limit & Full \\
+$m$ & $L$ & $U_0$ & $U_1$ & $U_2$ & $m^5/32$ & $U_2/m^5$ & $U_3$ \\
 \midrule
-4   & 3   & 5   & 1.25 & 31     & 1.94 & 56     & 3.50  & 450    & YES \\
-5   & 7   & 7   & 1.40 & 48     & 1.92 & 145    & 5.80  & 600    & YES \\
-6   & 7   & 7   & 1.17 & 59     & 1.64 & 110    & 3.06  & 750    & YES \\
-7   & 10  & 10  & 1.43 & 89     & 1.82 & 641    & 13.08 & 900    & YES \\
-8   & 10  & 10  & 1.25 & 140    & 2.19 & 524    & 8.19  & 1,050  & YES \\
-10  & 10  & 19  & 1.90 & 217    & 2.17 & 460    & 4.60  & 1,350  & YES \\
-12  & 23  & 28  & 2.33 & 406    & 2.82 & 1,442  & 10.01 & 1,650  & YES \\
-15  & 24  & 28  & 1.87 & 675    & 3.00 & 1,826  & 8.12  & 2,100  & YES \\
-20  & 28  & 28  & 1.40 & 1,546  & 3.87 & 4,533  & 11.33 & 2,850  & YES \\
-25  & 28  & 28  & 1.12 & 2,101  & 3.36 & 6,242  & 9.99  & 3,600  & YES \\
-30  & 46  & 59  & 1.97 & 3,208  & 3.56 & 8,464  & 9.40  & 4,350  & YES \\
-40  & 67  & 88  & 2.20 & 4,579  & 2.86 & 9,838  & 6.15  & 7,800  & YES \\
-50  & 67  & 94  & 1.88 & 8,736  & 3.49 & 8,841  & 3.54  & 12,250 & YES \\
-60  & 94  & 140 & 2.33 & 12,454 & 3.46 & 16,614 & 4.62  & 17,700 & YES \\
-80  & 136 & 193 & 2.41 & 25,083 & 3.92 & 58,413 & 9.13  & 31,600 & YES \\
-100 & 172 & 193 & 1.93 & 37,558 & 3.76 & 69,276 & 6.93  & 49,500 & YES \\
-120 & 172 & 277 & 2.31 & 56,437 & 3.92 & 48,991 & 3.40  & 71,400 & YES \\
+30  & 90  & 754    & 7,495     & 788,262        & 759,375        & 0.0324 & $8.62 \times 10^{9}$ \\
+40  & 120 & 1,404  & 19,704    & 4,287,255      & 3,200,000      & 0.0419 & $2.00 \times 10^{11}$ \\
+50  & 150 & 2,254  & 42,854    & 16,603,230     & 9,765,625      & 0.0531 & $2.46 \times 10^{12}$ \\
+100 & 300 & 9,504  & 418,104   & 831,647,881    & 312,500,000    & 0.0832 & $3.26 \times 10^{15}$ \\
+200 & 600 & 39,004 & 3,666,104 & 32,774,683,761 & 10,000,000,000 & 0.1024 & $2.61 \times 10^{18}$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
-
-\textbf{Isolated gap diagnostics / 孤立缺口诊断：} For $(m=4, Q=33)$, canonical triples \texttt{[[6,6,3],[7,4,4]]} leave internal gaps (e.g.\ $134,137,138,139,140$) absorbed immediately by neighboring-$Q$ witnesses such as \texttt{[4,134,3,6,5,1]} and \texttt{[4,138,0,8,3,0]}. For $(m=6, Q=8)$, the unique canonical triple \texttt{[[4,2,2]]} misses only $\{55,60\}$, absorbed by \texttt{[6,55,0,2,4,1]} ($Q=7$) and \texttt{[6,60,3,4,0,2]} ($Q=9$).
-
-% =====================================================================
-\section{Related Work, Limitations \& Open Problems / 相关工作与未解问题}
-% =====================================================================
-
-\textbf{English.} Sun~\cite{sun2009} posed the conjectures in OEIS~A160324, tracked in \texttt{formal-conjectures}~\cite{fc}. Related partial work includes Yu's unformalized AI-assisted preprint on superquadratic bounds~\cite{yu2026} and the $m=3$ square-divisor study~\cite{ranbaixin}. Future milestones: (1) upstreaming \texttt{GaussEureka.lean} toward the full Legendre three-square theorem in Mathlib4; (2) reserving $k$ polygonal summands in \texttt{conjecture2} to reach $O(m^k)$ regimes; and (3) formalizing the $m=3$ square-divisor reduction.
-
-\textbf{简体中文。} 孙智伟~\cite{sun2009} 提出该系列猜想并由 \texttt{formal-conjectures}~\cite{fc} 收录；近期相关工作包括 Yu 的超二次界预印本（AI 辅助、未形式化）~\cite{yu2026} 及 \texttt{Ranbaixin/a160324-square-divisors}~\cite{ranbaixin}。后续方向：向 Mathlib4 贡献勒让德三平方和定理、扩展猜想 2 至更高次多项式区间、形式化 $m=3$ 平方因子约化。
 
 % =====================================================================
 \begin{thebibliography}{9}
