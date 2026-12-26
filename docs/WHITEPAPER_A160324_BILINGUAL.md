@@ -2,7 +2,7 @@
 
 # OEIS A160324 猜想 4 与猜想 2 二次区间的 Lean 4 形式化证明——附高斯尤里卡定理的从零形式化
 
-**Author / 作者：** `yongkahfai`  
+**Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`)  
 **Date / 日期：** 2026-12-26  
 **Repository / 代码仓库：** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Upstream Target / 上游目标：** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`, Lean `v4.36.0`)  
