@@ -1,0 +1,168 @@
+{
+  "problem": "OeisA160324.conjecture4",
+  "backend": "numpy-cpu",
+  "elapsed_sec": 0.068,
+  "results": [
+    {
+      "m": 3,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 1600,
+      "first_ordered_gap": 7,
+      "ratio_over_m2": 0.7778,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 0
+    },
+    {
+      "m": 4,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 2380,
+      "first_ordered_gap": 9,
+      "ratio_over_m2": 0.5625,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 7
+    },
+    {
+      "m": 5,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 3160,
+      "first_ordered_gap": 11,
+      "ratio_over_m2": 0.44,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 18
+    },
+    {
+      "m": 6,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 3940,
+      "first_ordered_gap": 13,
+      "ratio_over_m2": 0.3611,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 33
+    },
+    {
+      "m": 7,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 4720,
+      "first_ordered_gap": 15,
+      "ratio_over_m2": 0.3061,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 75
+    },
+    {
+      "m": 8,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 5500,
+      "first_ordered_gap": 17,
+      "ratio_over_m2": 0.2656,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 119
+    },
+    {
+      "m": 10,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 7060,
+      "first_ordered_gap": 21,
+      "ratio_over_m2": 0.21,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 245
+    },
+    {
+      "m": 12,
+      "ordered_x_limit": 40,
+      "ordered_n_limit": 8620,
+      "first_ordered_gap": 25,
+      "ratio_over_m2": 0.1736,
+      "full_verify_limit": 10000,
+      "counterexample": -1,
+      "min_representations": 1,
+      "arg_min_slack_n": 0,
+      "raw_zero_count_no_r": 534
+    }
+  ],
+  "permutation_covering": [
+    {
+      "m": 4,
+      "q_max": 120,
+      "modulus_m_minus_1": 3,
+      "single_triple_gap_count": 41,
+      "single_triple_gap_max_q": 120,
+      "all_triples_gap_count": 1,
+      "all_triples_gap_max_q": 33
+    },
+    {
+      "m": 5,
+      "q_max": 120,
+      "modulus_m_minus_1": 4,
+      "single_triple_gap_count": 1,
+      "single_triple_gap_max_q": 0,
+      "all_triples_gap_count": 0,
+      "all_triples_gap_max_q": null
+    },
+    {
+      "m": 6,
+      "q_max": 120,
+      "modulus_m_minus_1": 5,
+      "single_triple_gap_count": 4,
+      "single_triple_gap_max_q": 110,
+      "all_triples_gap_count": 1,
+      "all_triples_gap_max_q": 8
+    },
+    {
+      "m": 7,
+      "q_max": 120,
+      "modulus_m_minus_1": 6,
+      "single_triple_gap_count": 1,
+      "single_triple_gap_max_q": 0,
+      "all_triples_gap_count": 0,
+      "all_triples_gap_max_q": null
+    },
+    {
+      "m": 8,
+      "q_max": 120,
+      "modulus_m_minus_1": 7,
+      "single_triple_gap_count": 1,
+      "single_triple_gap_max_q": 0,
+      "all_triples_gap_count": 0,
+      "all_triples_gap_max_q": null
+    },
+    {
+      "m": 10,
+      "q_max": 120,
+      "modulus_m_minus_1": 9,
+      "single_triple_gap_count": 2,
+      "single_triple_gap_max_q": 90,
+      "all_triples_gap_count": 0,
+      "all_triples_gap_max_q": null
+    },
+    {
+      "m": 12,
+      "q_max": 120,
+      "modulus_m_minus_1": 11,
+      "single_triple_gap_count": 1,
+      "single_triple_gap_max_q": 0,
+      "all_triples_gap_count": 0,
+      "all_triples_gap_max_q": null
+    }
+  ]
+}
