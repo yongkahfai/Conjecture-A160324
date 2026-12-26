@@ -1,0 +1,15 @@
+# Local virtual environments & Python caches
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Upstream formal-conjectures clone (reproduce via README instructions)
+formal-conjectures/
+
+# Lean compiled artifacts
+proofs/.olean/
+*.olean
+
+# OS metadata
+.DS_Store
