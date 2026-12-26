@@ -7,9 +7,11 @@ public import OeisA160324_SuperQuadratic
 public import OeisA160324_SquareDivisors
 public import LegendreThreeSquares
 public import OeisA160324_MultiLayer
+public import CauchyPolygonal
+public import OeisA160324_EllipsoidAndC3
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–5, All 7 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–6, All 9 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -97,3 +99,29 @@ public import OeisA160324_MultiLayer
 #print axioms OeisA160324.conjecture1_pos_density_55
 #print axioms OeisA160324.conjecture1_of_dvd_union_phase5
 #print axioms OeisA160324.conjecture1_union_density_gt_quarter_percent
+
+#print axioms CauchyPolygonal.cauchy_triangular
+#print axioms CauchyPolygonal.cauchy_square
+#print axioms CauchyPolygonal.nathanson_cauchy_lemma
+#print axioms CauchyPolygonal.cauchy_strong_large
+#print axioms CauchyPolygonal.cauchy_strong_small
+#print axioms CauchyPolygonal.cauchy_polygonal_strong
+#print axioms CauchyPolygonal.cauchy_polygonal_number_theorem
+
+#print axioms OeisA160324.a_eq_aFast
+#print axioms OeisA160324.conjecture3_le_30
+#print axioms OeisA160324.conjecture3_a_unbounded
+#print axioms OeisA160324.conjecture5_m3_of_dvd_union_phase5
+#print axioms OeisA160324.conjecture5_infinite_diagonal
+#print axioms OeisA160324.conjecture5_unbounded
+#print axioms OeisA160324.cayley_ellipsoid_norm_eq
+#print axioms OeisA160324.cayley_ellipsoid_vec_norm_eq
+#print axioms OeisA160324.m4_reduced_ellipsoid_int
+#print axioms OeisA160324.m4_of_reduced_ellipsoid
+#print axioms OeisA160324.conjecture5_m4_cayley_lift
+#print axioms OeisA160324.conjecture5_m4_nondiagonal_family
+#print axioms OeisA160324.conjecture5_cayley_lift_general
+#print axioms OeisA160324.m5_orthogonal_sphere_int
+#print axioms OeisA160324.m5_of_orthogonal_cone
+#print axioms OeisA160324.m5_sphere_exists
+#print axioms OeisA160324.conjecture5_m5_euler_lift

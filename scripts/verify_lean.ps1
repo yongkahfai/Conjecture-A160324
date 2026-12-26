@@ -1,4 +1,4 @@
-﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-5):
+﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-6):
 #   - proofs/GaussEureka.lean
 #   - proofs/OeisA160324_Target1.lean
 #   - proofs/OeisA160324_Quadratic.lean
@@ -6,10 +6,12 @@
 #   - proofs/OeisA160324_SquareDivisors.lean
 #   - proofs/LegendreThreeSquares.lean
 #   - proofs/OeisA160324_MultiLayer.lean
+#   - proofs/CauchyPolygonal.lean
+#   - proofs/OeisA160324_EllipsoidAndC3.lean
 # Verifies:
 #   1. Zero occurrences of forbidden tokens (sorry, admit, native_decide, decide +native, axiom).
 #   2. Upstream target module FormalConjectures.OEIS.«160324» builds.
-#   3. All seven proof modules compile to proofs/.olean/*.olean with -DwarningAsError=true.
+#   3. All nine proof modules compile to proofs/.olean/*.olean with -DwarningAsError=true.
 #   4. `#print axioms` audit shows only standard axioms (propext, Classical.choice, Quot.sound).
 
 $ErrorActionPreference = 'Stop'
@@ -29,7 +31,9 @@ $modules = @(
     'OeisA160324_SuperQuadratic',
     'OeisA160324_SquareDivisors',
     'LegendreThreeSquares',
-    'OeisA160324_MultiLayer'
+    'OeisA160324_MultiLayer',
+    'CauchyPolygonal',
+    'OeisA160324_EllipsoidAndC3'
 )
 
 if (-not (Test-Path $oleanDir)) {
@@ -87,7 +91,7 @@ foreach ($mod in $modules) {
         throw "Forbidden proof token detected in proofs/$mod.lean"
     }
 }
-Write-Host '  OK: none found across all 7 modules.'
+Write-Host '  OK: none found across all 9 modules.'
 
 Write-Host '[2/4] Ensuring FormalConjectures.OEIS.«160324» is built...'
 Push-Location $fcDir
@@ -108,10 +112,10 @@ try {
             throw "lean check failed for $mod.lean with exit code $LASTEXITCODE"
         }
     }
-    Write-Host '  OK: all 7 modules compiled with zero errors and zero warnings.'
+    Write-Host '  OK: all 9 modules compiled with zero errors and zero warnings.'
 
     if (Test-Path $axiomFile) {
-        Write-Host '[4/4] Running #print axioms audit across all 7 modules...'
+        Write-Host '[4/4] Running #print axioms audit across all 9 modules...'
         $res = lake env powershell -NoProfile -Command "`$env:LEAN_PATH = '$oleanPath;' + `$env:LEAN_PATH; lean '..\scripts\check_axioms.lean'" 2>&1
         $res | ForEach-Object { Write-Host "  $_" }
         if ($LASTEXITCODE -ne 0) {
