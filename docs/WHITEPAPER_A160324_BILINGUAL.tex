@@ -153,11 +153,13 @@ Writing $T_x := \mathrm{tri}(x) = x(x-1)/2$, we have $p_k(x) = (k-2)T_x + x$. Zh
 \begin{itemize}
   \item \textbf{Conjecture 1 (\texttt{conjecture1}, April 2009):} $\forall n \in \mathbb{N},\; 0 < a(n)$ (equivalently, $n = x^2 + p_5(y) + p_6(z)$).
   \item \textbf{Conjecture 2 (\texttt{conjecture2}, Aug 15 2009):} $\forall m > 2,\; \forall n \in \mathbb{N},\; \exists x : \mathrm{Fin}\,m \to \mathbb{N},\; n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i)$.
+  \item \textbf{Conjecture 3 (\texttt{conjecture3}, Sep 04 2009):} $\forall k \in \mathbb{N},\; 0 < k \implies \exists n \in \mathbb{N},\; a(n) = k$ (the sequence $a$ contains every positive integer).
   \item \textbf{Conjecture 4 (\texttt{conjecture4}, Aug 21 2009):} $\forall m > 2,\; \forall n \in \mathbb{N},\; \exists x_1, x_2, x_3, r \in \mathbb{N},\; r \le m-3 \land n = p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$.
+  \item \textbf{Conjecture 5 (\texttt{conjecture5}, Aug 21 2009):} $\forall m > 2,\; \forall^{\infty} n \text{ in } \mathrm{Filter.atTop},\; \exists x_1, x_2, x_3 \in \mathbb{N},\; n = p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)$.
 \end{itemize}
-Observe that \texttt{Conjecture4At 3 n} sets $r \le 0$ and therefore coincides identically with \texttt{conjecture1}.
+Observe that \texttt{Conjecture4At 3 n} sets $r \le 0$ and therefore coincides identically with \texttt{Conjecture5At 3 n} and \texttt{conjecture1}.
 
-\textbf{简体中文。} \texttt{FormalConjectures/OEIS/160324.lean}~\cite{fc} 定义了 0 起始的 $k$ 边形数 $p_k(x) = (k-2)T_x + x$（其中 $T_x = x(x-1)/2$）以及表示数序列 $a(n)$。孙智伟（2009，OEIS~A160324~\cite{sun2009}）提出：猜想 1 断言对一切 $n \in \mathbb{N}$ 有 $0 < a(n)$；猜想 2 断言对一切 $m>2, n\in\mathbb{N}$ 有 $n=\sum_{i=0}^{m-1}p_{m+i+1}(x_i)$；猜想 4 断言存在 $r\le m-3$ 使 $n=p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$。注意到当 $m=3$ 时 $r \le 0$，因此 \texttt{Conjecture4At 3 n} 与猜想 1 完全等价。
+\textbf{简体中文。} \texttt{FormalConjectures/OEIS/160324.lean}~\cite{fc} 定义了 0 起始的 $k$ 边形数 $p_k(x) = (k-2)T_x + x$（其中 $T_x = x(x-1)/2$）以及表示数序列 $a(n)$。孙智伟（2009，OEIS~A160324~\cite{sun2009}）提出全部五个开放猜想：猜想 1 断言对一切 $n \in \mathbb{N}$ 有 $0 < a(n)$；猜想 2 断言对一切 $m>2, n\in\mathbb{N}$ 有 $n=\sum_{i=0}^{m-1}p_{m+i+1}(x_i)$；猜想 3 断言每个正整数 $k>0$ 都会作为 $a(n)$ 出现；猜想 4 断言存在 $r\le m-3$ 使 $n=p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$；猜想 5 断言对每个 $m>2$，一切充分大的 $n$ 均可零余数地表示为 $p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)$。注意到当 $m=3$ 时 $r \le 0$，因此 \texttt{Conjecture4At 3 n}、\texttt{Conjecture5At 3 n} 与猜想 1 完全等价。
 
 \begin{scopebox}{Scope \& Honesty Declaration / 证明边界与严谨性声明 (\texttt{v5.0})}
 \textbf{Formally proved (9 modules, 8,532 lines exact LF/\texttt{wc -l}, 103 audited theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, default \texttt{maxHeartbeats}):}
@@ -167,7 +169,7 @@ Observe that \texttt{Conjecture4At 3 n} sets $r \le 0$ and therefore coincides i
   \item \textbf{\texttt{conjecture2}:} unconditional sharpened cubic ($\forall m\ge 14, n\le m^3$), quintic ($\forall m\ge 40, n\le \lfloor m^5/32\rfloor$), and sharpened tower ($4m\lfloor m/8\rfloor^{2^t}$, quasi-exponential height $\exp(\Omega(\sqrt{m}\log m))$).
   \item \textbf{\texttt{conjecture3} \& \texttt{conjecture5}:} pure-kernel \texttt{conjecture3\_le\_30} ($1\le k\le 30$), pigeonhole \texttt{conjecture3\_a\_unbounded}, \texttt{conjecture5\_m3\_of\_dvd\_union\_phase5} ($0.34733\%$), sign-corrected 3D Clifford/Cayley automorph engine yielding the infinite non-diagonal $m=4$ ($r=0$) family $61^2\cdot\frac{27k^2+33k+10}{2}+1457$, and the $m=5$ exact orthogonal sphere bijection with $d=11$ lift.
 \end{enumerate}
-\textbf{Not claimed / 尚未解决的部分：} Unrestricted \texttt{conjecture1}--\texttt{conjecture5} in \texttt{google-deepmind/formal-conjectures} remain \textbf{open research problems}.
+\textbf{Not claimed / 尚未解决的部分：} Unrestricted \texttt{conjecture1} ($m=3$ for large squarefree $6n+1$), \texttt{conjecture2} (fixed $m$, arbitrarily large $n$), \texttt{conjecture3} (all $k>30$), \texttt{conjecture4} ($n>m(m+3)$), and \texttt{conjecture5} (all sufficiently large $n$ for each $m>2$) remain \textbf{open research problems}.
 \end{scopebox}
 
 % =====================================================================

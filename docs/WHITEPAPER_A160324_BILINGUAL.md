@@ -41,17 +41,21 @@ def a (n : ℕ) : ℕ :=
 Writing $T_x = \mathrm{tri}(x) = x(x-1)/2$, Zhi-Wei Sun's conjectures (2009; OEIS A160324 [2]) ask whether:
 - **Conjecture 1 (`conjecture1`, April 2009):** $\forall n \in \mathbb{N},\; 0 < a(n)$ (equivalently, $n = x^2 + p_5(y) + p_6(z)$).
 - **Conjecture 2 (`conjecture2`, Aug 15 2009):** $\forall m > 2,\; \forall n \in \mathbb{N},\; \exists x : \mathrm{Fin}\,m \to \mathbb{N},\; n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i)$.
+- **Conjecture 3 (`conjecture3`, Sep 04 2009):** $\forall k \in \mathbb{N},\; 0 < k \implies \exists n \in \mathbb{N},\; a(n) = k$ (the sequence $a$ contains every positive integer).
 - **Conjecture 4 (`conjecture4`, Aug 21 2009):** $\forall m > 2,\; \forall n \in \mathbb{N},\; \exists x_1, x_2, x_3, r \in \mathbb{N},\; r \le m-3 \land n = p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3) + r$.
+- **Conjecture 5 (`conjecture5`, Aug 21 2009):** $\forall m > 2,\; \forall^{\infty} n \text{ in } \mathrm{Filter.atTop},\; \exists x_1, x_2, x_3 \in \mathbb{N},\; n = p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3)$.
 
-**简体中文。** `FormalConjectures/OEIS/160324.lean` [3] 定义了 0 起始的 $k$ 边形数 $p_k(x)=(k-2)T_x+x$ 与表示数序列 $a(n)$。当 $m=3$ 时 $r\le 0$，因此 `Conjecture4At 3 n` 与孙智伟猜想 1 完全等价。
+**简体中文。** `FormalConjectures/OEIS/160324.lean` [3] 定义了 0 起始的 $k$ 边形数 $p_k(x)=(k-2)T_x+x$（其中 $T_x=x(x-1)/2$）以及表示数序列 $a(n)$。孙智伟（2009，OEIS A160324 [2]）提出全部五个开放猜想：猜想 1 断言对一切 $n\in\mathbb{N}$ 有 $0 < a(n)$；猜想 2 断言对一切 $m>2, n\in\mathbb{N}$ 有 $n=\sum_{i=0}^{m-1}p_{m+i+1}(x_i)$；猜想 3 断言每个正整数 $k>0$ 都会作为 $a(n)$ 出现；猜想 4 断言存在 $r\le m-3$ 使 $n=p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$；猜想 5 断言对每个 $m>2$，一切充分大的 $n$ 均可零余数地表示为 $p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)$。注意到当 $m=3$ 时 $r\le 0$，因此 `Conjecture4At 3 n`、`Conjecture5At 3 n` 与猜想 1 完全等价。
 
-> **Scope Boundary / 证明边界声明 (`v4.0`)**
-> - **Formally proved (7 modules, 7,088 lines exact LF/`wc -l`, 79 audited theorems, zero `sorry`, zero `native_decide`, default `maxHeartbeats`):**
->   - **Complete Three-Squares Theorem (all 3 Legendre classes + necessity):** `legendre_sum_three_squares_iff` ($N = x^2+y^2+z^2 \iff N \ne 4^a(8b+7)$) and `gauss_eureka`, proved *from scratch* via Ankeny (1957) [1] and packaged standalone in `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines).
->   - **`conjecture4`:** unconditional for all $m > 2,\; n \le m(m+3)$ (`conjecture4_beyond_quadratic_v4`), explicit unbounded bands ($n \to \infty$), and positive asymptotic density $\approx 0.34733\%$ at $m = 3$.
+> **Scope Boundary / 证明边界声明 (`v5.0`)**
+> - **Formally proved (9 modules, 8,532 lines exact LF/`wc -l`, 103 audited theorems, zero `sorry`, zero `native_decide`, default `maxHeartbeats`):**
+>   - **Complete Legendre Three-Square Theorem, Gauss's Eureka Theorem, & Full Fermat–Cauchy Polygonal Number Theorem:** all three Legendre congruence classes plus $4^a(8b+7)$ necessity (`legendre_sum_three_squares_iff`), `gauss_eureka`, and the complete Fermat–Cauchy theorem (`cauchy_polygonal_number_theorem`, $\forall k \ge 3,\; \forall n \in \mathbb{N}$), proved *from scratch* via Ankeny (1957) [1] and Nathanson (1987) and packaged standalone in `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) and `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines).
 >   - **`conjecture1` ($m=3$, `0 < a n`):** six kernel-`decide` progressions $\{49, 35, 31, 43, 53, 55\}$ yielding exact rational union density **`65409522221 / 18832103971373 ≈ 0.34733% > 1 / 400`** (zero lookup tables).
 >   - **`conjecture2`:** unconditional **sharpened cubic** ($\forall m \ge 14,\; n \le m^3$), **quintic** ($\forall m \ge 40,\; n \le \lfloor m^5/32\rfloor$), and **sharpened super-polynomial tower** ($\forall t, m \ge \max(128, 16(4t+10)^2),\; n \le 4m\lfloor m/8\rfloor^{2^t}$), attaining quasi-exponential height $\exp(\Omega(\sqrt{m}\log m))$ when $t \asymp \sqrt{m}/16$.
-> - **Not claimed / 尚未解决的部分:** Unrestricted `conjecture4` ($n > m(m+3)$), unrestricted `conjecture2` (fixed $m$, arbitrarily large $n$), and unrestricted `conjecture1` ($m = 3$ for large squarefree $6n+1$) remain **open research problems**.
+>   - **`conjecture3` (`∃ n, a n = k`):** pure-kernel **`conjecture3_le_30`** ($1 \le k \le 30$, $\max n = 1{,}046$, via structurally recursive binary search `aFast`) and pigeonhole **`conjecture3_a_unbounded`** ($\forall M,\; \exists n,\; M \le a(n)$).
+>   - **`conjecture4`:** unconditional for all $m > 2,\; n \le m(m+3)$ (`conjecture4_beyond_quadratic_v4`), explicit unbounded bands ($n \to \infty$), forced square divisors (`m ≥ d² + 2`), and positive asymptotic density $\approx 0.34733\%$ at $m = 3$.
+>   - **`conjecture5` ($r = 0$):** **`conjecture5_m3_of_dvd_union_phase5`** ($0.34733\%$ positive density at $m = 3$), infinite diagonal families (`conjecture5_infinite_diagonal`, `conjecture5_unbounded`), sign-corrected 3D Clifford/Cayley automorph engine yielding the infinite strictly non-diagonal $m = 4$ ($r = 0$) family **`conjecture5_m4_nondiagonal_family`** ($61^2 \cdot ((27k^2+33k+10)/2) + 1457$), and the $m = 5$ exact orthogonal octant sphere bijection ($S^2 + T^2 + U^2 = 60(n-r)+41$, seeded by `LegendreThreeSquares`) with explicit $d = 11$ lift (`conjecture5_m5_euler_lift`).
+> - **Not claimed / 尚未解决的部分:** Unrestricted `conjecture1` ($m = 3$ for large squarefree $6n+1$), unrestricted `conjecture2` (fixed $m$, arbitrarily large $n$), unrestricted `conjecture3` (all $k > 30$), unrestricted `conjecture4` ($n > m(m+3)$), and unrestricted `conjecture5` (all sufficiently large $n$ for each $m > 2$) remain **open research problems**.
 
 ---
 
