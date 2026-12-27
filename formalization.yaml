@@ -2,21 +2,22 @@
 version: "v0.4"
 
 project:
-  name: "OEIS A160324 Conjectures 1, 2, and 4 in Lean 4 (v3.1)"
+  name: "OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, and the Fermat–Cauchy Polygonal Number Theorem in Lean 4 (v5.0)"
   description: >-
-    Zero-sorry, zero-native_decide Lean 4.36.0 formalization establishing unconditional
-    polynomial, super-polynomial, positive-density, and unbounded results for Zhi-Wei Sun's
-    OEIS A160324 Conjectures 1, 2, and 4, matching google-deepmind/formal-conjectures
-    verbatim. Includes from-scratch Ankeny (1957) proofs of two of the three congruence
-    classes of Legendre's three-square theorem (N = 3 mod 8 giving Gauss's Eureka theorem,
-    and 2M for all odd M), unconditional positive asymptotic density (~0.1216%) for Sun's
-    Conjecture 1 via orthogonal sphere rotations verified by pure kernel decide
-    (2401*k + 400 and 1225*k + 204), Conjecture 4 beyond the quadratic regime
-    (n <= m*(m + 2) for all m > 2) with forced square divisors (m >= d^2 + 2), and a
-    polygonal buffer-squaring engine proving Conjecture 2 in the cubic (m^3/4), quintic
-    (m^5/32), and arbitrary degree-doubling tower Omega(m^(2^t + 1)) regimes (reaching
-    quasi-exponential height exp(Omega(sqrt(m) log m)) when t ~ sqrt(m)/16). Unrestricted
-    Conjectures 1, 2, and 4 remain open.
+    Zero-sorry, zero-native_decide Lean 4.36.0 formalization (9 proof modules, 8,532 lines,
+    103 audited theorems) proving Gauss's Eureka theorem, Legendre's complete three-square
+    theorem, and the full Fermat–Cauchy polygonal number theorem for all k >= 3, together
+    with unconditional partial, positive-density, polynomial, super-polynomial, and
+    unbounded results for Zhi-Wei Sun's OEIS A160324 Conjectures 1–5 matching
+    google-deepmind/formal-conjectures verbatim. Highlights include a unified 6-modulus
+    positive-density union for Conjecture 1 ({49, 35, 31, 43, 53, 55}, exact rational
+    inclusion-exclusion density 65409522221/18832103971373 ≈ 0.34733% > 1/400),
+    Conjecture 4 for all m > 2 and n <= m*(m + 3), sharpened Conjecture 2 bounds in the
+    cubic (n <= m^3 for m >= 14) and degree-doubling tower (4*m*(m/8)^(2^t)) regimes,
+    Conjecture 3 for 1 <= k <= 30 plus unboundedness of a(n), an infinite strictly
+    non-diagonal r = 0 family for Conjecture 5 at m = 4 via a 3D Clifford/Cayley ellipsoid
+    automorph engine, and the exact m = 5 orthogonal octant sphere bijection
+    S^2 + T^2 + U^2 = 60(n - r) + 41. Unrestricted OEIS A160324 Conjectures 1–5 remain open.
   authors:
     - "Jeff Yong Kah Fai (杨家辉)"
   responsible_maintainers:
@@ -37,25 +38,33 @@ sources:
     authors:
       - "Zhi-Wei Sun"
     id: "https://oeis.org/A160324"
-    type: "web post"
-    relationship: "other"
+    type: "other"
+    relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Source of the open Conjectures 1, 2, and 4; this formalization proves unconditional bounded, positive-density, and unbounded partial results."
+    note: "Problem source stating the open OEIS A160324 Conjectures 1–5; unrestricted Conjectures 1–5 remain open. This formalization proves unconditional bounded, positive-density, polynomial, super-polynomial, and unbounded partial results."
   - title: "Sums of three squares"
     authors:
       - "N. C. Ankeny"
     id: "Proc. Amer. Math. Soc. 8 (1957), 316-319"
-    type: "article"
+    type: "paper"
     relationship: "adapts"
-    note: "Geometry-of-numbers proof adapted for GaussEureka.sum_three_squares_of_mod_eight_eq_three and OeisA160324.sum_three_squares_of_two_mul_odd."
-  - title: "Formalizing OEIS A160324 Conjectures 1, 2, and 4 in Lean 4: From Gauss's Eureka Theorem to Positive-Density Progressions and a Super-Polynomial Degree Tower (v3.1)"
+    note: "Geometry-of-numbers proof adapted across all odd and even congruence classes for GaussEureka.gauss_eureka and LegendreThreeSquares.legendre_sum_three_squares_iff."
+  - title: "A short proof of Cauchy's polygonal number theorem"
+    authors:
+      - "M. B. Nathanson"
+    id: "Proc. Amer. Math. Soc. 99 (1987), 22-24"
+    type: "paper"
+    relationship: "adapts"
+    note: "Adapted in CauchyPolygonal.cauchy_polygonal_number_theorem (k >= 5, avoiding remainder r = m - 1 via two consecutive odd B candidates for n >= 141m, stitched with a 6-chunk pure-kernel decide chain for n <= 145m)."
+  - title: "Formalizing OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, and the Fermat–Cauchy Polygonal Number Theorem in Lean 4 (v5.0)"
     authors:
       - "Jeff Yong Kah Fai (杨家辉)"
     id: "https://github.com/yongkahfai/Conjecture-A160324"
-    type: "original-proof"
+    type: "paper"
     location: "docs/WHITEPAPER_A160324_BILINGUAL.pdf"
     relationship: "other"
     license: "Apache-2.0"
+    note: "Companion bilingual monograph documenting the original unconditional partial results for OEIS A160324 Conjectures 1–5 alongside the adapted proofs of Legendre's three-square theorem and the Fermat–Cauchy polygonal number theorem."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/OEIS/160324.lean"
@@ -69,14 +78,15 @@ automation:
       models:
         - "Gemini"
       tool_setup: "Lean 4 v4.36.0 + Mathlib v4.36.0 + Google Colab (Python/Numba numerical reconnaissance and XeLaTeX compilation)"
-      prompting_notes: "Human-directed multi-phase mathematical formalization with strict -DwarningAsError=true, zero sorry/native_decide, and #print axioms gates."
+      prompting_notes: "Human-directed multi-phase mathematical formalization with strict -DwarningAsError=true, zero sorry/native_decide, default maxHeartbeats, and #print axioms gates."
   notes: "All theorem statements and proof scripts were mechanically kernel-checked in Lean 4 v4.36.0; numerical sieves used solely for reconnaissance and independent certificate checks."
 
 status:
   scope: >-
-    Unconditional partial results for OEIS A160324 Conjectures 1, 2, and 4, plus two of the
-    three congruence classes of Legendre's three-square theorem from scratch. Full unrestricted
-    Conjectures 1, 2, and 4 remain open.
+    Complete from-scratch proofs of Gauss's Eureka theorem, Legendre's three-square theorem,
+    and the Fermat–Cauchy polygonal number theorem (all k >= 3), plus unconditional partial
+    results for OEIS A160324 Conjectures 1–5 across 9 proof modules (8,532 lines, 103
+    audited theorems). Unrestricted OEIS A160324 Conjectures 1–5 remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -84,53 +94,63 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "GaussEureka.sum_three_squares_of_mod_eight_eq_three"
-      file: "proofs/GaussEureka.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
     - declaration: "GaussEureka.gauss_eureka"
       file: "proofs/GaussEureka.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.sum_three_squares_of_two_mul_odd"
-      file: "proofs/OeisA160324_SquareDivisors.lean"
+    - declaration: "LegendreThreeSquares.legendre_sum_three_squares_iff"
+      file: "proofs/LegendreThreeSquares.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.conjecture4_beyond_quadratic"
-      file: "proofs/OeisA160324_SuperQuadratic.lean"
+    - declaration: "CauchyPolygonal.cauchy_polygonal_number_theorem"
+      file: "proofs/CauchyPolygonal.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.exists_remainder_dvd_sq"
-      file: "proofs/OeisA160324_SquareDivisors.lean"
+    - declaration: "OeisA160324.conjecture4_beyond_quadratic_v4"
+      file: "proofs/OeisA160324_MultiLayer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.conjecture2_cubic"
-      file: "proofs/OeisA160324_SuperQuadratic.lean"
+    - declaration: "OeisA160324.conjecture2_cubic_sharpened"
+      file: "proofs/OeisA160324_MultiLayer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.conjecture2_quintic"
-      file: "proofs/OeisA160324_SquareDivisors.lean"
+    - declaration: "OeisA160324.conjecture2_degree_tower_sharpened"
+      file: "proofs/OeisA160324_MultiLayer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.conjecture2_degree_tower"
-      file: "proofs/OeisA160324_SquareDivisors.lean"
+    - declaration: "OeisA160324.conjecture1_of_dvd_union_phase5"
+      file: "proofs/OeisA160324_MultiLayer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.conjecture1_pos_density_49"
-      file: "proofs/OeisA160324_SquareDivisors.lean"
+    - declaration: "OeisA160324.conjecture1_union_density_gt_quarter_percent"
+      file: "proofs/OeisA160324_MultiLayer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.conjecture1_pos_density_35"
-      file: "proofs/OeisA160324_SquareDivisors.lean"
+    - declaration: "OeisA160324.conjecture3_le_30"
+      file: "proofs/OeisA160324_EllipsoidAndC3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture3_a_unbounded"
+      file: "proofs/OeisA160324_EllipsoidAndC3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture5_m4_nondiagonal_family"
+      file: "proofs/OeisA160324_EllipsoidAndC3.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.m5_orthogonal_sphere_int"
+      file: "proofs/OeisA160324_EllipsoidAndC3.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -139,4 +159,4 @@ review:
   status: "self-assessed"
   reviewers:
     - "Jeff Yong Kah Fai (@yongkahfai)"
-  notes: "Verified via scripts/verify_lean.ps1 (-DwarningAsError=true, 52 audited theorems), lake comparator, and exact Python witness/certificate checks (pytest scripts/verify_witnesses.py: 5 passed)."
+  notes: "Verified via scripts/verify_lean.ps1 (-DwarningAsError=true, 9 proof modules, 8,532 lines, 103 audited theorems, BAD=0), standalone Mathlib4 PR artifacts (SumThreeSquares_MathlibPR.lean and CauchyPolygonal_MathlibPR.lean), lake comparator (12 declarations), and exact Python witness/certificate checks (pytest scripts/verify_witnesses.py: 7 passed)."

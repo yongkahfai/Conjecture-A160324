@@ -2,16 +2,18 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "GaussEureka.sum_three_squares_of_mod_eight_eq_three",
     "GaussEureka.gauss_eureka",
-    "OeisA160324.sum_three_squares_of_two_mul_odd",
-    "OeisA160324.conjecture4_beyond_quadratic",
-    "OeisA160324.exists_remainder_dvd_sq",
-    "OeisA160324.conjecture2_cubic",
-    "OeisA160324.conjecture2_quintic",
-    "OeisA160324.conjecture2_degree_tower",
-    "OeisA160324.conjecture1_pos_density_49",
-    "OeisA160324.conjecture1_pos_density_35"
+    "LegendreThreeSquares.legendre_sum_three_squares_iff",
+    "CauchyPolygonal.cauchy_polygonal_number_theorem",
+    "OeisA160324.conjecture4_beyond_quadratic_v4",
+    "OeisA160324.conjecture2_cubic_sharpened",
+    "OeisA160324.conjecture2_degree_tower_sharpened",
+    "OeisA160324.conjecture1_of_dvd_union_phase5",
+    "OeisA160324.conjecture1_union_density_gt_quarter_percent",
+    "OeisA160324.conjecture3_le_30",
+    "OeisA160324.conjecture3_a_unbounded",
+    "OeisA160324.conjecture5_m4_nondiagonal_family",
+    "OeisA160324.m5_orthogonal_sphere_int"
   ],
   "permitted_axioms": [
     "propext",

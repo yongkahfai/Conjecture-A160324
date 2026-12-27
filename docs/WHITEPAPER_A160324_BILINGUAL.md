@@ -174,9 +174,9 @@ nearly **3×** `v3.1`'s `73/60025 ≈ 0.12162%`.
 
 ### 7.5 Automated GitHub Actions CI / 自动化持续集成
 
-`.github/workflows/lean_ci.yml` automates on every push and PR: (1) comment-stripped forbidden-token audit across all 7 proof modules plus `artifacts/SumThreeSquares_MathlibPR.lean`; (2) `lake build` across all 7 proof libs, `Challenge`, and `Solution`; (3) standalone `lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean`; (4) strict `-DwarningAsError=true` check on Phase 5 modules; (5) `#print axioms` audit rejecting `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler`; and (6) `pytest -v scripts/verify_witnesses.py`.
+`.github/workflows/lean_ci.yml` automates on every push and PR: (1) comment-stripped forbidden-token audit across all 9 proof modules (`8,532` lines) plus both standalone Mathlib4 PR artifacts (`artifacts/SumThreeSquares_MathlibPR.lean` and `artifacts/CauchyPolygonal_MathlibPR.lean`); (2) `lake build` across all 9 proof libs, `Challenge`, and `Solution`; (3) standalone `lake env lean -DwarningAsError=true` checks on both Mathlib4 PR artifacts; (4) strict `-DwarningAsError=true` checks on Phase 5 & Phase 6 modules (`LegendreThreeSquares`, `OeisA160324_MultiLayer`, `CauchyPolygonal`, `OeisA160324_EllipsoidAndC3`); (5) 103-theorem `#print axioms` audit rejecting `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler`; and (6) `pytest -v scripts/verify_witnesses.py` (`7 passed`).
 
-**简体中文。** `.github/workflows/lean_ci.yml` 自动执行禁用词审计、全部 7 个证明库与 `Challenge`/`Solution` 构建、独立 Mathlib4 PR 文件 `-DwarningAsError=true` 校验、公理审查以及 Python 证书测试。
+**简体中文。** `.github/workflows/lean_ci.yml` 自动执行禁用词审计（全部 9 个证明模块及两份独立 Mathlib4 PR 候选文件）、全部 9 个证明库与 `Challenge`/`Solution` 构建、两份独立 Mathlib4 PR 文件与第 5/6 阶段模块的 `-DwarningAsError=true` 严格校验、103 条定理公理审查以及 Python 证书测试（`7 passed`）。
 
 ---
 
