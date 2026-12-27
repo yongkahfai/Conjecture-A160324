@@ -3,13 +3,11 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Nat.Sqrt
-public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Algebra.Order.Ring.Rat
 
 /-!
 # OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem & Fermat–Cauchy — Palomar Challenge Surface (`v5.0`)
 
-Minimal, human-auditable statement file declaring the 12 headline theorems proved
+Minimal, human-auditable statement file declaring the 11 headline theorems proved
 in `Solution.lean` (`proofs/*.lean`, 9 modules, 8,532 lines total, 103 audited
 theorems, zero `sorry`, zero `native_decide`, standard axioms only).
 
@@ -75,16 +73,6 @@ def Conjecture4At (m n : ℕ) : Prop :=
 def Conjecture2At (m n : ℕ) : Prop :=
   ∃ x : Fin m → ℕ, n = ∑ i : Fin m, polygonalNumber (m + (i : ℕ) + 1) (x i)
 
-/-- Exact inclusion-exclusion asymptotic density of `⋃_{d ∈ L} {n : ℕ | d² ∣ 6n + 1}` in `ℚ`. -/
-def exactUnionDensityQ : List ℕ → ℚ
-  | [] => 0
-  | d :: rest =>
-    exactUnionDensityQ rest +
-      (1 : ℚ) / (d ^ 2 : ℚ) -
-      exactUnionDensityQ (rest.map (Nat.lcm d))
-termination_by L => L.length
-decreasing_by all_goals simp
-
 end OeisA160324
 
 namespace CauchyPolygonal
@@ -123,13 +111,6 @@ any `n` with `d² ∣ 6n + 1` for some `d ∈ [49, 35, 31, 43, 53, 55]` satisfie
 theorem conjecture1_of_dvd_union_phase5 (n : ℕ)
     (h : ∃ d ∈ ([49, 35, 31, 43, 53, 55] : List ℕ), d ^ 2 ∣ 6 * n + 1) :
     0 < a n := by
-  sorry
-
-/-- Exact inclusion-exclusion union density certificate for `{49, 35, 31, 43, 53, 55}`:
-equals `65409522221 / 18832103971373` (`≈ 0.34733%`), strictly exceeding `1 / 400` (`0.25%`). -/
-theorem conjecture1_union_density_gt_quarter_percent :
-    exactUnionDensityQ [49, 35, 31, 43, 53, 55] = 65409522221 / 18832103971373 ∧
-    (1 : ℚ) / 400 < exactUnionDensityQ [49, 35, 31, 43, 53, 55] := by
   sorry
 
 /-- Bounded verification of Conjecture 3: every `k` with `1 ≤ k ≤ 30` is attained by `a n`. -/

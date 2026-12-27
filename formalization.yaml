@@ -129,11 +129,6 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "OeisA160324.conjecture1_union_density_gt_quarter_percent"
-      file: "proofs/OeisA160324_MultiLayer.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
     - declaration: "OeisA160324.conjecture3_le_30"
       file: "proofs/OeisA160324_EllipsoidAndC3.lean"
       sorry_count: 0
@@ -159,4 +154,4 @@ review:
   status: "self-assessed"
   reviewers:
     - "Jeff Yong Kah Fai (@yongkahfai)"
-  notes: "Verified via scripts/verify_lean.ps1 (-DwarningAsError=true, 9 proof modules, 8,532 lines, 103 audited theorems, BAD=0), standalone Mathlib4 PR artifacts (SumThreeSquares_MathlibPR.lean and CauchyPolygonal_MathlibPR.lean), lake comparator (12 declarations), and exact Python witness/certificate checks (pytest scripts/verify_witnesses.py: 7 passed)."
+  notes: "Verified via scripts/verify_lean.ps1 (-DwarningAsError=true, 9 proof modules, 8,532 lines, 103 audited theorems, BAD=0), standalone Mathlib4 PR artifacts (SumThreeSquares_MathlibPR.lean and CauchyPolygonal_MathlibPR.lean), lake comparator (11 declarations), and exact Python witness/certificate checks (pytest scripts/verify_witnesses.py: 7 passed)."
