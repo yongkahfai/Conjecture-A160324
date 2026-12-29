@@ -1,5 +1,5 @@
 name = "conjecture_a160324"
-version = "5.0.0"
+version = "6.0.0"
 defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
@@ -16,71 +16,85 @@ globs = ["FormalConjectures.OEIS.+"]
 name = "GaussEureka"
 srcDir = "proofs"
 roots = ["GaussEureka"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_Target1"
 srcDir = "proofs"
 roots = ["OeisA160324_Target1"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_Quadratic"
 srcDir = "proofs"
 roots = ["OeisA160324_Quadratic"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_SuperQuadratic"
 srcDir = "proofs"
 roots = ["OeisA160324_SuperQuadratic"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_SquareDivisors"
 srcDir = "proofs"
 roots = ["OeisA160324_SquareDivisors"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "LegendreThreeSquares"
 srcDir = "proofs"
 roots = ["LegendreThreeSquares"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_MultiLayer"
 srcDir = "proofs"
 roots = ["OeisA160324_MultiLayer"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "CauchyPolygonal"
 srcDir = "proofs"
 roots = ["CauchyPolygonal"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_EllipsoidAndC3"
 srcDir = "proofs"
 roots = ["OeisA160324_EllipsoidAndC3"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_OnePercentDensity"
 srcDir = "proofs"
 roots = ["OeisA160324_OnePercentDensity"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_M5PositiveDensity"
 srcDir = "proofs"
 roots = ["OeisA160324_M5PositiveDensity"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "DicksonRegular2510"
 srcDir = "proofs"
 roots = ["DicksonRegular2510"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_M4PositiveDensity"
 srcDir = "proofs"
 roots = ["OeisA160324_M4PositiveDensity"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "OeisA160324_Conjecture2M5Complete"
 srcDir = "proofs"
 roots = ["OeisA160324_Conjecture2M5Complete"]
+moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "Challenge"

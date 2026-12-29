@@ -3,22 +3,27 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.Rat.Defs
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem & Fermat–Cauchy — Palomar Challenge Surface (`v5.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity — Palomar Challenge Surface (`v6.0`)
 
-Minimal, human-auditable statement file declaring the 11 headline theorems proved
-in `Solution.lean` (`proofs/*.lean`, 9 modules, 8,532 lines total, 103 audited
-theorems, zero `sorry`, zero `native_decide`, standard axioms only).
+DISCLAIMER: The `sorry` stubs in this file are intentional statement-only
+interfaces for Palomar's `lake comparator` verification. All 14 proof modules
+under `proofs/` (14,916 lines total, 129 audited theorems) and `Solution.lean`
+are 100% `sorry`-free and `native_decide`-free, depending only on the standard
+Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 Definitions `polygonalNumber`, `pentagonal`, `hexagonal`, and `a` match
 `google-deepmind/formal-conjectures` (`FormalConjectures/OEIS/160324.lean`,
 commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`) verbatim.
 
-Unrestricted OEIS A160324 Conjectures 1–5 remain open; the OEIS A160324 theorems
-below establish unconditional partial, positive-density, polynomial,
-super-polynomial, and unbounded results, alongside complete proofs of
-Legendre's three-square theorem and the Fermat–Cauchy polygonal number theorem.
+Unrestricted OEIS A160324 Conjectures 1, 2 (general `m`), 3, 4, and 5 remain
+open. The declarations below formalize Gauss's Eureka theorem, Legendre's
+three-square theorem, Cauchy's polygonal number theorem (`k ≥ 3`), Dickson's
+regular ternary form `2X² + 5Y² + 10Z²`, the complete `m = 5` case of
+Conjecture 2 for all `n : ℕ`, and unconditional partial, positive-density,
+polynomial, super-polynomial, and unbounded results for Conjectures 1–5.
 -/
 
 @[expose] public section
@@ -35,7 +40,7 @@ end GaussEureka
 namespace LegendreThreeSquares
 
 /-- **Legendre's Three-Square Theorem (natural squares form)**:
-A natural number `N` is a sum of three natural squares iff it is not of the form
+a natural number `N` is a sum of three natural squares iff it is not of the form
 `4 ^ a * (8 * b + 7)`. -/
 theorem legendre_sum_three_squares_iff (N : ℕ) :
     (∃ x y z : ℕ, N = x ^ 2 + y ^ 2 + z ^ 2) ↔
@@ -43,6 +48,16 @@ theorem legendre_sum_three_squares_iff (N : ℕ) :
   sorry
 
 end LegendreThreeSquares
+
+namespace DicksonRegular2510
+
+/-- Every natural number `M` with `M % 8 = 7` and `M % 5 = 2` is represented by
+Dickson's regular ternary quadratic form `2X² + 5Y² + 10Z²`. -/
+theorem dickson_2_5_10_of_mod_40 (M : ℕ) (h8 : M % 8 = 7) (h5 : M % 5 = 2) :
+    ∃ X Y Z : ℤ, 2 * X ^ 2 + 5 * Y ^ 2 + 10 * Z ^ 2 = (M : ℤ) := by
+  sorry
+
+end DicksonRegular2510
 
 namespace OeisA160324
 
@@ -73,13 +88,34 @@ def Conjecture4At (m n : ℕ) : Prop :=
 def Conjecture2At (m n : ℕ) : Prop :=
   ∃ x : Fin m → ℕ, n = ∑ i : Fin m, polygonalNumber (m + (i : ℕ) + 1) (x i)
 
+/-- Pointwise proposition of Zhi-Wei Sun's OEIS A160324 Conjecture 5 (`r = 0`) at `(m, n)`. -/
+def Conjecture5At (m n : ℕ) : Prop :=
+  ∃ x1 x2 x3 : ℕ,
+    n = polygonalNumber (m + 1) x1 + polygonalNumber (m + 2) x2 + polygonalNumber (m + 3) x3
+
+/-- Zero-recursion sum of `1 / d²` over `L` (pure structural `List` recursion). -/
+def bonf2PosQ : List ℕ → ℚ
+  | [] => 0
+  | d :: rest => (1 : ℚ) / (d ^ 2 : ℚ) + bonf2PosQ rest
+
+/-- Zero-recursion sum of `1 / lcm(d, e)²` over `e ∈ rest` (pure structural `List` recursion). -/
+def bonf2PairWithQ (d : ℕ) : List ℕ → ℚ
+  | [] => 0
+  | e :: rest => (1 : ℚ) / ((Nat.lcm d e) ^ 2 : ℚ) + bonf2PairWithQ d rest
+
+/-- Zero-recursion sum of `1 / lcm(d_i, d_j)²` over all `i < j` (pure structural `List` recursion). -/
+def bonf2NegQ : List ℕ → ℚ
+  | [] => 0
+  | d :: rest => bonf2PairWithQ d rest + bonf2NegQ rest
+
+/-- Exact zero-recursion 2-term Bonferroni lower bound `∑ 1/d² - ∑_{i<j} 1/lcm(d_i, d_j)²`. -/
+def bonf2Q (L : List ℕ) : ℚ := bonf2PosQ L - bonf2NegQ L
+
 end OeisA160324
 
 namespace CauchyPolygonal
 
-/-- **Fermat–Cauchy Polygonal Number Theorem (`∀ k ≥ 3, ∀ n : ℕ`)**:
-For every integer `k ≥ 3` and every natural number `n`, there exist `k` natural numbers
-whose `k`-gonal numbers sum to `n`. -/
+/-- **Fermat–Cauchy Polygonal Number Theorem (`∀ k ≥ 3, ∀ n : ℕ`)**. -/
 theorem cauchy_polygonal_number_theorem (k n : ℕ) (hk : 3 ≤ k) :
     ∃ x : Fin k → ℕ, n = ∑ i : Fin k, OeisA160324.polygonalNumber k (x i) := by
   sorry
@@ -87,6 +123,33 @@ theorem cauchy_polygonal_number_theorem (k n : ℕ) (hk : 3 ≤ k) :
 end CauchyPolygonal
 
 namespace OeisA160324
+
+/-- Complete resolution of Conjecture 2 at `m = 5`: `∀ n : ℕ, Conjecture2At 5 n`. -/
+theorem conjecture2_m5_all_nat (n : ℕ) : Conjecture2At 5 n := by
+  sorry
+
+/-- Unified 13-modulus positive-density union for Sun's Conjecture 1 (`L13`). -/
+theorem conjecture1_of_dvd_union_one_percent (n : ℕ)
+    (h : ∃ d ∈ ([23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59] : List ℕ), d ^ 2 ∣ 6 * n + 1) :
+    0 < a n := by
+  sorry
+
+/-- Exact 2-term Bonferroni density lower bound for `L13` exceeds `1 / 100` (`≈ 1.01318%`). -/
+theorem conjecture1_bonf2_gt_one_percent :
+    bonf2Q [23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59] =
+      72290141312904807192119691025506439 / 7134970047771531913411136891581680625 ∧
+    (1 : ℚ) / 100 < bonf2Q [23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59] := by
+  sorry
+
+/-- Unconditional zero-remainder (`r = 0`) positive-density AP for Conjecture 5 at `m = 4`. -/
+theorem conjecture5_m4_pos_density_1309 (k : ℕ) :
+    Conjecture5At 4 (1713481 * k + 671113) := by
+  sorry
+
+/-- Unconditional zero-remainder (`r = 0`) positive-density AP for Conjecture 5 at `m = 5`. -/
+theorem conjecture5_m5_pos_density_299 (k : ℕ) :
+    Conjecture5At 5 (89401 * k + 61090) := by
+  sorry
 
 /-- Conjecture 4 holds unconditionally for all `m > 2` and `n ≤ m * (m + 3)`. -/
 theorem conjecture4_beyond_quadratic_v4 (m n : ℕ) (hm : 2 < m) (hn : n ≤ m * (m + 3)) :
@@ -98,7 +161,7 @@ theorem conjecture2_cubic_sharpened (m n : ℕ) (hm : 14 ≤ m) (hn : n ≤ m ^ 
     Conjecture2At m n := by
   sorry
 
-/-- Sharpened super-polynomial degree-doubling tower for Conjecture 2:
+/-- Sharpened degree-doubling tower for Conjecture 2:
 `∀ t m n, max 128 (16 * (4 * t + 10) ^ 2) ≤ m → n ≤ 4 * m * (m / 8) ^ (2 ^ t) → Conjecture2At m n`. -/
 theorem conjecture2_degree_tower_sharpened (t m n : ℕ)
     (hm : max 128 (16 * (4 * t + 10) ^ 2) ≤ m)
@@ -106,15 +169,8 @@ theorem conjecture2_degree_tower_sharpened (t m n : ℕ)
     Conjecture2At m n := by
   sorry
 
-/-- Unified 6-modulus positive-density progression union for Sun's Conjecture 1:
-any `n` with `d² ∣ 6n + 1` for some `d ∈ [49, 35, 31, 43, 53, 55]` satisfies `0 < a n`. -/
-theorem conjecture1_of_dvd_union_phase5 (n : ℕ)
-    (h : ∃ d ∈ ([49, 35, 31, 43, 53, 55] : List ℕ), d ^ 2 ∣ 6 * n + 1) :
-    0 < a n := by
-  sorry
-
-/-- Bounded verification of Conjecture 3: every `k` with `1 ≤ k ≤ 30` is attained by `a n`. -/
-theorem conjecture3_le_30 (k : ℕ) (hk1 : 1 ≤ k) (hk30 : k ≤ 30) :
+/-- Bounded verification of Conjecture 3: every `k` with `1 ≤ k ≤ 100` is attained by `a n`. -/
+theorem conjecture3_le_100 (k : ℕ) (hk1 : 1 ≤ k) (hk100 : k ≤ 100) :
     ∃ n : ℕ, a n = k := by
   sorry
 
@@ -122,23 +178,12 @@ theorem conjecture3_le_30 (k : ℕ) (hk1 : 1 ≤ k) (hk30 : k ≤ 30) :
 theorem conjecture3_a_unbounded (M : ℕ) : ∃ n : ℕ, M ≤ a n := by
   sorry
 
-/-- Infinite strictly non-diagonal `r = 0` family for Conjecture 5 at `m = 4`:
-`61² * ((27k² + 33k + 10) / 2) + 1457 = p₅(x₁) + p₆(x₂) + p₇(x₃)` with `x₁ ≠ x₂` and `x₂ ≠ x₃`. -/
-theorem conjecture5_m4_nondiagonal_family (k : ℕ) :
-    ∃ x1 x2 x3 : ℕ,
-      x1 ≠ x2 ∧ x2 ≠ x3 ∧
-      61 ^ 2 * ((27 * k ^ 2 + 33 * k + 10) / 2) + 1457 =
-        polygonalNumber 5 x1 + polygonalNumber 6 x2 + polygonalNumber 7 x3 := by
-  sorry
-
-/-- Exact `m = 5` orthogonal octant sphere bijection:
-`n = p₆(x₁) + p₇(x₂) + p₈(x₃) + r` maps to the sphere `S² + T² + U² = 60(n - r) + 41`. -/
-theorem m5_orthogonal_sphere_int (x1 x2 x3 r n : ℕ)
-    (hn : n = polygonalNumber 6 x1 + polygonalNumber 7 x2 + polygonalNumber 8 x3 + r) :
-    (10 * (x1 : ℤ) + 5 * (x2 : ℤ) - 4) ^ 2 +
-    (4 * (x1 : ℤ) - 10 * (x2 : ℤ) + 6 * (x3 : ℤ)) ^ 2 +
-    (2 * (x1 : ℤ) - 5 * (x2 : ℤ) - 12 * (x3 : ℤ) + 5) ^ 2 =
-      60 * ((n : ℤ) - (r : ℤ)) + 41 := by
+/-- Infinite Pell orthogonal sphere identity generalizing `m = 3` to `m = 2w² + v²`. -/
+theorem pell_orthogonal_sphere_identity (w v U1 U2 U3 : ℤ)
+    (_hpell : 2 * w ^ 2 - v ^ 2 = 1 ∨ v ^ 2 - 2 * w ^ 2 = 1) :
+    let m : ℤ := 2 * w ^ 2 + v ^ 2
+    (-v * U1 + U2 + w * U3) ^ 2 + (-v * U1 - U2 + w * U3) ^ 2 + (2 * w * U1 + v * U3) ^ 2 =
+      2 * m * U1 ^ 2 + 2 * U2 ^ 2 + m * U3 ^ 2 := by
   sorry
 
 end OeisA160324

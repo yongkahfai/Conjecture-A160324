@@ -1,11 +1,12 @@
-# Formalizing OEIS A160324 Conjectures 1–5 & the Fermat–Cauchy Polygonal Number Theorem in Lean 4 (`v5.0`)
+# Formalizing OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4 (`v6.0`)
 
-# OEIS A160324 猜想 1–5 与费马–柯西多边形数定理的 Lean 4 形式化专著（`v5.0`）
+# OEIS A160324 猜想 1–5、勒让德三平方和定理、柯西多边形数定理与 Dickson 正则型的 Lean 4 形式化专著（`v6.0`）
 
-**Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`)  
-**Date / 日期：** 2026-12-27  
-**Version / 版本：** `v5.0` (Grand Finale Archival Monograph, Phases 1–6 complete)  
+**Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`, ORCID: [`0009-0004-6461-3938`](https://orcid.org/0009-0004-6461-3938))  
+**Date / 日期：** 2026-12-29  
+**Version / 版本：** `v6.0` (Archival Monograph, Phases 1–7 complete)  
 **Repository / 代码仓库：** <https://github.com/yongkahfai/Conjecture-A160324>  
+**Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>  
 **Upstream Target / 上游目标：** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`, Lean `v4.36.0`)  
 **Languages / 语言：** Academic English + 简体中文（逐节对照）
 
@@ -13,9 +14,9 @@
 
 ## Abstract / 摘要
 
-**English.** We present the `v5.0` Grand Finale archival Lean 4 formalization (**9 modules, 8,532 exact LF/`wc -l` lines, 103 `#print axioms`-audited theorems**, zero `sorry`, zero `native_decide`, default `maxHeartbeats`) addressing **all five open conjectures (`conjecture1`–`conjecture5`)** of Zhi-Wei Sun's OEIS A160324 [2] in `google-deepmind/formal-conjectures` [3], alongside from-scratch proofs of the **complete Legendre three-square theorem**, **Gauss's Eureka theorem**, and the **full Fermat–Cauchy Polygonal Number Theorem** (`∀ k ≥ 3, ∀ n : ℕ`). All seven `v4.0` modules (`7,088` lines) remain 100% byte-identical to `phase5-v4`. In **Phase 6 (`v5.0`)**, two new modules add **1,444 lines**: (1) **`proofs/CauchyPolygonal.lean` (683 lines)** proves `cauchy_polygonal_number_theorem` via a pure-integer Nathanson (1987) proof and a 6-chunk pure-kernel `decide` chain (`n ≤ 145m`), packaged standalone with Legendre and Eureka in **`artifacts/CauchyPolygonal_MathlibPR.lean` (2,258 lines)**; (2) **`proofs/OeisA160324_EllipsoidAndC3.lean` (761 lines)** proves `conjecture3_le_30` (via structurally recursive binary search `aFast`, `max_n = 1,046`), `conjecture3_a_unbounded`, `conjecture5_m3_of_dvd_union_phase5` (`0.34733%`), `conjecture5_infinite_diagonal`, the sign-corrected 3D Clifford/Cayley anisotropic ellipsoid automorph engine (`cayley_ellipsoid_norm_eq`, yielding the infinite non-diagonal `r = 0` family **`conjecture5_m4_nondiagonal_family`**: `61² * ((27k² + 33k + 10)/2) + 1457`), and the newly discovered `m = 5` exact orthogonal octant sphere bijection (`S² + T² + U² = 60(n-r) + 41`, seeded by `LegendreThreeSquares`, with `d = 11` lift `conjecture5_m5_euler_lift`).
+**English.** We present the `v6.0` archival Lean 4 formalization (**14 proof modules, 14,916 exact LF/`wc -l` lines, 129 `#print axioms`-audited theorems**, zero `sorry`, zero `native_decide`, default `maxHeartbeats`) addressing **Conjectures 1–5** of Zhi-Wei Sun's OEIS A160324 [2] in `google-deepmind/formal-conjectures` [3], alongside from-scratch formalizations of **Gauss's Eureka theorem**, **Legendre's complete three-square theorem**, **Cauchy's polygonal number theorem** (`∀ k ≥ 3, ∀ n : ℕ`), and **Dickson's regular ternary quadratic form `2X² + 5Y² + 10Z²`** (`M % 8 = 7, M % 5 = 2`). Building on Phases 1–6 (`9` modules, `8,532` lines, `103` audited theorems), **Phase 7 (`v6.0`)** adds five modules totaling **6,384 lines** and **26 audited theorems**: (1) `OeisA160324_OnePercentDensity.lean` (`2,390` lines) certifies a 13-modulus union `L13` for Conjecture 1 with a zero-recursion 2-term Bonferroni lower bound **`72290141312904807192119691025506439 / 7134970047771531913411136891581680625 ≈ 1.01318% > 1/100`** and verifies `conjecture3_le_100` (`max_n = 14,696`); (2) `OeisA160324_M5PositiveDensity.lean` (`815` lines) proves an unconditional zero-remainder (`r = 0`) positive-density arithmetic progression for Conjecture 5 at `m = 5` (`89401k + 61090`, density `1/299²`); (3) `DicksonRegular2510.lean` (`1,111` lines) gives an elementary real-free, Minkowski-free, descent-free proof of Dickson regularity for `2X² + 5Y² + 10Z²` (`M % 8 = 7, M % 5 = 2`); (4) `OeisA160324_M4PositiveDensity.lean` (`646` lines) proves an unconditional `r = 0` positive-density arithmetic progression for Conjecture 5 at `m = 4` (`1713481k + 671113`, density `1/1309²`); and (5) `OeisA160324_Conjecture2M5Complete.lean` (`1,422` lines) completely resolves the **`m = 5` case of Conjecture 2 for all `n : ℕ`** (`conjecture2_m5_all_nat`) via a quadratic Hensel lift modulo `89401 = 13² × 23²`, 2-stage polygonal buffer bootstrapping, and a 15-chunk pure-kernel base certificate (`[0, 15,000]`), plus the infinite Pell orthogonal sphere identity and `m = 7` sphere bijection. Unrestricted Conjectures 1, 2 (general `m`), 3, 4, and 5 remain open.
 
-**简体中文。** 本文呈现 `v5.0` 终极归档版 Lean 4 形式化专著（**9 个模块、8,532 行精确 LF/`wc -l`、103 个 `#print axioms` 审计定理**，全程零 `sorry`、零 `native_decide`、默认 `maxHeartbeats`），全面覆盖 `google-deepmind/formal-conjectures` [3] 中 **OEIS A160324 全部五个开放猜想（`conjecture1`–`conjecture5`）** [2]，并从零证毕**完整勒让德三平方和定理**、**高斯尤里卡定理**以及**完整费马–柯西多边形数定理**（`∀ k ≥ 3, ∀ n : ℕ`）。全部七个 `v4.0` 核心模块（7,088 行）相对 `phase5-v4` 保持 100% 字节一致。在**第六阶段（`v5.0`）**中，新增两个模块共 **1,444 行**：（1）**`proofs/CauchyPolygonal.lean`（683 行）**通过纯整数 Nathanson（1987）证明与 6 分块纯内核 `decide` 链（$n\le 145m$）证毕 `cauchy_polygonal_number_theorem`，并与勒让德和尤里卡定理共同导出独立候选 **`artifacts/CauchyPolygonal_MathlibPR.lean`（2,258 行）**；（2）**`proofs/OeisA160324_EllipsoidAndC3.lean`（761 行）**证毕 `conjecture3_le_30`（结构递归二分求值器 `aFast`）、`conjecture3_a_unbounded`、`conjecture5_m3_of_dvd_union_phase5`（`0.34733%`）、符号修正的三维 Clifford/Cayley 各向异性椭球自同构引擎（`cayley_ellipsoid_norm_eq`，导出无穷非对角 `r = 0` 族 `61²*((27k²+33k+10)/2)+1457`），以及新发现的 `m = 5` 精确正交卦限球双射（`S²+T²+U²=60(n-r)+41` 与 `d=11` 提升 `conjecture5_m5_euler_lift`）。
+**简体中文。** 本文呈现 `v6.0` 归档版 Lean 4 形式化专著（**14 个证明模块、14,916 行精确 LF/`wc -l`、129 个 `#print axioms` 审计定理**，全程零 `sorry`、零 `native_decide`、默认 `maxHeartbeats`），涵盖 `google-deepmind/formal-conjectures` [3] 中孙智伟 OEIS A160324 [2] 的**猜想 1–5**，并从零形式化**高斯尤里卡定理**、**完整勒让德三平方和定理**、**柯西多边形数定理**（`∀ k ≥ 3, ∀ n : ℕ`）与 **Dickson 正则三元二次型 `2X² + 5Y² + 10Z²`**（`M % 8 = 7, M % 5 = 2`）。在第一至第六阶段（9 个模块，8,532 行，103 个定理）的基础上，**第七阶段（`v6.0`）**新增 5 个模块共 **6,384 行、26 个审计定理**：（1）`OeisA160324_OnePercentDensity.lean`（2,390 行）将猜想 1 的 13 模并集 `L13` 零递归二阶 Bonferroni 下界推进至 **`≈ 1.01318% > 1/100`** 并证毕 `conjecture3_le_100`（`max_n = 14,696`）；（2）`OeisA160324_M5PositiveDensity.lean`（815 行）证毕猜想 5 在 `m = 5` 处的无条件零余数正密度等差数列 `89401k + 61090`（密度 `1/299²`）；（3）`DicksonRegular2510.lean`（1,111 行）给出 `2X² + 5Y² + 10Z²`（`M % 8 = 7, M % 5 = 2`）的初等无实数、无 Minkowski、无下降证明；（4）`OeisA160324_M4PositiveDensity.lean`（646 行）证毕猜想 5 在 `m = 4` 处的无条件零余数正密度等差数列 `1713481k + 671113`（密度 `1/1309²`）；（5）`OeisA160324_Conjecture2M5Complete.lean`（1,422 行）通过模 `89401 = 13² × 23²` 的 Hensel 提升、两级多边形数缓冲自举与 15 分块纯内核基例证书（`[0, 15,000]`）**完整证明猜想 2 的 `m = 5` 情形（对一切 `n : ℕ` 成立）**，并给出无穷 Pell 正交球恒等式与 `m = 7` 球面双射。一般情形的猜想 1、猜想 2（任意 `m`）、猜想 3、猜想 4 与猜想 5 仍为开放问题。
 
 ---
 
@@ -47,15 +48,16 @@ Writing $T_x = \mathrm{tri}(x) = x(x-1)/2$, Zhi-Wei Sun's conjectures (2009; OEI
 
 **简体中文。** `FormalConjectures/OEIS/160324.lean` [3] 定义了 0 起始的 $k$ 边形数 $p_k(x)=(k-2)T_x+x$（其中 $T_x=x(x-1)/2$）以及表示数序列 $a(n)$。孙智伟（2009，OEIS A160324 [2]）提出全部五个开放猜想：猜想 1 断言对一切 $n\in\mathbb{N}$ 有 $0 < a(n)$；猜想 2 断言对一切 $m>2, n\in\mathbb{N}$ 有 $n=\sum_{i=0}^{m-1}p_{m+i+1}(x_i)$；猜想 3 断言每个正整数 $k>0$ 都会作为 $a(n)$ 出现；猜想 4 断言存在 $r\le m-3$ 使 $n=p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$；猜想 5 断言对每个 $m>2$，一切充分大的 $n$ 均可零余数地表示为 $p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)$。注意到当 $m=3$ 时 $r\le 0$，因此 `Conjecture4At 3 n`、`Conjecture5At 3 n` 与猜想 1 完全等价。
 
-> **Scope Boundary / 证明边界声明 (`v5.0`)**
-> - **Formally proved (9 modules, 8,532 lines exact LF/`wc -l`, 103 audited theorems, zero `sorry`, zero `native_decide`, default `maxHeartbeats`):**
->   - **Complete Legendre Three-Square Theorem, Gauss's Eureka Theorem, & Full Fermat–Cauchy Polygonal Number Theorem:** all three Legendre congruence classes plus $4^a(8b+7)$ necessity (`legendre_sum_three_squares_iff`), `gauss_eureka`, and the complete Fermat–Cauchy theorem (`cauchy_polygonal_number_theorem`, $\forall k \ge 3,\; \forall n \in \mathbb{N}$), proved *from scratch* via Ankeny (1957) [1] and Nathanson (1987) and packaged standalone in `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) and `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines).
->   - **`conjecture1` ($m=3$, `0 < a n`):** six kernel-`decide` progressions $\{49, 35, 31, 43, 53, 55\}$ yielding exact rational union density **`65409522221 / 18832103971373 ≈ 0.34733% > 1 / 400`** (zero lookup tables).
->   - **`conjecture2`:** unconditional **sharpened cubic** ($\forall m \ge 14,\; n \le m^3$), **quintic** ($\forall m \ge 40,\; n \le \lfloor m^5/32\rfloor$), and **sharpened super-polynomial tower** ($\forall t, m \ge \max(128, 16(4t+10)^2),\; n \le 4m\lfloor m/8\rfloor^{2^t}$), attaining quasi-exponential height $\exp(\Omega(\sqrt{m}\log m))$ when $t \asymp \sqrt{m}/16$.
->   - **`conjecture3` (`∃ n, a n = k`):** pure-kernel **`conjecture3_le_30`** ($1 \le k \le 30$, $\max n = 1{,}046$, via structurally recursive binary search `aFast`) and pigeonhole **`conjecture3_a_unbounded`** ($\forall M,\; \exists n,\; M \le a(n)$).
->   - **`conjecture4`:** unconditional for all $m > 2,\; n \le m(m+3)$ (`conjecture4_beyond_quadratic_v4`), explicit unbounded bands ($n \to \infty$), forced square divisors (`m ≥ d² + 2`), and positive asymptotic density $\approx 0.34733\%$ at $m = 3$.
->   - **`conjecture5` ($r = 0$):** **`conjecture5_m3_of_dvd_union_phase5`** ($0.34733\%$ positive density at $m = 3$), infinite diagonal families (`conjecture5_infinite_diagonal`, `conjecture5_unbounded`), sign-corrected 3D Clifford/Cayley automorph engine yielding the infinite strictly non-diagonal $m = 4$ ($r = 0$) family **`conjecture5_m4_nondiagonal_family`** ($61^2 \cdot ((27k^2+33k+10)/2) + 1457$), and the $m = 5$ exact orthogonal octant sphere bijection ($S^2 + T^2 + U^2 = 60(n-r)+41$, seeded by `LegendreThreeSquares`) with explicit $d = 11$ lift (`conjecture5_m5_euler_lift`).
-> - **Not claimed / 尚未解决的部分:** Unrestricted `conjecture1` ($m = 3$ for large squarefree $6n+1$), unrestricted `conjecture2` (fixed $m$, arbitrarily large $n$), unrestricted `conjecture3` (all $k > 30$), unrestricted `conjecture4` ($n > m(m+3)$), and unrestricted `conjecture5` (all sufficiently large $n$ for each $m > 2$) remain **open research problems**.
+> **Scope Boundary / 证明边界声明 (`v6.0`)**
+> - **Formally proved (14 proof modules, 14,916 lines exact LF/`wc -l`, 129 audited theorems, zero `sorry`, zero `native_decide`, default `maxHeartbeats`):**
+>   - **Note on `Challenge.lean`:** The `sorry` stubs in `Challenge.lean` are intentional statement-only interfaces for Palomar `lake comparator`; all 14 modules under `proofs/` and `Solution.lean` are 100% `sorry`-free.
+>   - **From-Scratch Classical Formalizations:** Gauss's Eureka theorem, Legendre's complete three-square theorem (`legendre_sum_three_squares_iff`, Ankeny 1957 [1]), Cauchy's polygonal number theorem (`cauchy_polygonal_number_theorem`, $\forall k \ge 3,\; \forall n \in \mathbb{N}$, Nathanson 1987), and Dickson's regular ternary form $2X^2 + 5Y^2 + 10Z^2$ (`dickson_2_5_10_of_mod_40`, $M \equiv 7\pmod 8, M \equiv 2\pmod 5$, Dickson 1939 [8]). Standalone PR candidates: `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) and `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines).
+>   - **`conjecture1` ($m=3$, `0 < a n`):** 13-modulus union `L13 = [23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59]` (`conjecture1_of_dvd_union_one_percent`) with zero-recursion 2-term Bonferroni lower bound **`≈ 1.01318% > 1/100`** (`conjecture1_bonf2_gt_one_percent`), improving Phase 5's 6-modulus exact union density `0.34733%`.
+>   - **`conjecture2`:** **complete resolution of the `m = 5` case for all `n : ℕ`** (`conjecture2_m5_all_nat`); for general `m`, unconditional **sharpened cubic** ($\forall m \ge 14,\; n \le m^3$), **quintic** ($\forall m \ge 40,\; n \le \lfloor m^5/32\rfloor$), and **sharpened degree-doubling tower** ($\forall t, m \ge \max(128, 16(4t+10)^2),\; n \le 4m\lfloor m/8\rfloor^{2^t}$).
+>   - **`conjecture3` (`∃ n, a n = k`):** pure-kernel **`conjecture3_le_100`** ($1 \le k \le 100$, $\max n = 14{,}696$, extending `conjecture3_le_30`) and pigeonhole **`conjecture3_a_unbounded`** ($\forall M,\; \exists n,\; M \le a(n)$).
+>   - **`conjecture4`:** unconditional for all $m > 2,\; n \le m(m+3)$ (`conjecture4_beyond_quadratic_v4`), explicit unbounded bands ($n \to \infty$), forced square divisors (`m ≥ d² + 2`), and positive-density APs at $m = 3, 4, 5$.
+>   - **`conjecture5` ($r = 0$):** positive-density APs for **all three consecutive orders** $m = 3$ (`> 1.013%`), **`m = 4`** (`1713481k + 671113`, density `1/1309²`), and **`m = 5`** (`89401k + 61090`, density `1/299²`), plus infinite diagonal families, the non-diagonal $m = 4$ family `conjecture5_m4_nondiagonal_family`, the infinite Pell sphere identity `pell_orthogonal_sphere_identity`, and the $m = 7$ sphere bijection.
+> - **Not claimed / 尚未解决的部分:** Unrestricted `conjecture1` ($m = 3$), unrestricted `conjecture2` (general $m$, arbitrarily large $n$), unrestricted `conjecture3` (all $k > 100$), unrestricted `conjecture4` ($n > m(m+3)$), and unrestricted `conjecture5` (all sufficiently large $n$ for each $m > 2$) remain **open research problems**.
 
 ---
 
@@ -92,7 +94,7 @@ Canonical Eureka triples (`gauss_eureka_canonical`: $a \ge b \ge c$, $a,b,c \ne 
 
 ---
 
-## 5. Phase 3: 6-Perm Covering, Beyond-Quadratic `conjecture4`, & Cubic `conjecture2` / 第三阶段突破
+## 5. Phase 3: 6-Perm Covering, Beyond-Quadratic `conjecture4`, & Cubic `conjecture2` / 第三阶段结果
 
 **Source:** `proofs/OeisA160324_SuperQuadratic.lean` (`1,115` lines, byte-identical to `main`)
 
@@ -105,7 +107,7 @@ Canonical Eureka triples (`gauss_eureka_canonical`: $a \ge b \ge c$, $a,b,c \ne 
 
 ---
 
-## 6. Phase 4: Square-Divisor Rotations, `conjecture1` Positive Density, & Degree Tower / 第四阶段突破
+## 6. Phase 4: Square-Divisor Rotations, `conjecture1` Positive Density, & Degree Tower / 第四阶段结果
 
 **Source:** `proofs/OeisA160324_SquareDivisors.lean` (`1,959` lines, byte-identical to `main`)
 
@@ -118,7 +120,7 @@ Canonical Eureka triples (`gauss_eureka_canonical`: $a \ge b \ge c$, $a,b,c \ne 
 
 ---
 
-## 7. Phase 5 (`v4.0`): Complete Legendre Theorem, Multi-Layer Bounds, `0.347%` Density, & CI / 第五阶段突破
+## 7. Phase 5 (`v4.0`): Complete Legendre Theorem, Multi-Layer Bounds, `0.347%` Density, & CI / 第五阶段结果
 
 **Sources:** `proofs/LegendreThreeSquares.lean` (`351` lines) & `proofs/OeisA160324_MultiLayer.lean` (`1,657` lines); standalone artifact `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines)
 
@@ -174,13 +176,13 @@ nearly **3×** `v3.1`'s `73/60025 ≈ 0.12162%`.
 
 ### 7.5 Automated GitHub Actions CI / 自动化持续集成
 
-`.github/workflows/lean_ci.yml` automates on every push and PR: (1) comment-stripped forbidden-token audit across all 9 proof modules (`8,532` lines) plus both standalone Mathlib4 PR artifacts (`artifacts/SumThreeSquares_MathlibPR.lean` and `artifacts/CauchyPolygonal_MathlibPR.lean`); (2) `lake build` across all 9 proof libs, `Challenge`, and `Solution`; (3) standalone `lake env lean -DwarningAsError=true` checks on both Mathlib4 PR artifacts; (4) strict `-DwarningAsError=true` checks on Phase 5 & Phase 6 modules (`LegendreThreeSquares`, `OeisA160324_MultiLayer`, `CauchyPolygonal`, `OeisA160324_EllipsoidAndC3`); (5) 103-theorem `#print axioms` audit rejecting `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler`; and (6) `pytest -v scripts/verify_witnesses.py` (`7 passed`).
+`.github/workflows/lean_ci.yml` automates on every push and PR: (1) comment-stripped forbidden-token audit across all 14 proof modules (`14,916` lines) plus both standalone Mathlib4 PR artifacts (`artifacts/SumThreeSquares_MathlibPR.lean` and `artifacts/CauchyPolygonal_MathlibPR.lean`); (2) `lake build` across all 14 proof libraries (with per-lib `-DwarningAsError=true` in `lakefile.toml`), `Challenge`, and `Solution`; (3) standalone `lake env lean -DwarningAsError=true` checks on both Mathlib4 PR artifacts; (4) 129-theorem `#print axioms` audit rejecting `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler`; and (5) `pytest -v scripts/verify_witnesses.py` (`8 passed`).
 
-**简体中文。** `.github/workflows/lean_ci.yml` 自动执行禁用词审计（全部 9 个证明模块及两份独立 Mathlib4 PR 候选文件）、全部 9 个证明库与 `Challenge`/`Solution` 构建、两份独立 Mathlib4 PR 文件与第 5/6 阶段模块的 `-DwarningAsError=true` 严格校验、103 条定理公理审查以及 Python 证书测试（`7 passed`）。
+**简体中文。** `.github/workflows/lean_ci.yml` 自动执行禁用词审计（全部 14 个证明模块及两份独立 Mathlib4 PR 候选文件）、全部 14 个证明库（`-DwarningAsError=true`）与 `Challenge`/`Solution` 构建、两份独立 Mathlib4 PR 文件严格校验、129 条定理公理审查以及 Python 证书测试（`8 passed`）。
 
 ---
 
-## 8. Phase 6 (`v5.0`): Fermat–Cauchy Polygonal Number Theorem, Complete `conjecture1`–`5` Coverage, 3D Clifford/Cayley Engine & `m = 5` Sphere Bijection / 第六阶段终极突破
+## 8. Phase 6 (`v5.0`): Fermat–Cauchy Polygonal Number Theorem, `conjecture3`/`5`, 3D Clifford/Cayley Engine & `m = 5` Sphere Bijection / 第六阶段结果
 
 **Sources:** `proofs/CauchyPolygonal.lean` (`683` lines) & `proofs/OeisA160324_EllipsoidAndC3.lean` (`761` lines); standalone PR artifact `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines).
 
@@ -203,11 +205,55 @@ Using `GaussEureka.gauss_eureka` (`k = 3`, `cauchy_triangular`), `Nat.sum_four_s
 
 ---
 
-## 9. Verification Engineering & Complete 103-Theorem Axiom Audit / 形式化验证与 103 个定理公理审计
+## 9. Phase 7 (`v6.0`): `> 1.013%` Density, `m = 4, 5` Positive Density, Dickson Regularity, & Complete `conjecture2` at `m = 5` / 第七阶段结果
 
-`scripts/verify_lean.ps1` → **`ALL LEAN CHECKS PASSED.`** (9 modules, **8,532 lines exact LF/`wc -l`**, `-DwarningAsError=true`, zero forbidden tokens, zero warnings, `git diff phase5-v4` empty across all 7 immutable `v4.0` proof modules and 7 Palomar/project files). Root `lake build` succeeded (`18,284` jobs), both standalone PR artifacts (`SumThreeSquares_MathlibPR.lean`, `1,564` lines; `CauchyPolygonal_MathlibPR.lean`, `2,258` lines) passed `-DwarningAsError=true`, `lake env lean scripts/check_axioms.lean` exited `0` (`COUNT=103 BAD=0`), and `pytest -v scripts/verify_witnesses.py` passed (`7 passed in 0.18s`).
+**Sources:** `OeisA160324_OnePercentDensity.lean` (`2,390` lines), `OeisA160324_M5PositiveDensity.lean` (`815` lines), `DicksonRegular2510.lean` (`1,111` lines), `OeisA160324_M4PositiveDensity.lean` (`646` lines), and `OeisA160324_Conjecture2M5Complete.lean` (`1,422` lines).
 
-**简体中文。** `scripts/verify_lean.ps1` 在全部 9 个模块（精确 LF/`wc -l` 共 **8,532 行**）上输出 `ALL LEAN CHECKS PASSED.`；全部 **103 个审计定理**（含下表第六阶段 24 个新定理）均仅依赖 Lean 标准公理。
+### 9.1 `> 1.013%` Positive Density for `conjecture1` (`L13`) & `conjecture3_le_100` / 猜想 1 超 1% 正密度与 `conjecture3_le_100`
+
+**English.** Extending the Weyl-chamber rotation checker to `4tri`, `8tri`, and `16tri` linear sub-cones adds seven compact moduli to Phase 5's six moduli (`[31, 35, 43, 49, 53, 55]`), forming the 13-modulus union `L13 = [23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59]`:
+
+| Modulus $d$ | Progression $d^2 k + r$ | Split | Sub-cone Matrices | Total |
+| ---: | :--- | :---: | :--- | ---: |
+| 23 | $529k + 88$ | `16tri` | `19,16,18,16,18,21,16,21,19,16,16,16,18,16,22,20` | 288 |
+| 25 | $625k + 104$ | `8tri` | `19,19,20,22,18,17,17,16` | 148 |
+| 29 | $841k + 140$ | `8tri` | `23,19,16,16,18,19,19,17` | 147 |
+| 37 | $1369k + 228$ | `4tri` | `19,21,21,16` | 77 |
+| 41 | $1681k + 280$ | `4tri` | `19,18,16,20` | 73 |
+| 47 | $2209k + 368$ | `2split` | `21,22` | 43 |
+| 59 | $3481k + 580$ | `4tri` | `18,16,16,16` | 66 |
+
+We prove **`conjecture1_of_dvd_union_one_percent`** and **`conjecture5_m3_of_dvd_union_one_percent`** for `L13`, and certify its **zero-recursion 2-term Bonferroni lower bound** (pure structural `List` recursion with zero `termination_by`):
+$$\mathrm{bonf2Q}\,L_{13} = \frac{72290141312904807192119691025506439}{7134970047771531913411136891581680625} \approx 1.01318\% > \frac{1}{100}$$
+(`conjecture1_bonf2_gt_one_percent`). Chunked pure-kernel `decide` verification atop `aFast` proves **`conjecture3_le_100`** ($\forall k \in [1, 100],\; \exists n,\; a(n) = k$, $\max n = 14{,}696$).
+
+**简体中文。** 将 Weyl 腔体旋转覆盖器扩展至 `4tri`、`8tri` 与 `16tri` 线性子锥后，在第五阶段 6 个模数基础上新增 7 个模数构成 13 模并集 `L13 = [23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59]`，证毕 `conjecture1_of_dvd_union_one_percent` 与 `conjecture5_m3_of_dvd_union_one_percent`。利用纯结构列表递归（零 `termination_by`）的二阶 Bonferroni 下界 `bonf2Q` 在内核中精确证毕 `conjecture1_bonf2_gt_one_percent`（`≈ 1.01318% > 1/100`）；分块纯内核 `decide` 将猜想 3 验证推进至 `conjecture3_le_100`（`max_n = 14,696`）。
+
+### 9.2 Unconditional `r = 0` Positive Density at `m = 5` (`d = 299`) / `m = 5` 零余数正密度
+
+**English.** Building on `m5_orthogonal_sphere_int` and `m5_sphere_exists` (`S² + T² + U² = 60n + 41`, seeded by `LegendreThreeSquares`), `OeisA160324_M5PositiveDensity.lean` (`815` lines) certifies a `4tri` Euler quaternion rotation cover at `d = 299` (`[97, 98, 97, 96]` = `388` matrices) partitioned into `20` `(S % 5, S % 4)` chunks via pure-kernel `decide +kernel`, proving **`conjecture5_m5_pos_density_299`**: `∀ k : ℕ, Conjecture5At 5 (89401 * k + 61090)` (density `1/299²`), along with corollaries `conjecture4_m5_pos_density_299` and `conjecture2_m5_pos_density_299`.
+
+**简体中文。** 在 `m = 5` 正交球面双射 `S² + T² + U² = 60n + 41`（由 `LegendreThreeSquares` 提供种子）之上，`OeisA160324_M5PositiveDensity.lean`（815 行）用 20 个 `(S % 5, S % 4)` 分块的纯内核 `decide +kernel` 验证 `d = 299` 的 `4tri` 欧拉旋转覆盖（`[97, 98, 97, 96]` 共 388 个矩阵），证毕 **`conjecture5_m5_pos_density_299`**（`89401k + 61090`，密度 `1/299²`）及其 `Conjecture4At`、`Conjecture2At` 推论。
+
+### 9.3 From-Scratch Dickson Regularity (`2X² + 5Y² + 10Z²`) & `m = 4` Positive Density (`D = 1309`) / Dickson 正则型与 `m = 4` 零余数正密度
+
+**English.** `DicksonRegular2510.lean` (`1,111` lines) gives an elementary real-free, Minkowski-free, descent-free proof of **`dickson_2_5_10_of_mod_40`**: for every `M : ℕ` with `M % 8 = 7` and `M % 5 = 2`, there exist `X, Y, Z : ℤ` such that `2X² + 5Y² + 10Z² = M`. The proof combines an explicit `det = 100` symmetric integer Gram matrix construction with genus reduction (`genus_2_5_10_represents_diag`: elementary 3D Hermite bound `27 m₁³ ≤ 6400 ⟹ m₁ ≤ 6`, mod-5 and mod-8 exclusions forcing `m₁ ∈ {2, 5}`, and orthogonal splitting to `diag(2, 5, 10)`). Using the exact bijection `2(10x₂ + 5x₃ - 4)² + 5(6x₁ - 1)² + 10(2x₂ - 5x₃ + 1)² = 120(p₅(x₁) + p₆(x₂) + p₇(x₃)) + 47`, `OeisA160324_M4PositiveDensity.lean` (`646` lines) certifies a `140`-matrix `O(2, 5, 10)` `8tri` cover at `Δ = 1309 = 7 × 11 × 17` (`[20, 17, 18, 18, 17, 16, 18, 16]`) over all `384` effective `(mod 4 × mod 3 × mod 5)` classes, proving **`conjecture5_m4_pos_density_1309`**: `∀ k : ℕ, Conjecture5At 4 (1713481 * k + 671113)` (density `1/1309²`), plus `conjecture4_m4_pos_density_1309` and `conjecture2_m4_pos_density_1309`.
+
+**简体中文。** `DicksonRegular2510.lean`（1,111 行）给出 `2X² + 5Y² + 10Z²`（`M % 8 = 7, M % 5 = 2`）的初等无实数、无 Minkowski、无下降证明（显式 `det = 100` 整数 Gram 矩阵结合三维 Hermite 界 `27m₁³ ≤ 6400` 与属约化 `genus_2_5_10_represents_diag`）。借助精确椭球双射 `2(10x₂+5x₃-4)² + 5(6x₁-1)² + 10(2x₂-5x₃+1)² = 120(p₅+p₆+p₇)+47`，`OeisA160324_M4PositiveDensity.lean`（646 行）在 `384` 个有效同余类上验证 `Δ = 1309 = 7×11×17` 的 140 矩阵 `O(2, 5, 10)` `8tri` 覆盖，证毕 **`conjecture5_m4_pos_density_1309`**（`1713481k + 671113`，密度 `1/1309²`）及对应推论。
+
+### 9.4 Complete Resolution of `conjecture2` at `m = 5` (`∀ n : ℕ`) & Pell / `m = 7` Sphere Identities / 猜想 2 的 `m = 5` 完整证明与 Pell/`m = 7` 球恒等式
+
+**English.** Combining `conjecture5_m5_pos_density_299` with an explicit 1-step quadratic Hensel lift modulo `13²` and `23²` and the Chinese Remainder Theorem yields **`poly9_add_poly10_surj_mod_89401`**: for every residue `r`, there exist `x₃, x₄ < 89401` with `(p₉(x₃) + p₁₀(x₄)) % 89401 = r % 89401`, closing all sufficiently large `n` unconditionally. A 2-stage polygonal buffer bootstrap (`[7644, 15000]` 3-var → `[0, 3,871,125]` 4-var → `[0, 59,942,269,390]` 5-var) stitched with a 15-chunk pure-kernel base certificate (`[0..5]` 5-var, `[6..7643]` 4-var, `[7644..15000]` 3-var) proves **`conjecture2_m5_all_nat : ∀ n : ℕ, Conjecture2At 5 n`** with zero exceptions. The same module also proves **`pell_orthogonal_sphere_identity`** (generalizing `m = 3` to the infinite Pell family `m = 2w² + v²` where `2w² - v² = ±1`) and the `m = 7` sphere bijection **`m7_orthogonal_sphere_int`** / **`m7_sphere_exists`** (`S₇² + T₇² + U₇² = 2(336(n - r) + 451)`).
+
+**简体中文。** 将 `conjecture5_m5_pos_density_299` 与模 `13²`、`23²` 的显式二次 Hensel 提升及中国剩余定理结合，证毕 **`poly9_add_poly10_surj_mod_89401`**（覆盖全部充分大的 `n`）；再通过两级多边形数缓冲自举（3 变元 `[7644, 15000]` → 4 变元 `[0, 3,871,125]` → 5 变元 `[0, 59,942,269,390]`）与 15 分块纯内核基例证书无缝拼接，无例外证毕 **`conjecture2_m5_all_nat : ∀ n : ℕ, Conjecture2At 5 n`**。同模块还证毕推广 `m = 3` 至无穷 Pell 族 `m = 2w² + v²` 的 **`pell_orthogonal_sphere_identity`** 与 `m = 7` 精确正交球双射 **`m7_orthogonal_sphere_int`** / **`m7_sphere_exists`**。
+
+---
+
+## 10. Verification Engineering & Complete 129-Theorem Axiom Audit / 形式化验证与 129 个定理公理审计
+
+`scripts/verify_lean.ps1` (`-ChangedOnly` and `-Full` modes) and root `lake build` (with per-library `moreLeanArgs = ["-DwarningAsError=true"]` on all 14 `proofs/` libraries in `lakefile.toml`) verify **14 proof modules, 14,916 exact LF/`wc -l` lines, 129 audited theorems, zero forbidden tokens, zero errors/warnings**. The `sorry` stubs in `Challenge.lean` are intentional statement-only interfaces for Palomar `lake comparator`; `proofs/*.lean` and `Solution.lean` are 100% `sorry`-free. Standalone Mathlib4 PR artifacts (`SumThreeSquares_MathlibPR.lean`, `1,564` lines; `CauchyPolygonal_MathlibPR.lean`, `2,258` lines) compile cleanly under `-DwarningAsError=true`, and `pytest -v scripts/verify_witnesses.py` passes **`8 passed`**.
+
+**简体中文。** `scripts/verify_lean.ps1`（支持 `-ChangedOnly` 与 `-Full`）及根 `lake build`（在 `lakefile.toml` 中对全部 14 个 `proofs/` 库启用 `-DwarningAsError=true`）验证 **14 个证明模块、14,916 行精确 LF/`wc -l`、129 个审计定理**均无禁用词、无警告且仅依赖 Lean 标准公理。注：`Challenge.lean` 中的 `sorry` 仅为 Palomar `lake comparator` 所需的接口占位符，`proofs/*.lean` 与 `Solution.lean` 均为 100% 零 `sorry`。
 
 | Module / 模块 | Theorem / Lemma | Axioms / 依赖公理 |
 | :--- | :--- | :--- |
@@ -314,12 +360,43 @@ Using `GaussEureka.gauss_eureka` (`k = 3`, `cauchy_triangular`), `Nat.sum_four_s
 | `EllipsoidAndC3` | `m5_of_orthogonal_cone` | `[propext, Classical.choice, Quot.sound]` |
 | `EllipsoidAndC3` | `m5_sphere_exists` | `[propext, Classical.choice, Quot.sound]` |
 | `EllipsoidAndC3` | **`conjecture5_m5_euler_lift`** | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture1_pos_density_23` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture1_pos_density_25` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture1_pos_density_29` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture1_pos_density_37` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture1_pos_density_41` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture1_pos_density_47` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture1_pos_density_59` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | **`conjecture1_of_dvd_union_one_percent`** | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | `conjecture5_m3_of_dvd_union_one_percent` | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | **`conjecture1_bonf2_gt_one_percent`** | `[propext, Classical.choice, Quot.sound]` |
+| `OnePercentDensity` | **`conjecture3_le_100`** | `[propext, Classical.choice, Quot.sound]` |
+| `M5PositiveDensity` | **`conjecture5_m5_pos_density_299`** | `[propext, Classical.choice, Quot.sound]` |
+| `M5PositiveDensity` | `conjecture4_m5_pos_density_299` | `[propext, Classical.choice, Quot.sound]` |
+| `M5PositiveDensity` | `conjecture2_m5_pos_density_299` | `[propext, Classical.choice, Quot.sound]` |
+| `DicksonRegular2510` | `genus_2_5_10_represents_diag` | `[propext, Classical.choice, Quot.sound]` |
+| `DicksonRegular2510` | **`dickson_2_5_10_of_mod_40`** | `[propext, Classical.choice, Quot.sound]` |
+| `M4PositiveDensity` | `m4_regular_ellipsoid_int` | `[propext, Classical.choice, Quot.sound]` |
+| `M4PositiveDensity` | `m4_of_regular_cone` | `[propext, Classical.choice, Quot.sound]` |
+| `M4PositiveDensity` | **`conjecture5_m4_pos_density_1309`** | `[propext, Classical.choice, Quot.sound]` |
+| `M4PositiveDensity` | `conjecture4_m4_pos_density_1309` | `[propext, Classical.choice, Quot.sound]` |
+| `M4PositiveDensity` | `conjecture2_m4_pos_density_1309` | `[propext, Classical.choice, Quot.sound]` |
+| `Conjecture2M5Complete` | `poly9_add_poly10_surj_mod_89401` | `[propext, Classical.choice, Quot.sound]` |
+| `Conjecture2M5Complete` | **`conjecture2_m5_all_nat`** | `[propext, Classical.choice, Quot.sound]` |
+| `Conjecture2M5Complete` | **`pell_orthogonal_sphere_identity`** | `[propext, Quot.sound]` |
+| `Conjecture2M5Complete` | `m7_orthogonal_sphere_int` | `[propext, Classical.choice, Quot.sound]` |
+| `Conjecture2M5Complete` | `m7_sphere_exists` | `[propext, Classical.choice, Quot.sound]` |
 
 ---
 
-## 10. Computational Verification (Python & Google Colab) / 计算验证
+## 11. Computational Verification (Python & Google Colab) / 计算验证
 
-- **Local `pytest -v scripts/verify_witnesses.py`:** **`7 passed in 0.18s`** (verifies smoke witnesses, Phase 2–6 certificates, Phase 5 matrix orthogonality & `0.34733%` exact rational density, and Phase 6 chain/ellipsoid/sphere invariants).
+- **Local `pytest -v scripts/verify_witnesses.py`:** **`8 passed`** (verifies smoke witnesses, Phase 2–7c certificates, Phase 5 matrix orthogonality & `0.34733%` exact rational density, Phase 6 chain/ellipsoid/sphere invariants, and Phase 7c `m = 4` `D = 1309` cover schema).
+- **Phase 7 Reconnaissance Certificates:**
+  - `colab_phase7_recon.json` (`10.89 s`): `L13` zero-recursion Bonferroni lower bound `1.01318%` (`1,047` matrices, `0` failures over `k ≤ 10,000`); `conjecture3` witnesses `k ∈ [1..100]` (`max_n = 14,696`).
+  - `colab_phase7b_m5_probe.json` (`4.01 s`): `m = 5` `d = 299` `4tri` cover (`[97, 98, 97, 96]` = `388` matrices, `0` empirical failures over `k ≤ 10,000`).
+  - `colab_phase7c_m4_probe.json` (`16.38 s`): `m = 4` regular ellipsoid `2X² + 5Y² + 10Z²`, full `O(2, 5, 10)` `8tri` cover at `Δ = 1309` (`140` matrices, `384/384` classes, `0` empirical failures over `k ≤ 10,000`).
+  - `colab_phase8_mysteries.json`: local obstruction scan for `conjecture5` across `m, q ∈ [2, 120]` (`0` obstructed `m` found), split-prime `m = 3` probe, and `conjecture4` `9/8 m²` boundary diagnostics.
 - **Phase 6 Colab Reconnaissance (`certificates/colab_phase6_recon.json`, `5.947 s`):**
   - Probe 1 (`1.011 s`): 291-node universal Cauchy chain `(0,0) → (145,36)`, `0` small-`m` failures (`m ∈ [3..50]`), `0 / 290,551` large-`n` failures (`m ∈ [3..60]`).
   - Probe 2 (`4.55 s`): `m = 4` reduced ellipsoid `5u₁²+15v₂²+3u₃²=120(n-r)+47`, `d = 61` lift; `m = 5` sphere bijection `0 / 1,550,036` failures (`n ≤ 50,000`), `d = 11` Euler lift, mod-60 coverage (`d=11: 1,088/8,640`, `d=19: 2,748`, `d=29: 3,592`, `d=31: 2,328`, `d=41: 3,298`, `d=49: 4,374`, `d=59: 4,290`).
@@ -345,11 +422,11 @@ Using `GaussEureka.gauss_eureka` (`k = 3`, `cauchy_triangular`), `Nat.sum_four_s
 
 ---
 
-## 11. Related Work, Limitations & Open Problems / 相关工作、局限性与未解问题
+## 12. Related Work, Limitations & Open Problems / 相关工作、局限性与未解问题
 
-**English.** Zhi-Wei Sun [2] posed Conjectures 1–5 in OEIS A160324, tracked in `google-deepmind/formal-conjectures` [3]. Related partial work includes Yu's AI-assisted, unformalized preprint [5] and `Ranbaixin/a160324-square-divisors` [6]. All 103 audited theorems in our repository [7] are kernel-checked in Lean 4 atop Mathlib4 [4] and Ankeny's lattice method [1]. Future work: (1) upstreaming both `artifacts/SumThreeSquares_MathlibPR.lean` and `artifacts/CauchyPolygonal_MathlibPR.lean` to Mathlib4 [4]; (2) formalizing the full multi-layer canonical union toward $2m^2$ for `conjecture4`; (3) adding larger composite/prime rotation covers for `conjecture1`; and (4) constructing full density covers atop the $m \ge 4$ Clifford/Cayley automorph engine and the $m = 5$ orthogonal sphere bijection.
+**English.** Zhi-Wei Sun [2] posed Conjectures 1–5 in OEIS A160324, tracked in `google-deepmind/formal-conjectures` [3]. Related partial work includes Yu's AI-assisted, unformalized preprint [5] and `Ranbaixin/a160324-square-divisors` [6]. All 129 audited theorems in our repository [7] are kernel-checked in Lean 4 atop Mathlib4 [4], Ankeny's lattice method [1], Nathanson's (1987) proof of Cauchy's theorem, and Dickson's regularity theory for ternary quadratic forms [8]. While the `m = 5` case of Conjecture 2 is completely proved for all `n : ℕ`, unrestricted Conjectures 1, 2 (general `m`), 3, 4, and 5 remain open. Future work: (1) upstreaming both `artifacts/SumThreeSquares_MathlibPR.lean` and `artifacts/CauchyPolygonal_MathlibPR.lean` to Mathlib4 [4]; (2) extending `conjecture2_m5_all_nat` to `m = 4` (`D = 1309` Hensel lift + buffer) and `m = 3`; (3) formalizing the multi-layer canonical union toward $2m^2$ for `conjecture4`; and (4) exploring split-prime same-sphere walks for `conjecture1`.
 
-**简体中文。** 孙智伟 [2] 在 OEIS A160324 中提出猜想 1–5，由 `formal-conjectures` [3] 收录；相关工作包括 Yu 的预印本（AI 辅助、未形式化）[5] 与 `Ranbaixin/a160324-square-divisors` [6]。本仓库 [7] 全部 103 个审计定理均通过 Lean 4 内核检验。后续方向：（1）将 `artifacts/SumThreeSquares_MathlibPR.lean` 与 `artifacts/CauchyPolygonal_MathlibPR.lean` 提交回馈 Mathlib4 [4]；（2）形式化趋近 $2m^2$ 的多层并集覆盖机制；（3）继续扩大猜想 1 旋转覆盖模池；（4）在 $m\ge 4$ Clifford/Cayley 自同构引擎与 $m=5$ 正交球双射之上构建正密度覆盖。
+**简体中文。** 孙智伟 [2] 在 OEIS A160324 中提出猜想 1–5，由 `formal-conjectures` [3] 收录；相关工作包括 Yu 的预印本（AI 辅助、未形式化）[5] 与 `Ranbaixin/a160324-square-divisors` [6]。本仓库 [7] 全部 129 个审计定理均通过 Lean 4 内核检验，基础构建在 Mathlib4 [4]、Ankeny [1]、Nathanson（1987）与 Dickson 正则型理论 [8] 之上。尽管猜想 2 的 `m = 5` 情形已对一切 `n : ℕ` 完整证毕，一般情形的猜想 1、猜想 2（任意 `m`）、猜想 3、猜想 4 与猜想 5 仍为开放问题。后续方向：（1）将两份独立候选文件拆分回馈 Mathlib4 [4]；（2）将完整证明方法推广至 `m = 4` 与 `m = 3`；（3）形式化趋近 $2m^2$ 的多层并集覆盖机制；（4）探索猜想 1 的同球面分裂素数游走。
 
 ---
 
@@ -361,4 +438,5 @@ Using `GaussEureka.gauss_eureka` (`k = 3`, `cauchy_triangular`), `Nat.sum_four_s
 4. The mathlib Community, *Mathlib4* (`v4.36.0` / `v4.38.0-rc2`). <https://github.com/leanprover-community/mathlib4>
 5. Y. Yu, *Preprint on superquadratic bounds for OEIS A160324 Conjecture 4*, Zenodo (Dec 2026). <https://doi.org/10.5281/zenodo.24803509> (AI-assisted, unformalized).
 6. `Ranbaixin/a160324-square-divisors`, *Partial results on $m=3$ when $6n+1$ has a non-trivial square divisor*. <https://github.com/Ranbaixin/a160324-square-divisors>
-7. J. Yong Kah Fai (`yongkahfai`), *Conjecture-A160324: Lean 4 formalization and Colab verification artifacts* (2026). <https://github.com/yongkahfai/Conjecture-A160324>
+7. J. Yong Kah Fai (`yongkahfai`), *Conjecture-A160324: Lean 4 formalization and verification artifacts* (`v6.0`, 2026). <https://github.com/yongkahfai/Conjecture-A160324> (DOI: <https://doi.org/10.5281/zenodo.25709354>).
+8. L. E. Dickson, *Modern Elementary Theory of Numbers*, University of Chicago Press (1939).
