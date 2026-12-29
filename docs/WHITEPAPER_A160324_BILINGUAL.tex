@@ -15,7 +15,7 @@
 
 % Cross-platform CJK font fallback (Linux Colab / Windows / TeX Live)
 \IfFontExistsTF{Noto Serif CJK SC}{
-  \setCJKmainfont{Noto Serif CJK SC}
+  \setCJKmainfont[AutoFakeSlant=0.15]{Noto Serif CJK SC}
 }{
   \IfFontExistsTF{Noto Serif SC}{
     \setCJKmainfont{Noto Serif SC}
@@ -693,7 +693,7 @@ Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
 
 \textbf{English.} All empirical certificates are reproduced independently by exact arbitrary-precision Python verification (\texttt{scripts/verify\_witnesses.py}, \texttt{pytest}: \textbf{8 passed}, spanning Phases~1--7c). Phase~7 certificates record \texttt{colab\_phase7\_recon.json} (10.89\,s: \texttt{L13} Bonferroni bound $1.01318\%$, 1,047 matrices, \texttt{conjecture3} $k\in[1,100]$ with $\max n=14{,}696$), \texttt{colab\_phase7b\_m5\_probe.json} (4.01\,s: $m=5$, $d=299$, 388 matrices), \texttt{colab\_phase7c\_m4\_probe.json} (16.38\,s: $m=4$, $\Delta=1309$, 140 matrices, $384/384$ classes), and \texttt{colab\_phase8\_mysteries.json} (local obstruction scan for $m,q\in[2,120]$, 0 obstructed $m$). Across Phases~1--2, Google Colab deep sieves verified \textbf{27,000,017} $(m,n)$ pairs across $m \in [3,100]$ (0 counterexamples, 4.16\,s) and confirmed $N_{\mathrm{tri}}(m) = 2m+1$ for every $m \in [3,50]$ (1.63\,s).
 
-\textbf{简体中文。} 全部计算证书均通过精确大整数 Python 套件验证（\texttt{pytest}：\textbf{7 passed / 0.18\,s}，覆盖第一至第六阶段全部证书）。第一、二阶段 Google Colab 深度筛法验证 \textbf{27,000,017} 对 $(m,n)$（零反例，4.16\,s）及 $m\in[3,50]$ 上 $N_{\mathrm{tri}}(m)=2m+1$（1.63\,s）；表~\ref{tab:recon}--\ref{tab:p6probe} 分别汇总第三至第六阶段侦察结果。
+\textbf{简体中文。} 全部计算证书均通过精确大整数 Python 套件验证（\texttt{pytest}：\textbf{8 passed}，覆盖第一至第七阶段全部证书）。第七阶段证书包括 \texttt{colab\_phase7\_recon.json}（10.89\,s：\texttt{L13} Bonferroni 下界 $1.01318\%$、1,047 矩阵、\texttt{conjecture3} $k\in[1,100]$）、\texttt{colab\_phase7b\_m5\_probe.json}（4.01\,s：$m=5, d=299$, 388 矩阵）、\texttt{colab\_phase7c\_m4\_probe.json}（16.38\,s：$m=4, \Delta=1309$, 140 矩阵）与 \texttt{colab\_phase8\_mysteries.json}（$m,q\in[2,120]$ 局部障碍扫描，0 个受阻 $m$）。第一、二阶段 Google Colab 深度筛法验证 \textbf{27,000,017} 对 $(m,n)$（零反例，4.16\,s）及 $m\in[3,50]$ 上 $N_{\mathrm{tri}}(m)=2m+1$（1.63\,s）；表~\ref{tab:recon}--\ref{tab:p6probe} 分别汇总第三至第六阶段侦察结果。
 
 \begin{table}[htbp]
 \centering
