@@ -68,6 +68,16 @@ srcDir = "proofs"
 roots = ["OeisA160324_M5PositiveDensity"]
 
 [[lean_lib]]
+name = "DicksonRegular2510"
+srcDir = "proofs"
+roots = ["DicksonRegular2510"]
+
+[[lean_lib]]
+name = "OeisA160324_M4PositiveDensity"
+srcDir = "proofs"
+roots = ["OeisA160324_M4PositiveDensity"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 

@@ -323,3 +323,65 @@ def test_phase6_recon_schema() -> None:
     for k, n in c3:
         assert _eval_a_exact(n) == k, f"a({n}) != {k}"
 
+
+def test_phase7c_m4_recon_schema() -> None:
+    cert = CERT_DIR / "colab_phase7c_m4_probe.json"
+    assert cert.exists(), f"Missing {cert}"
+    data = json.loads(cert.read_text(encoding="utf-8"))
+    assert data["problem"] == "OeisA160324.phase7c_m4_regular2510_probe"
+    fc = data["full_o2510_first_full_cover"]
+    D = fc["delta"]
+    M0 = fc["M0"]
+    c = fc["c"]
+    assert D == 1309 and M0 == 47 and c == 671113
+    assert M0 * D * D == 120 * c + 47
+    assert fc["split"] == "8tri"
+    assert fc["counts"] == [20, 17, 18, 18, 17, 16, 18, 16]
+    assert sum(fc["counts"]) == fc["total_mats"] == 140
+    assert fc["empirical_failures_10k"] == 0
+    c4 = [
+        (x, y, z)
+        for x in range(4)
+        for y in range(4)
+        for z in range(4)
+        if (2 * x * x + 5 * y * y + 10 * z * z) % 4 == 3
+    ]
+    c3 = [
+        (x, y, z)
+        for x in range(3)
+        for y in range(3)
+        for z in range(3)
+        if (2 * x * x + 5 * y * y + 10 * z * z) % 3 == 2
+    ]
+    c5 = [1, 4]
+    assert len(c4) * len(c3) * len(c5) == 384
+    for rays, mats in zip(fc["rays"], fc["covers"]):
+        for R in mats:
+            assert _check_mat_quad(R, (2, 5, 10), D)
+            assert R[0][1] % 5 == 0 and R[0][2] % 5 == 0
+            for rx, ry, rz in rays:
+                xp = R[0][0] * rx + R[0][1] * ry + R[0][2] * rz
+                yp = R[1][0] * rx + R[1][1] * ry + R[1][2] * rz
+                zp = R[2][0] * rx + R[2][1] * ry + R[2][2] * rz
+                assert yp >= 0 and xp + zp >= 0 and xp - 5 * zp >= 0
+        cov = set()
+        for R in mats:
+            ok4 = [
+                i
+                for i, (x, y, z) in enumerate(c4)
+                if (R[1][0] * x + R[1][1] * y + R[1][2] * z) % 2 == 1
+                and ((R[0][0] * x + R[0][1] * y + R[0][2] * z) + (R[2][0] * x + R[2][1] * y + R[2][2] * z) + 3) % 4 == 0
+            ]
+            ok3 = [
+                j
+                for j, (x, y, z) in enumerate(c3)
+                if (R[1][0] * x + R[1][1] * y + R[1][2] * z + 1) % 3 == 0
+                and ((R[0][0] * x + R[0][1] * y + R[0][2] * z) + (R[2][0] * x + R[2][1] * y + R[2][2] * z)) % 3 == 0
+            ]
+            ok5 = [k for k, x0 in enumerate(c5) if (R[0][0] * x0) % 5 == 1]
+            for i in ok4:
+                for j in ok3:
+                    for k in ok5:
+                        cov.add((i, j, k))
+        assert len(cov) == 384
+

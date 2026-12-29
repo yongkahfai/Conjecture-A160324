@@ -10,10 +10,12 @@ public import OeisA160324_MultiLayer
 public import CauchyPolygonal
 public import OeisA160324_EllipsoidAndC3
 public import OeisA160324_OnePercentDensity
-import OeisA160324_M5PositiveDensity
+public import OeisA160324_M5PositiveDensity
+public import DicksonRegular2510
+public import OeisA160324_M4PositiveDensity
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–7, All 10 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–7c, All 13 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -143,3 +145,12 @@ import OeisA160324_M5PositiveDensity
 #print axioms OeisA160324.conjecture5_m5_pos_density_299
 #print axioms OeisA160324.conjecture4_m5_pos_density_299
 #print axioms OeisA160324.conjecture2_m5_pos_density_299
+
+#print axioms DicksonRegular2510.genus_2_5_10_represents_diag
+#print axioms DicksonRegular2510.dickson_2_5_10_of_mod_40
+
+#print axioms OeisA160324.m4_regular_ellipsoid_int
+#print axioms OeisA160324.m4_of_regular_cone
+#print axioms OeisA160324.conjecture5_m4_pos_density_1309
+#print axioms OeisA160324.conjecture4_m4_pos_density_1309
+#print axioms OeisA160324.conjecture2_m4_pos_density_1309
