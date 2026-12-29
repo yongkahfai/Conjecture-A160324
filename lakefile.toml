@@ -97,6 +97,42 @@ roots = ["OeisA160324_Conjecture2M5Complete"]
 moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
+name = "OeisA160324_SplitWalkCore"
+srcDir = "proofs"
+roots = ["OeisA160324_SplitWalkCore"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_SplitWalkW4_S1"
+srcDir = "proofs"
+roots = ["OeisA160324_SplitWalkW4_S1"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_SplitWalkW4_S2"
+srcDir = "proofs"
+roots = ["OeisA160324_SplitWalkW4_S2"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_SplitWalkW4_S3"
+srcDir = "proofs"
+roots = ["OeisA160324_SplitWalkW4_S3"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_SplitWalkW4_S4"
+srcDir = "proofs"
+roots = ["OeisA160324_SplitWalkW4_S4"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_SplitWalk5713"
+srcDir = "proofs"
+roots = ["OeisA160324_SplitWalk5713"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 

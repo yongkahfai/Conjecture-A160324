@@ -385,3 +385,53 @@ def test_phase7c_m4_recon_schema() -> None:
                         cov.add((i, j, k))
         assert len(cov) == 384
 
+
+def test_phase8_split_walk_5713_certificate() -> None:
+    import math
+
+    cert = CERT_DIR / "phase8_split_walk_5713.json"
+    assert cert.exists(), f"Missing {cert}"
+    data = json.loads(cert.read_text(encoding="utf-8"))
+    assert data["problem"] == "OeisA160324.phase8_split_walk_5_7_13"
+    assert data["primes"] == [5, 7, 13]
+    assert data["density_num"] == 36 and data["density_den"] == 455
+    assert data["total_states_closed"] == 38220
+    assert data["total_states_possible"] == 38220
+
+    # Dirichlet witness r0 = 73 mod 2730
+    dw = data["dirichlet_witness"]
+    r0, mod = dw["r0"], dw["modulus"]
+    assert r0 == 73 and mod == 2730
+    assert math.gcd(r0, mod) == 1
+    assert r0 % 6 == 1 and r0 % 5 in (2, 3) and r0 % 7 in (3, 5, 6) and r0 % 13 in (2, 5, 6, 7, 8, 11)
+    assert len(data["qual_mod_455"]) == 36
+    assert (r0 % 455) in data["qual_mod_455"]
+
+    # W_4 stats and empirical 10k-prime check
+    w4 = data["w4_stats"]
+    assert w4["states_covered"] == 391
+    assert w4["total_states"] == 420
+    assert w4["total_slots"] == 1564
+    assert len(data["w4_slots"]) == 391
+    emp = data["empirical_10k_primes"]
+    assert emp["checked"] == 10000 and emp["failures"] == 0
+
+    # Orthogonality of O_3(Z) and all 32 split-prime operators
+    o3z = data["o3z"]
+    assert len(o3z) == 48
+    for M in o3z:
+        assert _check_mat_quad(M, (1, 1, 1), 1)
+    for pname, p, expected_len in (("ops3", 3, 4), ("ops5", 5, 6), ("ops7", 7, 8), ("ops13", 13, 14)):
+        ops = data[pname]
+        assert len(ops) == expected_len
+        for op in ops:
+            assert _check_mat_quad(op["mat"], (1, 1, 1), p)
+
+    # Layer counts
+    assert len(data["layer2_hops"]) == 7
+    assert sum(len(h["entries"]) for h in data["layer2_hops"]) == 18
+    assert len(data["layer3_dec"]) == 993
+    assert len(data["layer3_farkas"]) == 7
+    assert len(data["layer3_final"]) == 1
+
+

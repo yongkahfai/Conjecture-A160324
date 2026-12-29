@@ -1,4 +1,4 @@
-﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-7, 14 modules):
+﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-8, 20 modules):
 #   - proofs/GaussEureka.lean
 #   - proofs/OeisA160324_Target1.lean
 #   - proofs/OeisA160324_Quadratic.lean
@@ -13,17 +13,23 @@
 #   - proofs/DicksonRegular2510.lean
 #   - proofs/OeisA160324_M4PositiveDensity.lean
 #   - proofs/OeisA160324_Conjecture2M5Complete.lean
+#   - proofs/OeisA160324_SplitWalkCore.lean
+#   - proofs/OeisA160324_SplitWalkW4_S1.lean
+#   - proofs/OeisA160324_SplitWalkW4_S2.lean
+#   - proofs/OeisA160324_SplitWalkW4_S3.lean
+#   - proofs/OeisA160324_SplitWalkW4_S4.lean
+#   - proofs/OeisA160324_SplitWalk5713.lean
 #
 # Modes:
-#   Default      : [1/4] forbidden-token scan (all 14) + [2/4-3/4] root `lake build`
+#   Default      : [1/4] forbidden-token scan (all 20) + [2/4-3/4] root `lake build`
 #                  (parallel, cached, per-lib -DwarningAsError=true in lakefile.toml)
-#                  + [4/4] full 129-theorem `#print axioms` audit.
-#   -ChangedOnly : [1/4] forbidden-token scan (all 14) + root `lake build` (cached)
+#                  + [4/4] full 134-theorem `#print axioms` audit.
+#   -ChangedOnly : [1/4] forbidden-token scan (all 20) + root `lake build` (cached)
 #                  + explicit -DwarningAsError=true recompile of git-modified/specified
-#                  modules into proofs/.olean + [4/4] full 129-theorem `#print axioms` audit.
-#   -Full        : [1/4] forbidden-token scan (all 14) + upstream target build
-#                  + cold sequential compile of all 14 modules to proofs/.olean/*.olean
-#                  with -DwarningAsError=true + [4/4] full 129-theorem `#print axioms` audit.
+#                  modules into proofs/.olean + [4/4] full 134-theorem `#print axioms` audit.
+#   -Full        : [1/4] forbidden-token scan (all 20) + upstream target build
+#                  + cold sequential compile of all 20 modules to proofs/.olean/*.olean
+#                  with -DwarningAsError=true + [4/4] full 134-theorem `#print axioms` audit.
 
 param(
     [switch]$ChangedOnly,
@@ -55,7 +61,13 @@ $allModules = @(
     'OeisA160324_M5PositiveDensity',
     'DicksonRegular2510',
     'OeisA160324_M4PositiveDensity',
-    'OeisA160324_Conjecture2M5Complete'
+    'OeisA160324_Conjecture2M5Complete',
+    'OeisA160324_SplitWalkCore',
+    'OeisA160324_SplitWalkW4_S1',
+    'OeisA160324_SplitWalkW4_S2',
+    'OeisA160324_SplitWalkW4_S3',
+    'OeisA160324_SplitWalkW4_S4',
+    'OeisA160324_SplitWalk5713'
 )
 
 function Strip-LeanComments {

@@ -14,9 +14,15 @@ public import OeisA160324_M5PositiveDensity
 public import DicksonRegular2510
 public import OeisA160324_M4PositiveDensity
 public import OeisA160324_Conjecture2M5Complete
+public import OeisA160324_SplitWalkCore
+public import OeisA160324_SplitWalkW4_S1
+public import OeisA160324_SplitWalkW4_S2
+public import OeisA160324_SplitWalkW4_S3
+public import OeisA160324_SplitWalkW4_S4
+public import OeisA160324_SplitWalk5713
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–7d, All 14 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–8, All 20 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -161,3 +167,9 @@ public import OeisA160324_Conjecture2M5Complete
 #print axioms OeisA160324.pell_orthogonal_sphere_identity
 #print axioms OeisA160324.m7_orthogonal_sphere_int
 #print axioms OeisA160324.m7_sphere_exists
+
+#print axioms OeisA160324.m3_of_two_wall_cone
+#print axioms OeisA160324.SplitWalk5713.tangent_line_sound
+#print axioms OeisA160324.conjecture5_m3_split_5_7_13
+#print axioms OeisA160324.conjecture1_split_5_7_13
+#print axioms OeisA160324.conjecture1_infinitely_many_primes
