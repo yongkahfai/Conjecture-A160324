@@ -9,9 +9,10 @@ public import LegendreThreeSquares
 public import OeisA160324_MultiLayer
 public import CauchyPolygonal
 public import OeisA160324_EllipsoidAndC3
+public import OeisA160324_OnePercentDensity
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–6, All 9 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–7, All 10 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -125,3 +126,15 @@ public import OeisA160324_EllipsoidAndC3
 #print axioms OeisA160324.m5_of_orthogonal_cone
 #print axioms OeisA160324.m5_sphere_exists
 #print axioms OeisA160324.conjecture5_m5_euler_lift
+
+#print axioms OeisA160324.conjecture1_pos_density_23
+#print axioms OeisA160324.conjecture1_pos_density_25
+#print axioms OeisA160324.conjecture1_pos_density_29
+#print axioms OeisA160324.conjecture1_pos_density_37
+#print axioms OeisA160324.conjecture1_pos_density_41
+#print axioms OeisA160324.conjecture1_pos_density_47
+#print axioms OeisA160324.conjecture1_pos_density_59
+#print axioms OeisA160324.conjecture1_of_dvd_union_one_percent
+#print axioms OeisA160324.conjecture5_m3_of_dvd_union_one_percent
+#print axioms OeisA160324.conjecture1_bonf2_gt_one_percent
+#print axioms OeisA160324.conjecture3_le_100

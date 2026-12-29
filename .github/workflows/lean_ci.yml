@@ -38,6 +38,7 @@ jobs:
               "proofs/OeisA160324_MultiLayer.lean",
               "proofs/CauchyPolygonal.lean",
               "proofs/OeisA160324_EllipsoidAndC3.lean",
+              "proofs/OeisA160324_OnePercentDensity.lean",
               "artifacts/SumThreeSquares_MathlibPR.lean",
               "artifacts/CauchyPolygonal_MathlibPR.lean",
           ]
@@ -91,6 +92,7 @@ jobs:
           OeisA160324_MultiLayer
           CauchyPolygonal
           OeisA160324_EllipsoidAndC3
+          OeisA160324_OnePercentDensity
           Challenge
           Solution
 
@@ -99,12 +101,13 @@ jobs:
           lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
           lake env lean -DwarningAsError=true artifacts/CauchyPolygonal_MathlibPR.lean
 
-      - name: Strict warning-as-error compile on Phase 5 & Phase 6 modules
+      - name: Strict warning-as-error compile on Phase 5, 6 & 7 modules
         run: |
           lake env lean -DwarningAsError=true proofs/LegendreThreeSquares.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_MultiLayer.lean
           lake env lean -DwarningAsError=true proofs/CauchyPolygonal.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_EllipsoidAndC3.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_OnePercentDensity.lean
 
       - name: Run #print axioms audit
         run: |
