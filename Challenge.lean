@@ -178,12 +178,4 @@ theorem conjecture3_le_100 (k : ℕ) (hk1 : 1 ≤ k) (hk100 : k ≤ 100) :
 theorem conjecture3_a_unbounded (M : ℕ) : ∃ n : ℕ, M ≤ a n := by
   sorry
 
-/-- Infinite Pell orthogonal sphere identity generalizing `m = 3` to `m = 2w² + v²`. -/
-theorem pell_orthogonal_sphere_identity (w v U1 U2 U3 : ℤ)
-    (_hpell : 2 * w ^ 2 - v ^ 2 = 1 ∨ v ^ 2 - 2 * w ^ 2 = 1) :
-    let m : ℤ := 2 * w ^ 2 + v ^ 2
-    (-v * U1 + U2 + w * U3) ^ 2 + (-v * U1 - U2 + w * U3) ^ 2 + (2 * w * U1 + v * U3) ^ 2 =
-      2 * m * U1 ^ 2 + 2 * U2 ^ 2 + m * U3 ^ 2 := by
-  sorry
-
 end OeisA160324

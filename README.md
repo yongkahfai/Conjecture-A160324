@@ -25,7 +25,7 @@ theorem conjecture2_m5_all_nat (n : ℕ) : Conjecture2At 5 n
 - **Bilingual Monograph (English + 简体中文, Phases 1–7):**
   - Markdown: [`docs/WHITEPAPER_A160324_BILINGUAL.md`](docs/WHITEPAPER_A160324_BILINGUAL.md)
   - XeLaTeX source: [`docs/WHITEPAPER_A160324_BILINGUAL.tex`](docs/WHITEPAPER_A160324_BILINGUAL.tex)
-  - Compiled PDF (`v5.0`; `v6.0` XeLaTeX rebuild pending): [`docs/WHITEPAPER_A160324_BILINGUAL.pdf`](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
+  - Compiled 16-page PDF: [`docs/WHITEPAPER_A160324_BILINGUAL.pdf`](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
 - **Verification Walkthrough:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
 - **Citation & Archival Metadata:** [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`formalization.yaml`](formalization.yaml)
 - **Standalone Mathlib4 PR Candidates (outside `lakefile.toml`, `-DwarningAsError=true`):**
@@ -60,9 +60,9 @@ All 14 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `n
 
 | Path | Description |
 | :--- | :--- |
-| `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}` | Bilingual (EN / 简体中文) monograph (`.md`/`.tex` at `v6.0`; `.pdf` at `v5.0`, rebuild pending). |
+| `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}` | Bilingual (EN / 简体中文) `v6.0` monograph in Markdown, XeLaTeX, and compiled 16-page PDF. |
 | `WALKTHROUGH.md` | Sanitized repository walkthrough covering Phases 1–7, 129-theorem axiom audit, exact line counts, and certificates. |
-| `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | Palomar Registry `v6.0` verification bundle (**15 comparator declarations**, `v0.4` metadata schema). |
+| `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | Palomar Registry `v6.0` verification bundle (**14 comparator declarations**, `v0.4` metadata schema). |
 | `.zenodo.json`, `CITATION.cff` | Archival Zenodo and CFF `1.2.0` citation metadata (ORCID `0009-0004-6461-3938`, DOI `10.5281/zenodo.25709354`). |
 | `proofs/GaussEureka.lean` | Ankeny (1957) proof of `sum_three_squares_of_mod_eight_eq_three` and `gauss_eureka` (`1,010` lines). |
 | `proofs/OeisA160324_Target1.lean` | Algebraic reductions, `n ≤ 2m` bound, base cases (`m = 3, 4`), and `conjecture2At_of_conjecture4At` (`355` lines). |

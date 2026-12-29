@@ -7,7 +7,7 @@
 For the bilingual (English / 简体中文) monograph (`v6.0`), see:
 - [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md) (`v6.0`)
 - [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex) (`v6.0`)
-- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v5.0`; `v6.0` XeLaTeX rebuild pending)
+- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v6.0`, 16 pages)
 
 ---
 
@@ -69,7 +69,7 @@ All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axi
 
 - `lakefile.toml` (`version = "6.0.0"`): per-library `moreLeanArgs = ["-DwarningAsError=true"]` on all 14 `proofs/` libraries only (never globally, never on `Challenge`).
 - `scripts/verify_lean.ps1 -ChangedOnly` (and `-Full` mode): `[1/4]` comment-stripped forbidden-token audit across all 14 proof modules, `[2/4–3/4]` cached parallel `lake build` with `-DwarningAsError=true`, `[4/4]` 129-theorem `#print axioms` audit (`propext`, `Classical.choice`, `Quot.sound` only).
-- Palomar bundle (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`): 15 flagship declarations verified with `compare_transitive.lean` (`mismatches=0`) and direct `#print axioms` on `Solution`. Note: `Challenge.lean` contains intentional statement-only `sorry` stubs for Palomar `lake comparator`; `proofs/*.lean` and `Solution.lean` have zero `sorry`.
+- Palomar bundle (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`): 14 flagship declarations verified with `compare_transitive.lean` (`mismatches=0`) and direct `#print axioms` on `Solution`. Note: `Challenge.lean` contains intentional statement-only `sorry` stubs for Palomar `lake comparator`; `proofs/*.lean` and `Solution.lean` have zero `sorry`.
 - `formalization.yaml` (`v0.4`, `source-based` mode): passes `check-jsonschema` against `v0.4.schema.json` using the canonical `v0.4` string form for `project.authors` / `project.responsible_maintainers` (ORCID `0009-0004-6461-3938` is recorded in `.zenodo.json`, `CITATION.cff`, `README.md`, and the monograph).
 - `pytest -v scripts/verify_witnesses.py`: **`8 passed`** (includes `test_phase7c_m4_recon_schema`).
 
