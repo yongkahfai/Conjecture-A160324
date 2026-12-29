@@ -290,6 +290,7 @@ def main() -> None:
     per_d_budget = 18.0
     results: List[Dict[str, Any]] = []
     best_full = None
+    best_compact = None
 
     # Compute exact (S % 5, S % 4) chunk distribution for M0 = 41 and 29
     chunk_stats = {}
@@ -359,21 +360,28 @@ def main() -> None:
                 "counts": sub_counts,
                 "total_mats": sum(sub_counts),
             }
-            if all_full and best_full is None:
-                fails = verify_empirical(d, M0, c, ray_lists, sub_covers, k_max=10000)
-                rec["empirical_failures_10k"] = fails
-                best_full = {
-                    "d": d,
-                    "M0": M0,
-                    "c": c,
-                    "split": sname,
-                    "counts": sub_counts,
-                    "total_mats": sum(sub_counts),
-                    "single_density_pct": rec["single_density_pct"],
-                    "empirical_failures_10k": fails,
-                    "rays": [[list(r) for r in rl] for rl in ray_lists],
-                    "covers": [[[list(row) for row in R] for R in cv] for cv in sub_covers],
-                }
+            if all_full:
+                need_first = best_full is None
+                need_compact = best_compact is None or sum(sub_counts) < best_compact["total_mats"]
+                if need_first or need_compact:
+                    fails = verify_empirical(d, M0, c, ray_lists, sub_covers, k_max=10000)
+                    rec["empirical_failures_10k"] = fails
+                    entry = {
+                        "d": d,
+                        "M0": M0,
+                        "c": c,
+                        "split": sname,
+                        "counts": sub_counts,
+                        "total_mats": sum(sub_counts),
+                        "single_density_pct": rec["single_density_pct"],
+                        "empirical_failures_10k": fails,
+                        "rays": [[list(r) for r in rl] for rl in ray_lists],
+                        "covers": [[[list(row) for row in R] for R in cv] for cv in sub_covers],
+                    }
+                    if need_first:
+                        best_full = entry
+                    if need_compact:
+                        best_compact = entry
         rec["elapsed_sec"] = round(time.perf_counter() - td, 2)
         results.append(rec)
         s0 = rec["splits"].get("0split", {})
@@ -395,6 +403,7 @@ def main() -> None:
         "chunk_stats_s5_s4": chunk_stats,
         "results": results,
         "best_full_cover": best_full,
+        "best_compact_cover": best_compact,
         "go_no_go_recommendation": (
             "GO (stretch)" if (best_full is not None and max(best_full["counts"]) <= 180)
             else "NO-GO for default-heartbeat kernel decide (matrix count or coverage gap too large)"

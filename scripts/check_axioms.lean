@@ -10,6 +10,7 @@ public import OeisA160324_MultiLayer
 public import CauchyPolygonal
 public import OeisA160324_EllipsoidAndC3
 public import OeisA160324_OnePercentDensity
+import OeisA160324_M5PositiveDensity
 
 /-!
 # Axiom Audit for OEIS A160324 Proof Suite (Phases 1–7, All 10 Modules)
@@ -138,3 +139,7 @@ public import OeisA160324_OnePercentDensity
 #print axioms OeisA160324.conjecture5_m3_of_dvd_union_one_percent
 #print axioms OeisA160324.conjecture1_bonf2_gt_one_percent
 #print axioms OeisA160324.conjecture3_le_100
+
+#print axioms OeisA160324.conjecture5_m5_pos_density_299
+#print axioms OeisA160324.conjecture4_m5_pos_density_299
+#print axioms OeisA160324.conjecture2_m5_pos_density_299

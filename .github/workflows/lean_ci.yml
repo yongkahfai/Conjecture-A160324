@@ -2,7 +2,7 @@ name: Lean 4 Proof Suite & Certificate CI
 
 on:
   push:
-    branches: [main, phase5-v4, phase6-v5]
+    branches: [main, phase5-v4, phase6-v5, phase7-v6]
   pull_request:
     branches: [main]
 
@@ -39,6 +39,7 @@ jobs:
               "proofs/CauchyPolygonal.lean",
               "proofs/OeisA160324_EllipsoidAndC3.lean",
               "proofs/OeisA160324_OnePercentDensity.lean",
+              "proofs/OeisA160324_M5PositiveDensity.lean",
               "artifacts/SumThreeSquares_MathlibPR.lean",
               "artifacts/CauchyPolygonal_MathlibPR.lean",
           ]
@@ -93,6 +94,7 @@ jobs:
           CauchyPolygonal
           OeisA160324_EllipsoidAndC3
           OeisA160324_OnePercentDensity
+          OeisA160324_M5PositiveDensity
           Challenge
           Solution
 
@@ -101,13 +103,19 @@ jobs:
           lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
           lake env lean -DwarningAsError=true artifacts/CauchyPolygonal_MathlibPR.lean
 
-      - name: Strict warning-as-error compile on Phase 5, 6 & 7 modules
+      - name: Strict warning-as-error compile on all 11 proof modules
         run: |
+          lake env lean -DwarningAsError=true proofs/GaussEureka.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_Target1.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_Quadratic.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_SuperQuadratic.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_SquareDivisors.lean
           lake env lean -DwarningAsError=true proofs/LegendreThreeSquares.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_MultiLayer.lean
           lake env lean -DwarningAsError=true proofs/CauchyPolygonal.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_EllipsoidAndC3.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_OnePercentDensity.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_M5PositiveDensity.lean
 
       - name: Run #print axioms audit
         run: |
