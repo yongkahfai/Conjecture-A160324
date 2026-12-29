@@ -78,6 +78,11 @@ srcDir = "proofs"
 roots = ["OeisA160324_M4PositiveDensity"]
 
 [[lean_lib]]
+name = "OeisA160324_Conjecture2M5Complete"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2M5Complete"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 

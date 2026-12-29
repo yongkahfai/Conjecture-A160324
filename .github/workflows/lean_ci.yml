@@ -42,6 +42,7 @@ jobs:
               "proofs/OeisA160324_M5PositiveDensity.lean",
               "proofs/DicksonRegular2510.lean",
               "proofs/OeisA160324_M4PositiveDensity.lean",
+              "proofs/OeisA160324_Conjecture2M5Complete.lean",
               "artifacts/SumThreeSquares_MathlibPR.lean",
               "artifacts/CauchyPolygonal_MathlibPR.lean",
           ]
@@ -99,6 +100,7 @@ jobs:
           OeisA160324_M5PositiveDensity
           DicksonRegular2510
           OeisA160324_M4PositiveDensity
+          OeisA160324_Conjecture2M5Complete
           Challenge
           Solution
 
@@ -107,7 +109,7 @@ jobs:
           lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
           lake env lean -DwarningAsError=true artifacts/CauchyPolygonal_MathlibPR.lean
 
-      - name: Strict warning-as-error compile on all 13 proof modules
+      - name: Strict warning-as-error compile on all 14 proof modules
         run: |
           lake env lean -DwarningAsError=true proofs/GaussEureka.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_Target1.lean
@@ -122,6 +124,7 @@ jobs:
           lake env lean -DwarningAsError=true proofs/OeisA160324_M5PositiveDensity.lean
           lake env lean -DwarningAsError=true proofs/DicksonRegular2510.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_M4PositiveDensity.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_Conjecture2M5Complete.lean
 
       - name: Run #print axioms audit
         run: |

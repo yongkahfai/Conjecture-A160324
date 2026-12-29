@@ -1,0 +1,267 @@
+{
+  "problem": "OeisA160324.phase8_mysteries_3in1_probe",
+  "probe1_conjecture5_refutation_scan": {
+    "m_range": [
+      3,
+      120
+    ],
+    "q_range": [
+      2,
+      120
+    ],
+    "smallest_obstructed_m": null,
+    "obstructed_m_count": 0,
+    "obstructed_samples": [],
+    "mod_2adic_obstructions_m3_40": [],
+    "small_n_le_5000_m3_15": [
+      {
+        "m": 3,
+        "gaps_le_5000": 0,
+        "max_gap_le_5000": null,
+        "tail_gaps": []
+      },
+      {
+        "m": 4,
+        "gaps_le_5000": 7,
+        "max_gap_le_5000": 186,
+        "tail_gaps": [
+          26,
+          32,
+          65,
+          129,
+          186
+        ]
+      },
+      {
+        "m": 5,
+        "gaps_le_5000": 17,
+        "max_gap_le_5000": 2832,
+        "tail_gaps": [
+          261,
+          319,
+          394,
+          472,
+          2832
+        ]
+      },
+      {
+        "m": 6,
+        "gaps_le_5000": 33,
+        "max_gap_le_5000": 2997,
+        "tail_gaps": [
+          741,
+          777,
+          929,
+          935,
+          2997
+        ]
+      },
+      {
+        "m": 7,
+        "gaps_le_5000": 75,
+        "max_gap_le_5000": 3828,
+        "tail_gaps": [
+          2018,
+          2044,
+          2359,
+          3749,
+          3828
+        ]
+      },
+      {
+        "m": 8,
+        "gaps_le_5000": 115,
+        "max_gap_le_5000": 4203,
+        "tail_gaps": [
+          2803,
+          3129,
+          3319,
+          3533,
+          4203
+        ]
+      },
+      {
+        "m": 9,
+        "gaps_le_5000": 170,
+        "max_gap_le_5000": 4710,
+        "tail_gaps": [
+          3709,
+          4125,
+          4542,
+          4620,
+          4710
+        ]
+      },
+      {
+        "m": 10,
+        "gaps_le_5000": 234,
+        "max_gap_le_5000": 4929,
+        "tail_gaps": [
+          4097,
+          4310,
+          4323,
+          4431,
+          4929
+        ]
+      },
+      {
+        "m": 11,
+        "gaps_le_5000": 321,
+        "max_gap_le_5000": 4917,
+        "tail_gaps": [
+          4537,
+          4544,
+          4545,
+          4792,
+          4917
+        ]
+      },
+      {
+        "m": 12,
+        "gaps_le_5000": 469,
+        "max_gap_le_5000": 4909,
+        "tail_gaps": [
+          4602,
+          4691,
+          4794,
+          4848,
+          4909
+        ]
+      },
+      {
+        "m": 13,
+        "gaps_le_5000": 523,
+        "max_gap_le_5000": 4974,
+        "tail_gaps": [
+          4695,
+          4705,
+          4773,
+          4973,
+          4974
+        ]
+      },
+      {
+        "m": 14,
+        "gaps_le_5000": 626,
+        "max_gap_le_5000": 4931,
+        "tail_gaps": [
+          4855,
+          4864,
+          4869,
+          4894,
+          4931
+        ]
+      },
+      {
+        "m": 15,
+        "gaps_le_5000": 757,
+        "max_gap_le_5000": 4984,
+        "tail_gaps": [
+          4933,
+          4966,
+          4975,
+          4979,
+          4984
+        ]
+      }
+    ],
+    "elapsed_sec": 1.56
+  },
+  "probe2_split_prime_Rp_over_p_walk": {
+    "sphere12_size": 288,
+    "target12_size": 24,
+    "per_prime_proj_coverage": {
+      "5": {
+        "base_euler_mats": 3,
+        "cone_syms_checked": 39,
+        "split_M_rep": 2,
+        "proj_states_total": 15,
+        "proj_states_tested": 15,
+        "full_288_states_2wall_ray210": 0,
+        "full_pct_2wall_ray210": 0.0,
+        "max_cov_out_of_288": 272,
+        "alg_full_288_no_cone_of_20": 12,
+        "sphere12_size": 288
+      },
+      "7": {
+        "base_euler_mats": 2,
+        "cone_syms_checked": 25,
+        "split_M_rep": 3,
+        "proj_states_total": 28,
+        "proj_states_tested": 28,
+        "full_288_states_2wall_ray210": 0,
+        "full_pct_2wall_ray210": 0.0,
+        "max_cov_out_of_288": 258,
+        "alg_full_288_no_cone_of_20": 9,
+        "sphere12_size": 288
+      },
+      "11": {
+        "base_euler_mats": 3,
+        "cone_syms_checked": 38,
+        "split_M_rep": 1,
+        "proj_states_total": 66,
+        "proj_states_tested": 60,
+        "full_288_states_2wall_ray210": 0,
+        "full_pct_2wall_ray210": 0.0,
+        "max_cov_out_of_288": 278,
+        "alg_full_288_no_cone_of_20": 9,
+        "sphere12_size": 288
+      }
+    },
+    "prime_split_fractions_6n1_le_48000": {
+      "{5,7}": {
+        "primes_checked": 2459,
+        "split_at_least_one_p": 1866,
+        "split_fraction_pct": 75.88
+      },
+      "{5,11}": {
+        "primes_checked": 2459,
+        "split_at_least_one_p": 1835,
+        "split_fraction_pct": 74.62
+      },
+      "{7,11}": {
+        "primes_checked": 2459,
+        "split_at_least_one_p": 1835,
+        "split_fraction_pct": 74.62
+      },
+      "{5,7,11}": {
+        "primes_checked": 2459,
+        "split_at_least_one_p": 2149,
+        "split_fraction_pct": 87.39
+      }
+    },
+    "elapsed_sec": 0.986
+  },
+  "probe3_conjecture4_9_8_m2_boundary": {
+    "m_range": [
+      12,
+      160
+    ],
+    "consecutive_skew_failures_under_9_8_m": 0,
+    "first_10_skew_failures": [],
+    "equilateral_3Tk_hits_checked": 3,
+    "equilateral_3Tk_first_10": [
+      {
+        "m": 25,
+        "Q": 29,
+        "Q_over_m": 1.16,
+        "nb_ok": true
+      },
+      {
+        "m": 26,
+        "Q": 29,
+        "Q_over_m": 1.1154,
+        "nb_ok": true
+      },
+      {
+        "m": 27,
+        "Q": 29,
+        "Q_over_m": 1.0741,
+        "nb_ok": true
+      }
+    ],
+    "exact_conjecture4_gaps_m12_80_le_9_8_m2": [],
+    "elapsed_sec": 0.035
+  },
+  "total_elapsed_sec": 2.582
+}

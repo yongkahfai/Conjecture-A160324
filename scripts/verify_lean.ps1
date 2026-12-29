@@ -12,10 +12,11 @@
 #   - proofs/OeisA160324_M5PositiveDensity.lean
 #   - proofs/DicksonRegular2510.lean
 #   - proofs/OeisA160324_M4PositiveDensity.lean
+#   - proofs/OeisA160324_Conjecture2M5Complete.lean
 # Verifies:
 #   1. Zero occurrences of forbidden tokens (sorry, admit, native_decide, decide +native, axiom).
 #   2. Upstream target module FormalConjectures.OEIS.«160324» builds.
-#   3. All thirteen proof modules compile to proofs/.olean/*.olean with -DwarningAsError=true.
+#   3. All proof modules compile to proofs/.olean/*.olean with -DwarningAsError=true.
 #   4. `#print axioms` audit shows only standard axioms (propext, Classical.choice, Quot.sound).
 
 $ErrorActionPreference = 'Stop'
@@ -41,7 +42,8 @@ $modules = @(
     'OeisA160324_OnePercentDensity',
     'OeisA160324_M5PositiveDensity',
     'DicksonRegular2510',
-    'OeisA160324_M4PositiveDensity'
+    'OeisA160324_M4PositiveDensity',
+    'OeisA160324_Conjecture2M5Complete'
 )
 
 if (-not (Test-Path $oleanDir)) {
@@ -99,7 +101,7 @@ foreach ($mod in $modules) {
         throw "Forbidden proof token detected in proofs/$mod.lean"
     }
 }
-Write-Host '  OK: none found across all 13 modules.'
+Write-Host "  OK: none found across all $($modules.Count) modules."
 
 Write-Host '[2/4] Ensuring FormalConjectures.OEIS.«160324» is built...'
 Push-Location $fcDir
@@ -120,10 +122,10 @@ try {
             throw "lean check failed for $mod.lean with exit code $LASTEXITCODE"
         }
     }
-    Write-Host '  OK: all 13 modules compiled with zero errors and zero warnings.'
+    Write-Host "  OK: all $($modules.Count) modules compiled with zero errors and zero warnings."
 
     if (Test-Path $axiomFile) {
-        Write-Host '[4/4] Running #print axioms audit across all 11 modules...'
+        Write-Host "[4/4] Running #print axioms audit across all $($modules.Count) modules..."
         $res = lake env powershell -NoProfile -Command "`$env:LEAN_PATH = '$oleanPath;' + `$env:LEAN_PATH; lean '..\scripts\check_axioms.lean'" 2>&1
         $res | ForEach-Object { Write-Host "  $_" }
         if ($LASTEXITCODE -ne 0) {

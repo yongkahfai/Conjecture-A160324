@@ -13,9 +13,10 @@ public import OeisA160324_OnePercentDensity
 public import OeisA160324_M5PositiveDensity
 public import DicksonRegular2510
 public import OeisA160324_M4PositiveDensity
+public import OeisA160324_Conjecture2M5Complete
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–7c, All 13 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–7d, All 14 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -154,3 +155,9 @@ public import OeisA160324_M4PositiveDensity
 #print axioms OeisA160324.conjecture5_m4_pos_density_1309
 #print axioms OeisA160324.conjecture4_m4_pos_density_1309
 #print axioms OeisA160324.conjecture2_m4_pos_density_1309
+
+#print axioms OeisA160324.poly9_add_poly10_surj_mod_89401
+#print axioms OeisA160324.conjecture2_m5_all_nat
+#print axioms OeisA160324.pell_orthogonal_sphere_identity
+#print axioms OeisA160324.m7_orthogonal_sphere_int
+#print axioms OeisA160324.m7_sphere_exists
