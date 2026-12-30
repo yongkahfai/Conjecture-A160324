@@ -6,7 +6,7 @@
 
 **Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`, ORCID: [`0009-0004-6461-3938`](https://orcid.org/0009-0004-6461-3938))
 
-Formal Lean 4 proofs (**20 proof modules, 19,009 exact LF/`wc -l` lines, 134 `#print axioms`-audited theorems**), **two standalone Mathlib4 PR candidates**, GitHub Actions CI, and **15 JSON verification certificates** for **OEIS A160324** (Zhi-Wei Sun, 2009), matching the upstream statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/OEIS/160324.lean`, **Conjectures 1–5**), alongside from-scratch formalizations of **Gauss's Eureka theorem**, **Legendre's complete three-square theorem**, **Cauchy's polygonal number theorem** (`∀ k ≥ 3, ∀ n : ℕ`), and **Dickson's regular ternary quadratic form `2X² + 5Y² + 10Z²`** (`M % 8 = 7, M % 5 = 2`):
+Formal Lean 4 proofs (**20 proof modules, 19,009 exact LF/`wc -l` lines, 134 `#print axioms`-audited theorems**), a published standalone real-free classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)), GitHub Actions CI, and **15 JSON verification certificates** for **OEIS A160324** (Zhi-Wei Sun, 2009), matching the upstream statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/OEIS/160324.lean`, **Conjectures 1–5**), alongside from-scratch formalizations of **Gauss's Eureka theorem**, **Legendre's complete three-square theorem**, **Cauchy's polygonal number theorem** (`∀ k ≥ 3, ∀ n : ℕ`), and **Dickson's regular ternary quadratic form `2X² + 5Y² + 10Z²`** (`M % 8 = 7, M % 5 = 2`):
 
 ```lean
 theorem conjecture1_split_5_7_13 (n : ℕ)
@@ -31,10 +31,11 @@ theorem conjecture2_m5_all_nat (n : ℕ) : Conjecture2At 5 n
   - XeLaTeX source: [`docs/WHITEPAPER_A160324_BILINGUAL.tex`](docs/WHITEPAPER_A160324_BILINGUAL.tex)
   - Compiled PDF: [`docs/WHITEPAPER_A160324_BILINGUAL.pdf`](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
 - **Research Chronicle:** [`docs/Chronological Research.md`](docs/Chronological%20Research.md)
-- **Mathlib4 Stacked PR Plan (6 PRs):** [`docs/MATHLIB4_STACKED_PR_PLAN.md`](docs/MATHLIB4_STACKED_PR_PLAN.md)
+- **Standalone Reservoir-Ready Classical Package (`ClassicalNumberTheory` `v0.1.0`):** <https://github.com/yongkahfai/lean-classical-number-theory> (DOI: <https://doi.org/10.5281/zenodo.25778092>) — deduplicated, real-free extraction (`3,131` lines, 6 modules, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`) aligned with Mathlib4's mid-2026 standalone-repository guidance.
+- **Classical Packaging & Mathlib4 Reference Plan:** [`docs/MATHLIB4_STACKED_PR_PLAN.md`](docs/MATHLIB4_STACKED_PR_PLAN.md)
 - **Verification Walkthrough:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
 - **Citation & Archival Metadata:** [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`formalization.yaml`](formalization.yaml)
-- **Standalone Mathlib4 PR Candidates (outside `lakefile.toml`, `-DwarningAsError=true`):**
+- **Archived Standalone Classical Snapshots (outside `lakefile.toml`, `-DwarningAsError=true`, retained for reproducibility):**
   - [`artifacts/SumThreeSquares_MathlibPR.lean`](artifacts/SumThreeSquares_MathlibPR.lean) (`1,564` lines — complete Legendre three-square theorem + Gauss's Eureka theorem)
   - [`artifacts/CauchyPolygonal_MathlibPR.lean`](artifacts/CauchyPolygonal_MathlibPR.lean) (`2,258` lines — complete Legendre + Gauss's Eureka + full Fermat–Cauchy Polygonal Number Theorem)
 
@@ -72,13 +73,13 @@ All 20 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `n
 | :--- | :--- |
 | `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}` | Bilingual (EN / 简体中文) `v7.0` monograph in Markdown, XeLaTeX, and compiled PDF. |
 | `docs/Chronological Research.md` | Full research log from Phase 0 through Phase 8C (`v7.0`). |
-| `docs/MATHLIB4_STACKED_PR_PLAN.md` | 6-PR stacked plan for upstreaming classical results to Mathlib4. |
+| `docs/MATHLIB4_STACKED_PR_PLAN.md` | Classical packaging & Mathlib4 reference plan (extracted to `lean-classical-number-theory` `v0.1.0`). |
 | `WALKTHROUGH.md` | Sanitized repository walkthrough covering Phases 1–8, 134-theorem axiom audit, exact line counts, and certificates. |
 | `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | Palomar Registry `v7.0` verification bundle (**16 comparator declarations**, `v0.4` metadata schema). |
 | `.zenodo.json`, `CITATION.cff` | Archival Zenodo and CFF `1.2.0` citation metadata (`7.0.0`, ORCID `0009-0004-6461-3938`, DOI `10.5281/zenodo.25709354`). |
 | `proofs/*.lean` (`20` files, `19,009` lines) | Complete zero-`sorry`, zero-`native_decide` Lean 4 proof suite across Phases 1–8. |
-| `artifacts/SumThreeSquares_MathlibPR.lean` | Standalone Mathlib4 PR candidate: Legendre + Gauss's Eureka (`1,564` lines; NOT in `lakefile.toml`). |
-| `artifacts/CauchyPolygonal_MathlibPR.lean` | Standalone Mathlib4 PR candidate: Legendre + Eureka + Cauchy Polygonal (`2,258` lines; NOT in `lakefile.toml`). |
+| `artifacts/SumThreeSquares_MathlibPR.lean` | Archived standalone classical snapshot: Legendre + Gauss's Eureka (`1,564` lines; NOT in `lakefile.toml`). |
+| `artifacts/CauchyPolygonal_MathlibPR.lean` | Archived standalone classical snapshot: Legendre + Eureka + Cauchy Polygonal (`2,258` lines; NOT in `lakefile.toml`). |
 | `.github/workflows/lean_ci.yml` | GitHub Actions workflow automating token audit, 20-module `-DwarningAsError=true` build, both standalone PR checks, `#print axioms`, and `pytest`. |
 | `scripts/verify_lean.ps1` & `check_axioms.lean` | Strict verifier across all 20 Lean modules (`-ChangedOnly` / `-Full`, `134` audited theorems). |
 | `scripts/verify_witnesses.py` | Exact Python `int` witness verifier and `pytest` schema suite (`9 passed`). |
@@ -96,7 +97,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify_lean.ps1 -C
 # Full cold sequential compile of all 20 proof modules
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify_lean.ps1 -Full
 
-# Standalone Mathlib4 PR candidates
+# Archived standalone classical snapshots
 lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
 lake env lean -DwarningAsError=true artifacts/CauchyPolygonal_MathlibPR.lean
 

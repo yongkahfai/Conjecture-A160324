@@ -302,9 +302,10 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
   - Phantom census (`N ≤ 50,000`): `7` nonneg exceptions (`max = 186`), `31` interior-cone phantoms (`max = 452`). `p_8` CRT audit: `0` forbidden residues for `p = 3` and `(10/p) = +1` (`13, 37, 41, 43`), `1` forbidden residue for `(10/p) = -1` (`7, 11, 17, 19, 23`).
   - **Root obstruction (`8`-vs-`48` symmetry deficit):** `O(2, 5, 10; 1)` has order `8` (diagonal sign flips only, vs. `48` for `m = 3`), and all `4` universal `p = 3` operators are 2D planar rotations (`R₃[0]` fixes `X`, `R₃[2]` fixes `Y`). Empirical failure rates follow Poisson decay: `{3, 13}` (`9` pts) `67.80%`, `{3, 7, 13}` (`27` pts) `38.00%`, `{3, 7, 11, 13}` (`81` pts) `7.33%`, reaching `0/300` only at `{3, 7, 11, 13, 17}` (`243` pts, `~25M` state tuples). `m = 4` Hecke-walk Lean work was formally pivoted/skipped.
 
-### Phase 8C (`v7.0`) — Archival Release, 16-Declaration Palomar Bundle & Stacked Mathlib4 PR Plan (2026-12-30)
+### Phase 8C (`v7.0`) — Archival Release, 16-Declaration Palomar Bundle & Standalone Classical Package (2026-12-30)
 - **Branch:** `phase8-v7` (keeping `main` at `78a880c8` and `phase7-v6` at `eb67f29` untouched).
-- Upgraded `lakefile.toml` to `version = "7.0.0"`, `Challenge.lean` / `Solution.lean` / `comparator.json` / `formalization.yaml` to **`16` flagship declarations** (adding `conjecture1_split_5_7_13` and `conjecture1_infinitely_many_primes`), `.zenodo.json` / `CITATION.cff` to `7.0.0`, `README.md` / `WALKTHROUGH.md` / bilingual monograph PDF to `v7.0`, and authored `docs/MATHLIB4_STACKED_PR_PLAN.md` (6-PR stacked decomposition).
+- Upgraded `lakefile.toml` to `version = "7.0.0"`, `Challenge.lean` / `Solution.lean` / `comparator.json` / `formalization.yaml` to **`16` flagship declarations** (adding `conjecture1_split_5_7_13` and `conjecture1_infinitely_many_primes`), `.zenodo.json` / `CITATION.cff` to `7.0.0`, `README.md` / `WALKTHROUGH.md` / bilingual monograph PDF to `v7.0`, and authored `docs/MATHLIB4_STACKED_PR_PLAN.md` (6-module reference decomposition).
+- In alignment with Mathlib4's mid-2026 `#use-of-ai` standalone-repository guidance, extracted and published the deduplicated, real-free classical theorems as the standalone Reservoir-ready Lake package **`ClassicalNumberTheory` (`v0.1.0`)**: <https://github.com/yongkahfai/lean-classical-number-theory> (`3,131` LF lines across 6 modules, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Zenodo DOI: <https://doi.org/10.5281/zenodo.25778092>).
 - Zero edits to any of the `20` `proofs/*.lean` modules (`19,009` exact LF lines, `134` audited theorems).
 
 ---
@@ -336,9 +337,10 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `proofs/OeisA160324_SplitWalk5713.lean` | 1,093 | 8 | 3 (**134**) |
 | **Total (`20` modules)** | **19,009** | **1–8** | **134** |
 
-### Standalone Mathlib4 PR Artifacts (`artifacts/*.lean`)
+### Archived Standalone Classical Snapshots (`artifacts/*.lean`)
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
 - `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines) — Complete Fermat–Cauchy Polygonal Number Theorem
+- *(Superseded for distribution by the deduplicated, real-free standalone Reservoir package [`ClassicalNumberTheory` `v0.1.0`](https://github.com/yongkahfai/lean-classical-number-theory), DOI: <https://doi.org/10.5281/zenodo.25778092>.)*
 
 ### JSON Verification Certificates (`certificates/*.json`, `15` files)
 | Certificate | Bytes | Scope |
@@ -380,7 +382,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 3. **Conjecture 3 (all `k ≥ 1`):** Verified for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
 4. **Conjecture 4 & Conjecture 5 (general `m ≥ 3`):** Proved unconditionally with `r = 0` positive density for all three consecutive orders `m = 3, 4, 5`; extend `m = 5` to split-prime same-sphere walks and push `m = 7` sphere bijection to positive density.
 5. **Documentation & Release Sync (`v7.0`):** Completed in Phase 8C on `phase8-v7` (`16`-declaration Palomar bundle, `v7.0` monograph PDF, `docs/MATHLIB4_STACKED_PR_PLAN.md`).
-6. **Mathlib4 Upstream PRs:** Execute the 6-PR stacked plan in `docs/MATHLIB4_STACKED_PR_PLAN.md` (with `LLM-generated` label, full AI-assistance disclosure, and human-authored Zulip/PR replies).
+6. **Standalone Classical Package (Aligned with Mathlib4 `#use-of-ai` Policy):** Completed — the deduplicated, real-free classical formalizations are published as [`ClassicalNumberTheory` `v0.1.0`](https://github.com/yongkahfai/lean-classical-number-theory) (DOI: <https://doi.org/10.5281/zenodo.25778092>), matching Mathlib4's mid-2026 standalone-repository guidance (with `docs/MATHLIB4_STACKED_PR_PLAN.md` retained as the 6-module reference decomposition).
 
 ---
 

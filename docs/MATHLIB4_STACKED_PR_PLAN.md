@@ -1,4 +1,6 @@
-# Mathlib4 Stacked Pull Request Plan (`v7.0`)
+# Classical Packaging & Mathlib4 Reference Plan (`v7.0`)
+
+> **Status Update (2026-12-30):** In alignment with Mathlib4's mid-2026 `#use-of-ai` standalone-repository guidance, the deduplicated, real-free classical theorems described below have **already been extracted and published** as the standalone, Reservoir-ready Lake package **[`ClassicalNumberTheory`](https://github.com/yongkahfai/lean-classical-number-theory)** (`v0.1.0`, `3,131` LF lines across 6 modules, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Zenodo DOI: <https://doi.org/10.5281/zenodo.25778092>). The 6-module breakdown below is retained as a reference decomposition.
 
 **Author:** Jeff Yong Kah Fai (`yongkahfai`, ORCID: `0009-0004-6461-3938`)  
 **Source Repository:** <https://github.com/yongkahfai/Conjecture-A160324> (Lean `v4.36.0` / Mathlib `v4.36.0`, Apache-2.0)  

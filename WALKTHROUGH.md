@@ -4,7 +4,7 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>
 
-For the bilingual (English / 简体中文) monograph (`v7.0`), research chronicle, and Mathlib4 PR roadmap, see:
+For the bilingual (English / 简体中文) monograph (`v7.0`), research chronicle, standalone Reservoir-ready classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)), and classical packaging reference plan, see:
 - [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md) (`v7.0`)
 - [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex) (`v7.0`)
 - [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v7.0`)
@@ -42,7 +42,7 @@ For the bilingual (English / 简体中文) monograph (`v7.0`), research chronicl
 | [proofs/OeisA160324_SplitWalk5713.lean](proofs/OeisA160324_SplitWalk5713.lean) | 1,093 | 86,761 | 3 | 8 |
 | **Total (20 proof modules)** | **19,009** | **2,049,609** | **134** | **1–8** |
 
-- **Standalone Mathlib4 PR artifacts (NOT in `lakefile.toml`):**
+- **Archived standalone classical snapshots (NOT in `lakefile.toml`; deduplicated real-free package published at [`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)):**
   - [artifacts/SumThreeSquares_MathlibPR.lean](artifacts/SumThreeSquares_MathlibPR.lean) (`1,564` lines, `80,313` B)
   - [artifacts/CauchyPolygonal_MathlibPR.lean](artifacts/CauchyPolygonal_MathlibPR.lean) (`2,258` lines, `117,994` B)
 
