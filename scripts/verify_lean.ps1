@@ -1,4 +1,4 @@
-﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-10, 29 modules):
+﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-11, 49 modules):
 #   - proofs/GaussEureka.lean
 #   - proofs/OeisA160324_Target1.lean
 #   - proofs/OeisA160324_Quadratic.lean
@@ -30,15 +30,15 @@
 #   - proofs/OeisA160324_Conjecture2M4Complete.lean
 #
 # Modes:
-#   Default      : [1/4] forbidden-token scan (all 29) + [2/4-3/4] root `lake build`
+#   Default      : [1/4] forbidden-token scan (all 49) + [2/4-3/4] root `lake build`
 #                  (parallel, cached, per-lib -DwarningAsError=true in lakefile.toml)
-#                  + [4/4] full 152-theorem `#print axioms` audit.
-#   -ChangedOnly : [1/4] forbidden-token scan (all 29) + root `lake build` (cached)
+#                  + [4/4] full 157-theorem `#print axioms` audit.
+#   -ChangedOnly : [1/4] forbidden-token scan (all 49) + root `lake build` (cached)
 #                  + explicit -DwarningAsError=true recompile of git-modified/specified
-#                  modules into proofs/.olean + [4/4] full 152-theorem `#print axioms` audit.
-#   -Full        : [1/4] forbidden-token scan (all 29) + upstream target build
-#                  + cold sequential compile of all 29 modules to proofs/.olean/*.olean
-#                  with -DwarningAsError=true + [4/4] full 152-theorem `#print axioms` audit.
+#                  modules into proofs/.olean + [4/4] full 157-theorem `#print axioms` audit.
+#   -Full        : [1/4] forbidden-token scan (all 49) + upstream target build
+#                  + cold sequential compile of all 49 modules to proofs/.olean/*.olean
+#                  with -DwarningAsError=true + [4/4] full 157-theorem `#print axioms` audit.
 
 param(
     [switch]$ChangedOnly,
@@ -85,7 +85,27 @@ $allModules = @(
     'OeisA160324_Conjecture2M4Base_S2',
     'OeisA160324_Conjecture2M4Base_S3',
     'OeisA160324_Conjecture2M4Base_S4',
-    'OeisA160324_Conjecture2M4Complete'
+    'OeisA160324_Conjecture2M4Complete',
+    'OeisA160324_SplitWalk513Core',
+    'OeisA160324_SplitWalk513W4_S1',
+    'OeisA160324_SplitWalk513W4_S2',
+    'OeisA160324_SplitWalk513W4_S3',
+    'OeisA160324_SplitWalk513W4_S4',
+    'OeisA160324_SplitWalk513W4_S5',
+    'OeisA160324_SplitWalk513W4_S6',
+    'OeisA160324_SplitWalk513W4_S7',
+    'OeisA160324_SplitWalk513W4_S8',
+    'OeisA160324_SplitWalk513W4_S9',
+    'OeisA160324_SplitWalk513W4_S10',
+    'OeisA160324_SplitWalk513W4_S11',
+    'OeisA160324_SplitWalk513W4_S12',
+    'OeisA160324_SplitWalk513W4_S13',
+    'OeisA160324_SplitWalk513WStar',
+    'OeisA160324_SplitWalk513_K7',
+    'OeisA160324_SplitWalk513_K29',
+    'OeisA160324_SplitWalk513_K37',
+    'OeisA160324_SplitWalk513_K41',
+    'OeisA160324_SplitWalk513_7_29_37_41'
 )
 
 function Strip-LeanComments {

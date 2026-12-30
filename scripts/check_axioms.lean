@@ -29,9 +29,29 @@ public import OeisA160324_Conjecture2M4Base_S2
 public import OeisA160324_Conjecture2M4Base_S3
 public import OeisA160324_Conjecture2M4Base_S4
 public import OeisA160324_Conjecture2M4Complete
+public import OeisA160324_SplitWalk513Core
+public import OeisA160324_SplitWalk513W4_S1
+public import OeisA160324_SplitWalk513W4_S2
+public import OeisA160324_SplitWalk513W4_S3
+public import OeisA160324_SplitWalk513W4_S4
+public import OeisA160324_SplitWalk513W4_S5
+public import OeisA160324_SplitWalk513W4_S6
+public import OeisA160324_SplitWalk513W4_S7
+public import OeisA160324_SplitWalk513W4_S8
+public import OeisA160324_SplitWalk513W4_S9
+public import OeisA160324_SplitWalk513W4_S10
+public import OeisA160324_SplitWalk513W4_S11
+public import OeisA160324_SplitWalk513W4_S12
+public import OeisA160324_SplitWalk513W4_S13
+public import OeisA160324_SplitWalk513WStar
+public import OeisA160324_SplitWalk513_K7
+public import OeisA160324_SplitWalk513_K29
+public import OeisA160324_SplitWalk513_K37
+public import OeisA160324_SplitWalk513_K41
+public import OeisA160324_SplitWalk513_7_29_37_41
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–10, All 29 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–11, All 49 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -204,3 +224,9 @@ public import OeisA160324_Conjecture2M4Complete
 #print axioms OeisA160324.conjecture2_m4_all_nat
 #print axioms OeisA160324.conjecture2_all_m_ge_4
 #print axioms OeisA160324.conjecture2_iff_conjecture1
+
+#print axioms OeisA160324.conjecture5_m3_split_5_13_killers_7_29_37_41
+#print axioms OeisA160324.conjecture1_split_5_13_killers_7_29_37_41
+#print axioms OeisA160324.conjecture2_m3_split_5_13_killers_7_29_37_41
+#print axioms OeisA160324.conjecture1_split_5_13_nat_density
+#print axioms OeisA160324.conjecture1_split_5_13_prime_density

@@ -559,5 +559,62 @@ def test_phase10_m4_c2_recon_schema() -> None:
         assert len(covered) == 96
 
 
+def test_phase11_split_walk_513_certificate() -> None:
+    from fractions import Fraction
+    import math
+
+    cert = CERT_DIR / "phase11_split_walk_513.json"
+    assert cert.exists(), f"Missing {cert}"
+    data = json.loads(cert.read_text(encoding="utf-8"))
+    assert data["problem"] == "OeisA160324.phase11_split_walk_5_13_killers_7_29_37_41"
+    assert data["base_primes"] == [5, 13]
+    assert data["killer_primes"] == [7, 29, 37, 41]
+    assert data["crt_modulus"] == 20016815
+    assert data["nat_density_num"] == 37452 and data["nat_density_den"] == 219965
+    assert Fraction(37452, 219965) > Fraction(17, 100)
+    assert data["prime_density_num"] == 15 and data["prime_density_den"] == 64
+
+    # Verify exact CRT densities independently from split_residues
+    sr = {int(k): set(v) for k, v in data["split_residues"].items()}
+    for p in (5, 13, 7, 29, 37, 41):
+        assert len(sr[p]) == (p - 1) // 2
+        for r in sr[p]:
+            assert 1 <= r < p and pow(-2 * r, (p - 1) // 2, p) == 1
+    nat_num = len(sr[5]) * len(sr[13]) * (
+        math.prod(p for p in (7, 29, 37, 41)) - math.prod(p - len(sr[p]) for p in (7, 29, 37, 41))
+    )
+    cop_num = len(sr[5]) * len(sr[13]) * (
+        math.prod(p - 1 for p in (7, 29, 37, 41)) - math.prod(p - 1 - len(sr[p]) for p in (7, 29, 37, 41))
+    )
+    phi = math.prod(p - 1 for p in (5, 13, 7, 29, 37, 41))
+    assert Fraction(nat_num, 20016815) == Fraction(37452, 219965)
+    assert Fraction(cop_num, phi) == Fraction(15, 64)
+
+    w4 = data["w4_stats"]
+    assert w4["states_covered"] == 1270 and w4["total_states"] == 1365
+    assert w4["total_slots"] == 5080 and w4["num_shards"] == 13
+    assert data["w_star_size"] == 1351
+    assert data["hop_sizes"] == [40, 25, 10, 6]
+    assert len(data["b14"]) == 14
+
+    expected_counts = {
+        7: (8, 28, 392, 392, 0, 0, 0, 0),
+        29: (30, 435, 6090, 6075, 4, 3, 3, 5),
+        37: (38, 703, 9842, 9836, 2, 4, 0, 0),
+        41: (42, 861, 12054, 12050, 1, 3, 0, 0),
+    }
+    for p, (n_ops, n_st, tot, dec, f2, f3, fr3, it1) in expected_counts.items():
+        kc = data["killers"][str(p)]
+        assert (kc["num_ops"], kc["num_states"], kc["total_triples"], kc["decoupled"]) == (n_ops, n_st, tot, dec)
+        assert (kc["f2"], kc["f3"], kc["fr3"], kc["it1"], kc["surviving"]) == (f2, f3, fr3, it1, 0)
+        assert len(kc["ops_mats"]) == n_ops
+        for M in kc["ops_mats"]:
+            assert _check_mat_quad(M, (1, 1, 1), p)
+
+    emp = data["empirical_10k_primes"]
+    assert emp["checked"] == 10000 and emp["failures"] == 0
+
+
+
 
 
