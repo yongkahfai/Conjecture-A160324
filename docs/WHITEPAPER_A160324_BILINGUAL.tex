@@ -166,7 +166,7 @@ Observe that \texttt{Conjecture4At 3 n} sets $r \le 0$ and therefore coincides i
 \textbf{Formally proved (23 proof modules, 23,398 lines exact LF/\texttt{wc -l}, 146 audited theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, default \texttt{maxHeartbeats}):}
 \emph{Note:} The \texttt{sorry} stubs in \texttt{Challenge.lean} are intentional statement-only interfaces for Palomar \texttt{lake comparator} (15 declarations); all 23 modules under \texttt{proofs/} and \texttt{Solution.lean} are 100\% \texttt{sorry}-free.
 \begin{enumerate}
-  \item \textbf{From-Scratch Classical Formalizations:} Gauss's Eureka theorem, Legendre's complete three-square theorem (\texttt{legendre\_sum\_three\_squares\_iff}, Ankeny~\cite{ankeny1957}), Cauchy's polygonal number theorem (\texttt{cauchy\_polygonal\_number\_theorem}, $\forall k\ge 3,\forall n\in\mathbb{N}$, Nathanson 1987), Dickson's regular ternary form $2X^2+5Y^2+10Z^2$ (\texttt{dickson\_2\_5\_10\_of\_mod\_40}, Dickson~\cite{dickson1939}), and the regular ternary form $X^2+2Y^2+3Z^2$ (\texttt{regular\_1\_2\_3\_of\_mod\_24}, $M\equiv 11\pmod{24}$). Standalone PR snapshots: \texttt{SumThreeSquares\_MathlibPR.lean} (1,564 lines) and \texttt{CauchyPolygonal\_MathlibPR.lean} (2,258 lines).
+  \item \textbf{From-Scratch Classical Formalizations:} Gauss's Eureka theorem, Legendre's complete three-square theorem (\texttt{legendre\_sum\_three\_squares\_iff}, Ankeny~\cite{ankeny1957}), Cauchy's polygonal number theorem (\texttt{cauchy\_polygonal\_number\_theorem}, $\forall k\ge 3,\forall n\in\mathbb{N}$, Nathanson~\cite{nathanson1987}), Dickson's regular ternary form $2X^2+5Y^2+10Z^2$ (\texttt{dickson\_2\_5\_10\_of\_mod\_40}, Dickson~\cite{dickson1939}), and the regular ternary form $X^2+2Y^2+3Z^2$ (\texttt{regular\_1\_2\_3\_of\_mod\_24}, $M\equiv 11\pmod{24}$). Standalone PR snapshots: \texttt{SumThreeSquares\_MathlibPR.lean} (1,564 lines) and \texttt{CauchyPolygonal\_MathlibPR.lean} (2,258 lines).
   \item \textbf{\texttt{conjecture1} \& \texttt{conjecture4}:} \{5,7,13\} split-prime same-sphere walk (\texttt{conjecture1\_split\_5\_7\_13}: $36/455\approx 7.912\%$ of $\mathbb{N}$, $12.5\%$ of primes $6n+1$, zero square-divisor hypothesis) plus \texttt{conjecture1\_infinitely\_many\_primes} (Dirichlet $r_0=73\bmod 2730$); 13-modulus union \texttt{L13} with zero-recursion Bonferroni lower bound $\approx 1.01318\% > 1/100$; unconditional \texttt{conjecture4} for all $m>2, n\le m(m+3)$ and unbounded bands.
   \item \textbf{\texttt{conjecture2}:} \textbf{complete resolution for ALL $m\ge 5$ and ALL $n\in\mathbb{N}$} (\texttt{conjecture2\_all\_m\_ge\_5}), uniting \texttt{conjecture2\_m5\_all\_nat}, \texttt{conjecture2\_m6\_all\_nat}, \texttt{conjecture2\_m7\_all\_nat}, and \texttt{conjecture2\_all\_m\_ge\_8} and reducing Conjecture~2 to just $m\in\{3,4\}$.
   \item \textbf{\texttt{conjecture3} \& \texttt{conjecture5}:} pure-kernel \texttt{conjecture3\_le\_100} ($1\le k\le 100$, $\max n=14{,}696$; \texttt{checkAllCert} for $31\le k\le 100$), pigeonhole \texttt{conjecture3\_a\_unbounded}, \texttt{conjecture5\_m3\_split\_5\_7\_13} ($36/455$), unconditional $r=0$ positive-density APs for \textbf{all three consecutive orders} $m=3$ ($>1.013\%$), $m=4$ ($1/1309^2$), and $m=5$ ($1/299^2$), non-diagonal $m=4$ family, Pell sphere identity, and $m=7$ sphere bijection.
@@ -391,9 +391,9 @@ for all sufficiently large $m$. (For any \emph{fixed} small $m$, however, $t \le
 \section{Phase 5 (\texttt{v4.0}): Complete Legendre Theorem, Multi-Layer Bounds, \texttt{0.347\%} Density, \& CI / 第五阶段结果}
 % =====================================================================
 
-\noindent\textbf{Sources:} \texttt{proofs/LegendreThreeSquares.lean} (351 lines) \& \texttt{proofs/OeisA160324\_MultiLayer.lean} (1,657 lines); standalone PR artifact \texttt{artifacts/SumThreeSquares\_MathlibPR.lean} (1,564 lines)
+\noindent\textbf{Sources:} \texttt{proofs/LegendreThreeSquares.lean} (351 lines) \& \texttt{proofs/OeisA160324\_MultiLayer.lean} (1,657 lines); standalone PR snapshot \texttt{artifacts/SumThreeSquares\_MathlibPR.lean} (1,564 lines; packaged in \texttt{ClassicalNumberTheory}~\cite{cnt2026})
 
-\subsection{Complete Legendre Three-Square Theorem \& Standalone Mathlib4 PR / 完整勒让德三平方和定理}
+\subsection{Complete Legendre Three-Square Theorem \& Standalone PR Snapshot / 完整勒让德三平方和定理}
 
 \begin{theorem}[\texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_one\_or\_five}, \allowbreak\texttt{legendre\_sum\_three\_squares\_iff}]
 Every $N \in \mathbb{N}$ with $N \equiv 1, 5 \pmod 8$ is a sum of three integer squares. Combined with \texttt{GaussEureka.\allowbreak sum\_three\_squares\_of\_mod\_eight\_eq\_three}, \texttt{OeisA160324.\allowbreak sum\_three\_squares\_of\_two\_mul\_odd}, and 2-adic descent (\texttt{not\_sum\_three\_squares\_of\_four\_pow\_mul\_eight\_add\_seven}),
@@ -406,10 +406,10 @@ Handle $N = 1$ directly via $(1,0,0)$. For $N \ge 5$, CRT and Dirichlet's theore
 \[
   A = \begin{pmatrix} N & 0 & 1 \\ 0 & 2q & b \\ 1 & b & c \end{pmatrix}, \qquad c = \frac{Nb^2 + 2q + 1}{2qN}, \qquad \det A = 1,
 \]
-with no prime-square descent needed; \texttt{GaussEureka.unimodular\_three\_represents\_sq} concludes immediately. The standalone candidate \texttt{artifacts/SumThreeSquares\_MathlibPR.lean} (1,564 lines, outside \texttt{lakefile.toml}) compiles with \texttt{-DwarningAsError=true} using standard axioms only.
+with no prime-square descent needed; \texttt{GaussEureka.unimodular\_three\_represents\_sq} concludes immediately. The standalone PR snapshot \texttt{artifacts/SumThreeSquares\_MathlibPR.lean} (1,564 lines, outside \texttt{lakefile.toml}) compiles with \texttt{-DwarningAsError=true} using standard axioms only.
 \end{proof}
 
-\textbf{简体中文。} \texttt{LegendreThreeSquares.lean}（351 行）直接构造三阶对称幺模 Gram 矩阵（无需素数平方下降）证毕 $N\equiv 1,5\pmod 8$，结合 2-进下降证毕 $4^a(8b+7)$ 必要性，完整闭合勒让德三平方和定理 \texttt{legendre\_sum\_three\_squares\_iff}。独立候选文件 \texttt{artifacts/SumThreeSquares\_MathlibPR.lean}（1,564 行）在 \texttt{-DwarningAsError=true} 下零警告通过且仅依赖标准公理。
+\textbf{简体中文。} \texttt{LegendreThreeSquares.lean}（351 行）直接构造三阶对称幺模 Gram 矩阵（无需素数平方下降）证毕 $N\equiv 1,5\pmod 8$，结合 2-进下降证毕 $4^a(8b+7)$ 必要性，完整闭合勒让德三平方和定理 \texttt{legendre\_sum\_three\_squares\_iff}。独立快照文件 \texttt{artifacts/SumThreeSquares\_MathlibPR.lean}（1,564 行）在 \texttt{-DwarningAsError=true} 下零警告通过且仅依赖标准公理。
 
 \subsection{\texttt{R\_3} Orthogonal Balancing \& Multi-Layer \texttt{conjecture4} / 正交平衡与多层推进}
 
@@ -459,13 +459,13 @@ $d$ & Progression $d^2 k + r$ & Split & Sub-cone mats & Single density & Lean th
 \end{tabular}
 \end{table}
 
-\textbf{简体中文。} 泛型 \texttt{Mod12Mat} 旋转覆盖引擎在默认 \texttt{maxHeartbeats} 下用纯内核 \texttt{decide} 证毕 $d\in\{31,43,53,55\}$ 四条新等差数列（表~\ref{tab:p5density}），联合 $\{49,35\}$ 导出 \texttt{conjecture1\_of\_dvd\_union\_phase5} 与精确有理容斥密度定理 \texttt{conjecture1\_union\_density\_gt\_quarter\_percent}（$65409522221/18832103971373 \approx 0.34733\% > 1/400$）。此外，\texttt{.github/workflows/lean\_ci.yml} 自动化禁用词审查、全部 20 个证明库（\texttt{-DwarningAsError=true}）与 \texttt{Challenge}/\texttt{Solution} 构建、两份独立 Mathlib4 PR 校验、134 条定理公理审计与 \texttt{pytest}（9 passed）。
+\textbf{简体中文。} 泛型 \texttt{Mod12Mat} 旋转覆盖引擎在默认 \texttt{maxHeartbeats} 下用纯内核 \texttt{decide} 证毕 $d\in\{31,43,53,55\}$ 四条新等差数列（表~\ref{tab:p5density}），联合 $\{49,35\}$ 导出 \texttt{conjecture1\_of\_dvd\_union\_phase5} 与精确有理容斥密度定理 \texttt{conjecture1\_union\_density\_gt\_quarter\_percent}（$65409522221/18832103971373 \approx 0.34733\% > 1/400$）。此外，\texttt{.github/workflows/lean\_ci.yml} 自动化禁用词审查、全部 23 个证明库（\texttt{-DwarningAsError=true}）与 \texttt{Challenge}/\texttt{Solution} 构建、两份独立快照校验、146 条定理公理审计与 \texttt{pytest}（10 passed）。
 
 % =====================================================================
 \section{Phase 6 (\texttt{v5.0}): Fermat--Cauchy Polygonal Number Theorem, \texttt{conjecture3}/\texttt{5}, Clifford/Cayley Engine \& $m=5$ Bijection / 第六阶段结果}
 % =====================================================================
 
-\noindent\textbf{Sources:} \texttt{proofs/CauchyPolygonal.lean} (683 lines) \& \texttt{proofs/OeisA160324\_EllipsoidAndC3.lean} (761 lines); standalone PR artifact \texttt{artifacts/CauchyPolygonal\_MathlibPR.lean} (2,258 lines)
+\noindent\textbf{Sources:} \texttt{proofs/CauchyPolygonal.lean} (683 lines) \& \texttt{proofs/OeisA160324\_EllipsoidAndC3.lean} (761 lines); standalone PR snapshot \texttt{artifacts/CauchyPolygonal\_MathlibPR.lean} (2,258 lines; packaged in \texttt{ClassicalNumberTheory}~\cite{cnt2026})
 
 \subsection{Full Fermat--Cauchy Polygonal Number Theorem / 完整费马--柯西多边形数定理}
 
@@ -473,10 +473,10 @@ $d$ & Progression $d^2 k + r$ & Split & Sub-cone mats & Single density & Lean th
 For every integer $k \ge 3$ and every natural number $n \in \mathbb{N}$, there exists $x : \mathrm{Fin}\,k \to \mathbb{N}$ such that $n = \sum_{i=0}^{k-1} p_k(x_i)$. Moreover, for every $k \ge 5$, there exist $x_1, x_2, x_3, x_4, r \in \mathbb{N}$ with $r \le k - 4$ such that $n = p_k(x_1) + p_k(x_2) + p_k(x_3) + p_k(x_4) + r$.
 \end{theorem}
 \begin{proof}[Proof sketch]
-The cases $k=3$ and $k=4$ follow from \texttt{GaussEureka.gauss\_eureka} and \texttt{Nat.sum\_four\_squares} via the exact 0-indexed shifts $p_3(x)=T_{x+1}$ and $p_4(x)=x^2$. For $k = m + 2 \ge 5$ and $n \ge 141m$, choosing between two consecutive odd $B \in \{B_1, B_1+2\}$ avoids remainder $r = m-1$ modulo $m$, enabling the pure-integer Nathanson (1987) lemma (\texttt{nathanson\_cauchy\_lemma}) atop \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three}. For $n \le 145m$, a universal 291-node step-$\le 2$ chain $(0,0)\to(145,36)$ is split into 6 literal chunks and verified by pure kernel \texttt{decide} under default \texttt{maxHeartbeats} (\texttt{cauchy\_strong\_small}).
+The cases $k=3$ and $k=4$ follow from \texttt{GaussEureka.gauss\_eureka} and \texttt{Nat.sum\_four\_squares} via the exact 0-indexed shifts $p_3(x)=T_{x+1}$ and $p_4(x)=x^2$. For $k = m + 2 \ge 5$ and $n \ge 141m$, choosing between two consecutive odd $B \in \{B_1, B_1+2\}$ avoids remainder $r = m-1$ modulo $m$, enabling the pure-integer Nathanson~\cite{nathanson1987} lemma (\texttt{nathanson\_cauchy\_lemma}) atop \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three}. For $n \le 145m$, a universal 291-node step-$\le 2$ chain $(0,0)\to(145,36)$ is split into 6 literal chunks and verified by pure kernel \texttt{decide} under default \texttt{maxHeartbeats} (\texttt{cauchy\_strong\_small}).
 \end{proof}
 
-\textbf{简体中文。} 针对 $k=3,4$ 分别借助尤里卡定理与四平方和定理闭合；针对 $k=m+2\ge 5$，$n\ge 141m$ 时在连续两奇数 $B_1,B_1+2$ 中择优避开余数 $r=m-1$ 并调用纯整数 Nathanson（1987）引理，$n\le 145m$ 时利用 6 分块 291 节点通用链通过纯内核 \texttt{decide} 验证。独立文件 \texttt{artifacts/CauchyPolygonal\_MathlibPR.lean}（2,258 行）合并勒让德、尤里卡与完整多边形数定理，在 \texttt{-DwarningAsError=true} 下仅依赖标准公理通过。
+\textbf{简体中文。} 针对 $k=3,4$ 分别借助尤里卡定理与四平方和定理闭合；针对 $k=m+2\ge 5$，$n\ge 141m$ 时在连续两奇数 $B_1,B_1+2$ 中择优避开余数 $r=m-1$ 并调用纯整数 Nathanson~\cite{nathanson1987} 引理，$n\le 145m$ 时利用 6 分块 291 节点通用链通过纯内核 \texttt{decide} 验证。独立快照文件 \texttt{artifacts/CauchyPolygonal\_MathlibPR.lean}（2,258 行）合并勒让德、尤里卡与完整多边形数定理，在 \texttt{-DwarningAsError=true} 下仅依赖标准公理通过。
 
 \subsection{Complete Upstream \texttt{conjecture3} \& \texttt{conjecture5} Coverage / 猜想 3 与猜想 5 全覆盖}
 
@@ -573,6 +573,8 @@ For every $n\in\mathbb{N}$ with $(6n+1)\bmod 5\in\{2,3\}$, $(6n+1)\bmod 7\in\{3,
 % =====================================================================
 \section{Phase 9 (\texttt{v8.0}): Complete Resolution of Conjecture~2 for All $m\ge 5$ / 第九阶段：一切 $m\ge 5$ 上猜想~2 的完整证明}
 % =====================================================================
+
+\noindent\textbf{Sources:} \texttt{proofs/OeisA160324\_Conjecture2AllLargeM.lean} (1,406 lines), \texttt{proofs/RegularForm123.lean} (1,203 lines), \& \texttt{proofs/OeisA160324\_Conjecture2M6M7Complete.lean} (1,780 lines) --- 4,389 lines total.
 
 \subsection{Symmetric Outside-In Pairing \& Uniform Linear Threshold ($m\ge 8$) / 对称外向内配对与一致线性阈值}
 
@@ -887,12 +889,12 @@ Probe 3 (0.380\,s) & \texttt{conjecture5} max exception $\le 20{,}000$ ($m=3,4,5
 \section{Related Work, Limitations \& Open Problems / 相关工作、局限性与未解问题}
 % =====================================================================
 
-\textbf{English.} Zhi-Wei Sun~\cite{sun2009} posed Conjectures~1--5 in OEIS~A160324, tracked as open Lean~4 problems in Google DeepMind's \texttt{formal-conjectures}~\cite{fc}. Related partial work includes Yu's AI-assisted, unformalized preprint on superquadratic bounds for Conjecture~4~\cite{yu2026} and the $m=3$ square-divisor repository~\cite{ranbaixin}. All 146 audited theorems in our repository~\cite{repo2026} are kernel-checked in Lean~4 using standard axioms only, built atop Mathlib4~\cite{mathlib4}, Ankeny~\cite{ankeny1957}, Nathanson (1987), and Dickson~\cite{dickson1939}. While Conjecture~2 is now completely proved for \textbf{all $m\ge 5$ and all $n\in\mathbb{N}$} (\texttt{conjecture2\_all\_m\_ge\_5}) and Conjecture~1 holds on $36/455\approx 7.912\%$ of $\mathbb{N}$ ($12.5\%$ of primes $6n+1$, infinitely many primes), unrestricted Conjectures~1, 2 (orders $m\in\{3,4\}$), 3, 4, and 5 remain open. Remaining directions: (1)~maintaining the standalone, real-free classical Lake/Reservoir package \texttt{ClassicalNumberTheory}~\cite{cnt2026} (\url{https://github.com/yongkahfai/lean-classical-number-theory}, \texttt{v0.1.0}, DOI \url{https://doi.org/10.5281/zenodo.25778092}); (2)~resolving the remaining two orders $m\in\{3,4\}$ of Conjecture~2; (3)~testing a targeted mod-108 ($R_3^2$) patch on the 11/7 surviving $\{5,13,11/17\}$ triples to unlock $15.415\%$; and (4)~formalizing the multi-layer canonical union toward $2m^2$ for \texttt{conjecture4} (Table~\ref{tab:p5probe}).
+\textbf{English.} Zhi-Wei Sun~\cite{sun2009} posed Conjectures~1--5 in OEIS~A160324, tracked as open Lean~4 problems in Google DeepMind's \texttt{formal-conjectures}~\cite{fc}. Related partial work includes Yu's AI-assisted, unformalized preprint on superquadratic bounds for Conjecture~4~\cite{yu2026} and the $m=3$ square-divisor repository~\cite{ranbaixin}. All 146 audited theorems in our repository~\cite{repo2026} are kernel-checked in Lean~4 using standard axioms only, built atop Mathlib4~\cite{mathlib4}, Ankeny~\cite{ankeny1957}, Nathanson~\cite{nathanson1987}, and Dickson~\cite{dickson1939}. While Conjecture~2 is now completely proved for \textbf{all $m\ge 5$ and all $n\in\mathbb{N}$} (\texttt{conjecture2\_all\_m\_ge\_5}) and Conjecture~1 holds on $36/455\approx 7.912\%$ of $\mathbb{N}$ ($12.5\%$ of primes $6n+1$, infinitely many primes), unrestricted Conjectures~1, 2 (orders $m\in\{3,4\}$), 3, 4, and 5 remain open. Remaining directions: (1)~maintaining the standalone, real-free classical Lake/Reservoir package \texttt{ClassicalNumberTheory}~\cite{cnt2026} (\url{https://github.com/yongkahfai/lean-classical-number-theory}, \texttt{v0.1.0}, DOI \url{https://doi.org/10.5281/zenodo.25778092}); (2)~resolving the remaining two orders $m\in\{3,4\}$ of Conjecture~2; (3)~testing a targeted mod-108 ($R_3^2$) patch on the 11/7 surviving $\{5,13,11/17\}$ triples to unlock $15.415\%$; and (4)~formalizing the multi-layer canonical union toward $2m^2$ for \texttt{conjecture4} (Table~\ref{tab:p5probe}).
 
-\textbf{简体中文。} 孙智伟~\cite{sun2009} 在 OEIS~A160324 中提出猜想~1--5，由 Google DeepMind 的 \texttt{formal-conjectures}~\cite{fc} 收录。相关进展包括 Yu 的预印本（AI 辅助、未形式化）~\cite{yu2026} 与 \texttt{Ranbaixin/a160324-square-divisors}~\cite{ranbaixin}。本仓库~\cite{repo2026} 全部 146 个审计定理均通过 Lean~4 内核检验且仅依赖标准公理，基础构建在 Mathlib4~\cite{mathlib4}、Ankeny~\cite{ankeny1957}、Nathanson（1987）与 Dickson~\cite{dickson1939} 之上。尽管猜想~2 已对\textbf{一切 $m\ge 5$ 与一切 $n\in\mathbb{N}$} 完整证毕且猜想~1 已在 $36/455\approx 7.912\%$ 的自然数与 $12.5\%$ 的素数 $6n+1$ 上无条件成立，一般情形的猜想~1、2（仅剩 $m\in\{3,4\}$）、3、4 与 5 仍为开放问题。去重后的无实数经典定理已公开发布为独立 Lake/Reservoir 库 \texttt{ClassicalNumberTheory}~\cite{cnt2026}（\texttt{v0.1.0}，DOI \url{https://doi.org/10.5281/zenodo.25778092}）。
+\textbf{简体中文。} 孙智伟~\cite{sun2009} 在 OEIS~A160324 中提出猜想~1--5，由 Google DeepMind 的 \texttt{formal-conjectures}~\cite{fc} 收录。相关进展包括 Yu 的预印本（AI 辅助、未形式化）~\cite{yu2026} 与 \texttt{Ranbaixin/a160324-square-divisors}~\cite{ranbaixin}。本仓库~\cite{repo2026} 全部 146 个审计定理均通过 Lean~4 内核检验且仅依赖标准公理，基础构建在 Mathlib4~\cite{mathlib4}、Ankeny~\cite{ankeny1957}、Nathanson~\cite{nathanson1987} 与 Dickson~\cite{dickson1939} 之上。尽管猜想~2 已对\textbf{一切 $m\ge 5$ 与一切 $n\in\mathbb{N}$} 完整证毕且猜想~1 已在 $36/455\approx 7.912\%$ 的自然数与 $12.5\%$ 的素数 $6n+1$ 上无条件成立，一般情形的猜想~1、2（仅剩 $m\in\{3,4\}$）、3、4 与 5 仍为开放问题。去重后的无实数经典定理已公开发布为独立 Lake/Reservoir 库 \texttt{ClassicalNumberTheory}~\cite{cnt2026}（\texttt{v0.1.0}，DOI \url{https://doi.org/10.5281/zenodo.25778092}）。
 
 % =====================================================================
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}\raggedright
 \bibitem{ankeny1957} N. C. Ankeny, \emph{Sums of three squares}, Proc. Amer. Math. Soc. \textbf{8} (1957), 316--319.
 \bibitem{sun2009} Z.-W. Sun, \emph{OEIS A160324}, On-Line Encyclopedia of Integer Sequences (2009), \url{https://oeis.org/A160324}.
 \bibitem{fc} Google DeepMind, \emph{formal-conjectures} (\texttt{FormalConjectures/OEIS/160324.lean}, commit \texttt{685248b9d6c7d694d8f07fa39723ebd7d4c32768}), \url{https://github.com/google-deepmind/formal-conjectures}.
@@ -902,6 +904,7 @@ Probe 3 (0.380\,s) & \texttt{conjecture5} max exception $\le 20{,}000$ ($m=3,4,5
 \bibitem{repo2026} J. Yong Kah Fai (\texttt{yongkahfai}), \emph{Conjecture-A160324: Lean 4 formalization and verification artifacts} (\texttt{v8.0}, 2026), \url{https://github.com/yongkahfai/Conjecture-A160324} (DOI: \url{https://doi.org/10.5281/zenodo.25709354}).
 \bibitem{dickson1939} L. E. Dickson, \emph{Modern Elementary Theory of Numbers}, University of Chicago Press (1939).
 \bibitem{cnt2026} J. Yong Kah Fai (\texttt{yongkahfai}), \emph{ClassicalNumberTheory: Standalone, real-free Lean 4 formalizations of Gauss's Eureka, Legendre's Three-Square, Cauchy's Polygonal Number, and Dickson Regularity theorems} (\texttt{v0.1.0}, 2026), \url{https://github.com/yongkahfai/lean-classical-number-theory} (DOI: \url{https://doi.org/10.5281/zenodo.25778092}).
+\bibitem{nathanson1987} M. B. Nathanson, \emph{A short proof of Cauchy's polygonal number theorem}, Proc. Amer. Math. Soc. \textbf{99} (1987), 22--24.
 \end{thebibliography}
 
 \end{document}
