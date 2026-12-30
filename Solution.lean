@@ -16,13 +16,16 @@ public import OeisA160324_M4PositiveDensity
 public import OeisA160324_Conjecture2M5Complete
 public import OeisA160324_SplitWalkCore
 public import OeisA160324_SplitWalk5713
+public import OeisA160324_Conjecture2AllLargeM
+public import RegularForm123
+public import OeisA160324_Conjecture2M6M7Complete
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity — Palomar Solution Surface (`v7.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Solution Surface (`v8.0`)
 
-Re-exports all 16 flagship theorems declared in `Challenge.lean` from the 20
-zero-`sorry`, zero-`native_decide` proof modules under `proofs/` (19,009 lines
-total; 134 `#print axioms`-audited theorems using only standard Lean axioms
+Re-exports all 15 flagship theorems declared in `Challenge.lean` from the 23
+zero-`sorry`, zero-`native_decide` proof modules under `proofs/` (23,398 lines
+total; 146 `#print axioms`-audited theorems using only standard Lean axioms
 `propext`, `Classical.choice`, and `Quot.sound`).
 -/
 

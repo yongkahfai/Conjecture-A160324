@@ -4,7 +4,7 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>  
 **Upstream Target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, Lean `v4.36.0`, Mathlib `v4.36.0`)  
-**Last Updated:** `2026-12-30` (through **Phase 9B / `v8.0-wip`**, branch `phase9-v8`)
+**Last Updated:** `2026-12-30` (through **Phase 9C / `v8.0`**, branch `phase9-v8`)
 
 > **Purpose:** This living document records the complete end-to-end research and formalization journey from Day 0 through the current state—tracking architecture choices, computational reconnaissance, dead ends and bugs hit, mathematical discoveries, Palomar Registry intake troubleshooting, and every kernel-verified theorem.
 >
@@ -14,7 +14,7 @@
 
 ---
 
-## Live Project Dashboard (`v8.0-wip`, Branch `phase9-v8`)
+## Live Project Dashboard (`v8.0`, Branch `phase9-v8`)
 
 | Metric | Value |
 | :--- | :--- |
@@ -22,10 +22,10 @@
 | Audited theorems (`scripts/check_axioms.lean`) | **`146`** (standard Lean axioms only) |
 | Standalone Mathlib4 PR artifacts (`artifacts/*.lean`) | **`2`** (`3,822` lines combined) |
 | JSON verification certificates (`certificates/*.json`) | **`16`** |
-| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`13`** |
+| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`13`** (`9,688` exact LF lines) |
 | Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`10 passed`** |
-| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`16`** (`v7.0` surface on `phase8-v7`; untouched during Phase 9A–9B) |
-| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`v8.0-wip` local only) |
+| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`15`** (`mismatches = 0` on `phase9-v8`) |
+| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`v8.0` pushed) |
 
 ---
 
@@ -50,7 +50,8 @@
 | **8** | `v7.0` | 2026-12-29 | `f12229c` | `SplitWalkCore` (`1,897`), `S1..S4` (`1,103`), `SplitWalk5713` (`1,093`) | **20** | **19,009** | **134** | Split-Prime Same-Sphere Walk on `{5,7,13}`: `36/455 ≈ 7.912%` + **infinitely many primes `6n+1`** |
 | **8A–8C** | `v7.0` | 2026-12-30 | `phase8-v7` | — | 20 | 19,009 | 134 | 8A/8B recon diagnostics, 16-decl Palomar bundle, `v7.0` monograph PDF, Mathlib4 6-PR plan |
 | **9A** | `v8.0-wip` | 2026-12-30 | `c793b7f` | `Conjecture2AllLargeM` (`1,406`) | 21 | 20,415 | 139 | Symmetric pairing + Nathanson: Conjecture 2 for all `m ≥ 8`, all `n : ℕ` |
-| **9B** | `v8.0-wip` | 2026-12-30 | `phase9-v8` | `RegularForm123` (`1,203`), `Conjecture2M6M7Complete` (`1,780`) | **23** | **23,398** | **146** | Regular `X²+2Y²+3Z²` + `D=11,951` `4tri` cover: Conjecture 2 for **all `m ≥ 5`, all `n : ℕ`** |
+| **9B** | `v8.0` | 2026-12-30 | `8c6964a` | `RegularForm123` (`1,203`), `Conjecture2M6M7Complete` (`1,780`) | **23** | **23,398** | **146** | Regular `X²+2Y²+3Z²` + `D=11,951` `4tri` cover: Conjecture 2 for **all `m ≥ 5`, all `n : ℕ`** |
+| **9C** | `v8.0` | 2026-12-30 | `phase9-v8` | — | **23** | **23,398** | **146** | Archival `v8.0` release, 15-decl Palomar bundle, bilingual monograph PDF, pushed `phase9-v8` |
 
 ---
 
@@ -343,6 +344,12 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
   - `OeisA160324.conjecture2_m6_all_nat` (`∀ n : ℕ, Conjecture2At 6 n`, packed base-128 witnesses `small=7`, `4var=5539`, `3var=1455` + 3-step `poly_step_cover_9b` up to `578,957,059,289,886,437 ≥ 1.734e17`).
   - `OeisA160324.conjecture2_m7_all_nat` (`∀ n : ℕ, Conjecture2At 7 n`, packed base-128 witnesses `small=17`, `4var=2484` + 3-step `poly_step_cover_9b` up to `810,588,984,691,265,801 ≥ 1.734e17`).
   - **`OeisA160324.conjecture2_all_m_ge_5`** (`∀ m n : ℕ, 5 ≤ m → Conjecture2At m n`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 (`∀ m > 2, ∀ n : ℕ`) to just the two orders **`m ∈ {3, 4}`**.
+
+### Phase 9C (`v8.0`) — Final Archival Release & 15-Declaration Palomar Bundle (2026-12-30)
+- **Branch:** `phase9-v8` (keeping `main` at `78a880c8`, `phase7-v6` at `eb67f29`, `phase8-v7` at `a8442ea`, and all `23` `proofs/*.lean` files untouched).
+- Upgraded `lakefile.toml` to `version = "8.0.0"`, `Solution.lean` (importing all `23` proof modules), `Challenge.lean` / `comparator.json` / `formalization.yaml` to **`15` non-redundant flagship declarations** (adding `RegularForm123.regular_1_2_3_of_mod_24` and `OeisA160324.conjecture2_all_m_ge_5`, replacing subsumed `conjecture2_m5_all_nat`, `conjecture2_cubic_sharpened`, and `conjecture2_degree_tower_sharpened`).
+- Synced `.zenodo.json`, `CITATION.cff` (`8.0.0`), `README.md`, `WALKTHROUGH.md`, and the bilingual monograph (`docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}`, adding Section 11 for Phase 9 and expanding the axiom audit table to all `146` audited theorems), compiled via `colab-mcp` XeLaTeX (`OVERFULL_COUNT=0`, `UNDEFINED_WARNINGS=0`).
+- Verified all 6 local gates (`git diff 8c6964a -- proofs/` empty, `compare_transitive.lean` `mismatches=0`, `check-jsonschema v0.4`, `verify_lean.ps1 -ChangedOnly`, `pytest: 10 passed`, `PRIVACY_HITS=0`, `HYPE_HITS=[]`) and pushed ONLY `phase9-v8` to `origin`.
 
 ---
 

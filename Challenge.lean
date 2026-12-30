@@ -7,11 +7,11 @@ public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Rat.Defs
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity — Palomar Challenge Surface (`v7.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Challenge Surface (`v8.0`)
 
 DISCLAIMER: The `sorry` stubs in this file are intentional statement-only
-interfaces for Palomar's `lake comparator` verification. All 20 proof modules
-under `proofs/` (19,009 lines total, 134 audited theorems) and `Solution.lean`
+interfaces for Palomar's `lake comparator` verification. All 23 proof modules
+under `proofs/` (23,398 lines total, 146 audited theorems) and `Solution.lean`
 are 100% `sorry`-free and `native_decide`-free, depending only on the standard
 Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -19,15 +19,16 @@ Definitions `polygonalNumber`, `pentagonal`, `hexagonal`, and `a` match
 `google-deepmind/formal-conjectures` (`FormalConjectures/OEIS/160324.lean`,
 commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`) verbatim.
 
-Unrestricted OEIS A160324 Conjectures 1, 2 (general `m`), 3, 4, and 5 remain
-open. The declarations below formalize Gauss's Eureka theorem, Legendre's
-three-square theorem, Cauchy's polygonal number theorem (`k ≥ 3`), Dickson's
-regular ternary form `2X² + 5Y² + 10Z²`, the complete `m = 5` case of
-Conjecture 2 for all `n : ℕ`, the `{5, 7, 13}` split-prime same-sphere walk
-for Conjecture 1 (`36 / 455 ≈ 7.912%` of `ℕ`, `12.5%` of primes `6n + 1`)
-plus infinitely many primes `6n + 1` with `0 < a n`, and unconditional
-partial, positive-density, polynomial, super-polynomial, and unbounded results
-for Conjectures 1–5.
+Unrestricted OEIS A160324 Conjectures 1, 2 (orders `m ∈ {3, 4}`), 3, 4, and 5
+remain open. The 15 declarations below formalize Gauss's Eureka theorem,
+Legendre's three-square theorem, Cauchy's polygonal number theorem (`k ≥ 3`),
+Dickson's regular ternary form `2X² + 5Y² + 10Z²`, the regular ternary form
+`X² + 2Y² + 3Z²` (`M % 24 = 11`), Conjecture 2 for ALL `m ≥ 5` and ALL `n : ℕ`
+(reducing Conjecture 2 to just `m ∈ {3, 4}`), the `{5, 7, 13}` split-prime
+same-sphere walk for Conjecture 1 (`36 / 455 ≈ 7.912%` of `ℕ`, `12.5%` of
+primes `6n + 1`) plus infinitely many primes `6n + 1` with `0 < a n`, and
+unconditional partial, positive-density, polynomial, and unbounded results for
+Conjectures 1, 3, 4, and 5.
 -/
 
 @[expose] public section
@@ -62,6 +63,16 @@ theorem dickson_2_5_10_of_mod_40 (M : ℕ) (h8 : M % 8 = 7) (h5 : M % 5 = 2) :
   sorry
 
 end DicksonRegular2510
+
+namespace RegularForm123
+
+/-- **Unconditional Regularity Theorem for `X² + 2Y² + 3Z²` on `M ≡ 11 (mod 24)`**:
+Every natural number `M` with `M % 24 = 11` is representable as `X² + 2Y² + 3Z²` over `ℤ`. -/
+theorem regular_1_2_3_of_mod_24 (M : ℕ) (h24 : M % 24 = 11) :
+    ∃ X Y Z : ℤ, X ^ 2 + 2 * Y ^ 2 + 3 * Z ^ 2 = (M : ℤ) := by
+  sorry
+
+end RegularForm123
 
 namespace OeisA160324
 
@@ -128,8 +139,9 @@ end CauchyPolygonal
 
 namespace OeisA160324
 
-/-- Complete resolution of Conjecture 2 at `m = 5`: `∀ n : ℕ, Conjecture2At 5 n`. -/
-theorem conjecture2_m5_all_nat (n : ℕ) : Conjecture2At 5 n := by
+/-- Complete resolution of Sun's Conjecture 2 for ALL `m ≥ 5` and ALL `n : ℕ`,
+reducing unrestricted Conjecture 2 (`∀ m > 2, ∀ n : ℕ`) to just `m ∈ {3, 4}`. -/
+theorem conjecture2_all_m_ge_5 (m n : ℕ) (hm : 5 ≤ m) : Conjecture2At m n := by
   sorry
 
 /-- Unified 13-modulus positive-density union for Sun's Conjecture 1 (`L13`). -/
@@ -158,19 +170,6 @@ theorem conjecture5_m5_pos_density_299 (k : ℕ) :
 /-- Conjecture 4 holds unconditionally for all `m > 2` and `n ≤ m * (m + 3)`. -/
 theorem conjecture4_beyond_quadratic_v4 (m n : ℕ) (hm : 2 < m) (hn : n ≤ m * (m + 3)) :
     Conjecture4At m n := by
-  sorry
-
-/-- Sharpened cubic regime for Conjecture 2: `∀ m ≥ 14, ∀ n ≤ m ^ 3, Conjecture2At m n`. -/
-theorem conjecture2_cubic_sharpened (m n : ℕ) (hm : 14 ≤ m) (hn : n ≤ m ^ 3) :
-    Conjecture2At m n := by
-  sorry
-
-/-- Sharpened degree-doubling tower for Conjecture 2:
-`∀ t m n, max 128 (16 * (4 * t + 10) ^ 2) ≤ m → n ≤ 4 * m * (m / 8) ^ (2 ^ t) → Conjecture2At m n`. -/
-theorem conjecture2_degree_tower_sharpened (t m n : ℕ)
-    (hm : max 128 (16 * (4 * t + 10) ^ 2) ≤ m)
-    (hn : n ≤ 4 * m * (m / 8) ^ (2 ^ t)) :
-    Conjecture2At m n := by
   sorry
 
 /-- Bounded verification of Conjecture 3: every `k` with `1 ≤ k ≤ 100` is attained by `a n`. -/
