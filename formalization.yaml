@@ -2,23 +2,24 @@
 version: "v0.4"
 
 project:
-  name: "OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4 (v6.0)"
+  name: "OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4 (v7.0)"
   description: >-
-    Zero-sorry, zero-native_decide Lean 4.36.0 formalization (14 proof modules, 14,916 lines,
-    129 audited theorems) containing from-scratch formalizations of Gauss's Eureka theorem,
+    Zero-sorry, zero-native_decide Lean 4.36.0 formalization (20 proof modules, 19,009 lines,
+    134 audited theorems) containing from-scratch formalizations of Gauss's Eureka theorem,
     Legendre's complete three-square theorem, Cauchy's polygonal number theorem for all k >= 3,
     and Dickson's regular ternary quadratic form 2X^2 + 5Y^2 + 10Z^2 (all M ≡ 7 mod 40, i.e.,
     M % 8 = 7 and M % 5 = 2), together with unconditional partial results for Zhi-Wei Sun's
     OEIS A160324 Conjectures 1–5 matching google-deepmind/formal-conjectures verbatim. Results
-    include a complete resolution of the m = 5 case of Conjecture 2 for all n : N, a unified
-    13-modulus union for Conjecture 1 with a kernel-proved 2-term Bonferroni lower bound exceeding
-    1.013% (exact 72290141312904807192119691025506439/7134970047771531913411136891581680625),
-    unconditional zero-remainder (r = 0) positive-density arithmetic progressions for Conjecture 5
-    at m = 4 (density 1/1309^2) and m = 5 (density 1/299^2), Conjecture 4 for all m > 2 and
-    n <= m*(m + 3), Conjecture 2 in the cubic (n <= m^3, m >= 14) and degree-doubling tower
-    (4*m*(m/8)^(2^t)) regimes, Conjecture 3 for 1 <= k <= 100 plus unboundedness of a(n), and an
-    infinite Pell orthogonal sphere identity. Unrestricted OEIS A160324 Conjectures 1, 2
-    (general m), 3, 4, and 5 remain open.
+    include the {5, 7, 13} split-prime same-sphere walk for Conjecture 1 covering 36/455 ≈ 7.912%
+    of N and 12.5% of all primes 6n + 1 plus infinitely many primes 6n + 1 via Dirichlet's
+    theorem (r0 = 73 mod 2730), a complete resolution of the m = 5 case of Conjecture 2 for all
+    n : N, a 13-modulus square-divisor union for Conjecture 1 with a kernel-proved 2-term
+    Bonferroni lower bound exceeding 1.013%, unconditional zero-remainder (r = 0) positive-density
+    arithmetic progressions for Conjecture 5 at m = 4 (density 1/1309^2) and m = 5 (density
+    1/299^2), Conjecture 4 for all m > 2 and n <= m*(m + 3), Conjecture 2 in the cubic
+    (n <= m^3, m >= 14) and degree-doubling tower (4*m*(m/8)^(2^t)) regimes, Conjecture 3 for
+    1 <= k <= 100 plus unboundedness of a(n), and an infinite Pell orthogonal sphere identity.
+    Unrestricted OEIS A160324 Conjectures 1, 2 (general m), 3, 4, and 5 remain open.
   authors:
     - "Jeff Yong Kah Fai (杨家辉)"
   responsible_maintainers:
@@ -42,7 +43,7 @@ sources:
     type: "other"
     relationship: "background"
     author_endorsement: "no-response"
-    note: "Problem source stating the open OEIS A160324 Conjectures 1–5. Unrestricted Conjectures 1, 2 (general m), 3, 4, and 5 remain open; this formalization proves the complete m = 5 case of Conjecture 2 for all n : N alongside unconditional partial, positive-density, polynomial, super-polynomial, and unbounded results."
+    note: "Problem source stating the open OEIS A160324 Conjectures 1–5. Unrestricted Conjectures 1, 2 (general m), 3, 4, and 5 remain open; this formalization proves the complete m = 5 case of Conjecture 2 for all n : N, the {5, 7, 13} split-prime same-sphere walk for Conjecture 1 (36/455 ≈ 7.912% of N, infinitely many primes 6n + 1), and unconditional partial, positive-density, polynomial, super-polynomial, and unbounded results."
   - title: "Sums of three squares"
     authors:
       - "N. C. Ankeny"
@@ -64,7 +65,7 @@ sources:
     type: "book"
     relationship: "adapts"
     note: "Adapted for the regular ternary quadratic form 2X^2 + 5Y^2 + 10Z^2 in DicksonRegular2510.dickson_2_5_10_of_mod_40 via an elementary 3D Hermite bound, genus reduction, and an explicit det = 100 integer Gram matrix construction."
-  - title: "Formalizing OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4 (v6.0)"
+  - title: "Formalizing OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4 (v7.0)"
     authors:
       - "Jeff Yong Kah Fai (杨家辉)"
     id: "https://doi.org/10.5281/zenodo.25709354"
@@ -72,7 +73,7 @@ sources:
     location: "docs/WHITEPAPER_A160324_BILINGUAL.pdf"
     relationship: "other"
     license: "Apache-2.0"
-    note: "Companion bilingual monograph documenting the unconditional partial results for OEIS A160324 Conjectures 1–5 (including Conjecture 2 at m = 5 for all n : N) alongside adapted formalizations of Legendre's three-square theorem, Cauchy's polygonal number theorem, and Dickson regularity."
+    note: "Companion bilingual monograph documenting the {5, 7, 13} split-prime same-sphere walk (including infinitely many primes 6n + 1), the complete m = 5 case of Conjecture 2 for all n : N, unconditional partial results for Conjectures 1–5, and adapted formalizations of Legendre's three-square theorem, Cauchy's polygonal number theorem, and Dickson regularity."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/OEIS/160324.lean"
@@ -93,10 +94,11 @@ status:
   scope: >-
     From-scratch formalizations of Gauss's Eureka theorem, Legendre's three-square theorem,
     Cauchy's polygonal number theorem (all k >= 3), and Dickson's regular ternary form
-    2X^2 + 5Y^2 + 10Z^2 (M % 8 = 7, M % 5 = 2), plus the complete m = 5 case of Conjecture 2
-    for all n : N and unconditional partial results for OEIS A160324 Conjectures 1–5 across
-    14 proof modules (14,916 lines, 129 audited theorems). Unrestricted OEIS A160324
-    Conjectures 1, 2 (general m), 3, 4, and 5 remain open.
+    2X^2 + 5Y^2 + 10Z^2 (M % 8 = 7, M % 5 = 2), plus the {5, 7, 13} split-prime same-sphere
+    walk for Conjecture 1 (36/455 ≈ 7.912% of N, infinitely many primes 6n + 1), the complete
+    m = 5 case of Conjecture 2 for all n : N, and unconditional partial results for OEIS A160324
+    Conjectures 1–5 across 20 proof modules (19,009 lines, 134 audited theorems). Unrestricted
+    OEIS A160324 Conjectures 1, 2 (general m), 3, 4, and 5 remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -174,9 +176,19 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture1_split_5_7_13"
+      file: "proofs/OeisA160324_SplitWalk5713.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OeisA160324.conjecture1_infinitely_many_primes"
+      file: "proofs/OeisA160324_SplitWalk5713.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
 
 review:
   status: "self-assessed"
   reviewers:
     - "Jeff Yong Kah Fai (@yongkahfai)"
-  notes: "Verified via scripts/verify_lean.ps1 (-DwarningAsError=true, 14 proof modules, 14,916 lines, 129 audited theorems, zero forbidden tokens, zero unexpected axioms), standalone Mathlib4 PR artifacts (SumThreeSquares_MathlibPR.lean and CauchyPolygonal_MathlibPR.lean), transitive Challenge/Solution comparator (14 declarations), and exact Python witness/certificate checks (pytest scripts/verify_witnesses.py: 8 passed)."
+  notes: "Verified via scripts/verify_lean.ps1 (-DwarningAsError=true, 20 proof modules, 19,009 lines, 134 audited theorems, zero forbidden tokens, zero unexpected axioms), standalone Mathlib4 PR artifacts (SumThreeSquares_MathlibPR.lean and CauchyPolygonal_MathlibPR.lean), transitive Challenge/Solution comparator (16 declarations), and exact Python witness/certificate checks (pytest scripts/verify_witnesses.py: 9 passed)."

@@ -15,7 +15,9 @@
     "OeisA160324.conjecture2_cubic_sharpened",
     "OeisA160324.conjecture2_degree_tower_sharpened",
     "OeisA160324.conjecture3_le_100",
-    "OeisA160324.conjecture3_a_unbounded"
+    "OeisA160324.conjecture3_a_unbounded",
+    "OeisA160324.conjecture1_split_5_7_13",
+    "OeisA160324.conjecture1_infinitely_many_primes"
   ],
   "permitted_axioms": [
     "propext",

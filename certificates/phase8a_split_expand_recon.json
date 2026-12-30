@@ -1,0 +1,633 @@
+{
+  "phase": "8A.1",
+  "description": "Read-only reconnaissance for expanding Conjecture 1 split-prime same-sphere walk (strictly mod 36)",
+  "projective_state_counts": {
+    "3": {
+      "ops": 4,
+      "states": 6,
+      "expected_p_p1_div2": 6,
+      "verified": true
+    },
+    "5": {
+      "ops": 6,
+      "states": 15,
+      "expected_p_p1_div2": 15,
+      "verified": true
+    },
+    "7": {
+      "ops": 8,
+      "states": 28,
+      "expected_p_p1_div2": 28,
+      "verified": true
+    },
+    "11": {
+      "ops": 12,
+      "states": 66,
+      "expected_p_p1_div2": 66,
+      "verified": true
+    },
+    "13": {
+      "ops": 14,
+      "states": 91,
+      "expected_p_p1_div2": 91,
+      "verified": true
+    },
+    "17": {
+      "ops": 18,
+      "states": 153,
+      "expected_p_p1_div2": 153,
+      "verified": true
+    }
+  },
+  "exact_densities": {
+    "split_residues": {
+      "5": [
+        2,
+        3
+      ],
+      "7": [
+        3,
+        5,
+        6
+      ],
+      "11": [
+        1,
+        3,
+        4,
+        5,
+        9
+      ],
+      "13": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "17": [
+        1,
+        2,
+        4,
+        8,
+        9,
+        13,
+        15,
+        16
+      ]
+    },
+    "families": {
+      "baseline_5_7_13": {
+        "name": "{5, 7, 13}",
+        "modulus": 455,
+        "qualifying_classes": 36,
+        "n_density_frac": "36/455",
+        "n_density_pct": 7.9121,
+        "prime_density_frac": "1/8",
+        "prime_density_pct": 12.5
+      },
+      "cand_5_11_13": {
+        "name": "{5, 11, 13}",
+        "modulus": 715,
+        "qualifying_classes": 12,
+        "n_density_frac": "12/143",
+        "n_density_pct": 8.3916,
+        "prime_density_frac": "1/8",
+        "prime_density_pct": 12.5
+      },
+      "union_5_7_13_and_5_11_13": {
+        "name": "{5, 7, 13} U {5, 11, 13}",
+        "modulus": 5005,
+        "qualifying_classes": 636,
+        "n_density_frac": "636/5005",
+        "n_density_pct": 12.7073,
+        "prime_density_frac": "3/16",
+        "prime_density_pct": 18.75
+      },
+      "route_A1": {
+        "name": "Route A1: {5, 13} n ({7} U {11} U {17})",
+        "modulus": 85085,
+        "qualifying_classes": 13116,
+        "n_density_frac": "13116/85085",
+        "n_density_pct": 15.4152,
+        "prime_density_frac": "7/32",
+        "prime_density_pct": 21.875
+      },
+      "route_A2_alone": {
+        "name": "Route A2: {13, 17}",
+        "modulus": 221,
+        "qualifying_classes": 48,
+        "n_density_frac": "48/221",
+        "n_density_pct": 21.7195,
+        "prime_density_frac": "1/4",
+        "prime_density_pct": 25.0
+      },
+      "route_A2_union_baseline": {
+        "name": "{5, 7, 13} U {13, 17}",
+        "modulus": 7735,
+        "qualifying_classes": 2004,
+        "n_density_frac": "2004/7735",
+        "n_density_pct": 25.9082,
+        "prime_density_frac": "5/16",
+        "prime_density_pct": 31.25
+      }
+    }
+  },
+  "route_A1_5_13": [
+    {
+      "name": "A1_4tri",
+      "pair": [
+        5,
+        13
+      ],
+      "split": "4tri",
+      "total_pairs": 1365,
+      "timed_out": false,
+      "elapsed_s": 31.84,
+      "elapsed_w_s": 31.04,
+      "w_init": 1270,
+      "w_init_pct": 93.04,
+      "w_slots": 5080,
+      "zero_r3_slots": 4068,
+      "zero_r3_pct": 80.08,
+      "tot_m12_mats": 108643,
+      "tot_r3_mats": 3842,
+      "avg_m12_per_slot": 21.39,
+      "avg_r3_per_slot": 0.76,
+      "avalanche_final": 1351,
+      "avalanche_pct": 98.97,
+      "avalanche_hops": 4,
+      "avalanche_trace": [
+        {
+          "hop": 1,
+          "added": 40,
+          "total": 1310,
+          "A1": 12,
+          "A2": 3,
+          "R3": 25
+        },
+        {
+          "hop": 2,
+          "added": 25,
+          "total": 1335,
+          "A1": 17,
+          "A2": 3,
+          "R3": 5
+        },
+        {
+          "hop": 3,
+          "added": 10,
+          "total": 1345,
+          "A1": 3,
+          "A2": 0,
+          "R3": 7
+        },
+        {
+          "hop": 4,
+          "added": 6,
+          "total": 1351,
+          "A1": 4,
+          "A2": 0,
+          "R3": 2
+        }
+      ],
+      "stubborn_pairs": 14,
+      "killers": [
+        {
+          "killer_p": 7,
+          "bad_pairs": 14,
+          "total_triples": 392,
+          "decoupled": 392,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": false,
+          "iter1_fixed_pt": 0,
+          "surviving": 0,
+          "closed_100pct": true
+        },
+        {
+          "killer_p": 11,
+          "bad_pairs": 14,
+          "total_triples": 924,
+          "decoupled": 905,
+          "farkas_2mat": 0,
+          "farkas_3mat": 1,
+          "farkas_r3": 0,
+          "farkas_skipped": false,
+          "iter1_fixed_pt": 0,
+          "surviving": 18,
+          "closed_100pct": false
+        },
+        {
+          "killer_p": 17,
+          "bad_pairs": 14,
+          "total_triples": 2142,
+          "decoupled": 2129,
+          "farkas_2mat": 2,
+          "farkas_3mat": 1,
+          "farkas_r3": 0,
+          "farkas_skipped": false,
+          "iter1_fixed_pt": 2,
+          "surviving": 8,
+          "closed_100pct": false
+        }
+      ],
+      "projected_shards_1500slots": 4,
+      "projected_ci_min": 5.48
+    },
+    {
+      "name": "A1_2split",
+      "pair": [
+        5,
+        13
+      ],
+      "split": "2split",
+      "total_pairs": 1365,
+      "timed_out": false,
+      "elapsed_s": 20.63,
+      "elapsed_w_s": 20.26,
+      "w_init": 965,
+      "w_init_pct": 70.7,
+      "w_slots": 1930,
+      "zero_r3_slots": 1135,
+      "zero_r3_pct": 58.81,
+      "tot_m12_mats": 43966,
+      "tot_r3_mats": 3811,
+      "avg_m12_per_slot": 22.78,
+      "avg_r3_per_slot": 1.97,
+      "avalanche_final": 970,
+      "avalanche_pct": 71.06,
+      "avalanche_hops": 2,
+      "avalanche_trace": [
+        {
+          "hop": 1,
+          "added": 4,
+          "total": 969,
+          "A1": 3,
+          "A2": 0,
+          "R3": 1
+        },
+        {
+          "hop": 2,
+          "added": 1,
+          "total": 970,
+          "A1": 1,
+          "A2": 0,
+          "R3": 0
+        }
+      ],
+      "stubborn_pairs": 395,
+      "killers": [
+        {
+          "killer_p": 7,
+          "bad_pairs": 395,
+          "total_triples": 11060,
+          "decoupled": 4315,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 6745,
+          "closed_100pct": false
+        },
+        {
+          "killer_p": 11,
+          "bad_pairs": 395,
+          "total_triples": 26070,
+          "decoupled": 10085,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 15985,
+          "closed_100pct": false
+        },
+        {
+          "killer_p": 17,
+          "bad_pairs": 395,
+          "total_triples": 60435,
+          "decoupled": 21418,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 39017,
+          "closed_100pct": false
+        }
+      ],
+      "projected_shards_1500slots": 2,
+      "projected_ci_min": 2.43
+    },
+    {
+      "name": "A1_0split",
+      "pair": [
+        5,
+        13
+      ],
+      "split": "0split",
+      "total_pairs": 1365,
+      "timed_out": false,
+      "elapsed_s": 20.19,
+      "elapsed_w_s": 19.63,
+      "w_init": 670,
+      "w_init_pct": 49.08,
+      "w_slots": 670,
+      "zero_r3_slots": 176,
+      "zero_r3_pct": 26.27,
+      "tot_m12_mats": 15771,
+      "tot_r3_mats": 3589,
+      "avg_m12_per_slot": 23.54,
+      "avg_r3_per_slot": 5.36,
+      "avalanche_final": 670,
+      "avalanche_pct": 49.08,
+      "avalanche_hops": 0,
+      "avalanche_trace": [],
+      "stubborn_pairs": 695,
+      "killers": [
+        {
+          "killer_p": 7,
+          "bad_pairs": 695,
+          "total_triples": 19460,
+          "decoupled": 1513,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 17947,
+          "closed_100pct": false
+        },
+        {
+          "killer_p": 11,
+          "bad_pairs": 695,
+          "total_triples": 45870,
+          "decoupled": 2993,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 42877,
+          "closed_100pct": false
+        },
+        {
+          "killer_p": 17,
+          "bad_pairs": 695,
+          "total_triples": 106335,
+          "decoupled": 7339,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 98996,
+          "closed_100pct": false
+        }
+      ],
+      "projected_shards_1500slots": 1,
+      "projected_ci_min": 1.11
+    }
+  ],
+  "candidate_5_11_13": [
+    {
+      "name": "B511_4tri",
+      "pair": [
+        5,
+        11
+      ],
+      "split": "4tri",
+      "total_pairs": 990,
+      "timed_out": false,
+      "elapsed_s": 26.02,
+      "elapsed_w_s": 25.92,
+      "w_init": 719,
+      "w_init_pct": 72.63,
+      "w_slots": 2876,
+      "zero_r3_slots": 1893,
+      "zero_r3_pct": 65.82,
+      "tot_m12_mats": 62665,
+      "tot_r3_mats": 4323,
+      "avg_m12_per_slot": 21.79,
+      "avg_r3_per_slot": 1.5,
+      "avalanche_final": 720,
+      "avalanche_pct": 72.73,
+      "avalanche_hops": 1,
+      "avalanche_trace": [
+        {
+          "hop": 1,
+          "added": 1,
+          "total": 720,
+          "A1": 0,
+          "A2": 0,
+          "R3": 1
+        }
+      ],
+      "stubborn_pairs": 270,
+      "killers": [
+        {
+          "killer_p": 13,
+          "bad_pairs": 270,
+          "total_triples": 24570,
+          "decoupled": 8998,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 15572,
+          "closed_100pct": false
+        }
+      ],
+      "projected_shards_1500slots": 2,
+      "projected_ci_min": 3.22
+    },
+    {
+      "name": "B511_2split",
+      "pair": [
+        5,
+        11
+      ],
+      "split": "2split",
+      "total_pairs": 990,
+      "timed_out": false,
+      "elapsed_s": 19.47,
+      "elapsed_w_s": 19.3,
+      "w_init": 387,
+      "w_init_pct": 39.09,
+      "w_slots": 774,
+      "zero_r3_slots": 309,
+      "zero_r3_pct": 39.92,
+      "tot_m12_mats": 17704,
+      "tot_r3_mats": 2676,
+      "avg_m12_per_slot": 22.87,
+      "avg_r3_per_slot": 3.46,
+      "avalanche_final": 387,
+      "avalanche_pct": 39.09,
+      "avalanche_hops": 0,
+      "avalanche_trace": [],
+      "stubborn_pairs": 603,
+      "killers": [
+        {
+          "killer_p": 13,
+          "bad_pairs": 603,
+          "total_triples": 54873,
+          "decoupled": 2159,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 52714,
+          "closed_100pct": false
+        }
+      ],
+      "projected_shards_1500slots": 1,
+      "projected_ci_min": 1.21
+    },
+    {
+      "name": "B511_0split",
+      "pair": [
+        5,
+        11
+      ],
+      "split": "0split",
+      "total_pairs": 990,
+      "timed_out": false,
+      "elapsed_s": 20.88,
+      "elapsed_w_s": 20.68,
+      "w_init": 213,
+      "w_init_pct": 21.52,
+      "w_slots": 213,
+      "zero_r3_slots": 41,
+      "zero_r3_pct": 19.25,
+      "tot_m12_mats": 4997,
+      "tot_r3_mats": 1341,
+      "avg_m12_per_slot": 23.46,
+      "avg_r3_per_slot": 6.3,
+      "avalanche_final": 213,
+      "avalanche_pct": 21.52,
+      "avalanche_hops": 0,
+      "avalanche_trace": [],
+      "stubborn_pairs": 777,
+      "killers": [
+        {
+          "killer_p": 13,
+          "bad_pairs": 777,
+          "total_triples": 70707,
+          "decoupled": 169,
+          "farkas_2mat": 0,
+          "farkas_3mat": 0,
+          "farkas_r3": 0,
+          "farkas_skipped": true,
+          "iter1_fixed_pt": 0,
+          "surviving": 70538,
+          "closed_100pct": false
+        }
+      ],
+      "projected_shards_1500slots": 1,
+      "projected_ci_min": 0.7
+    }
+  ],
+  "route_A2_13_17_sample": [
+    {
+      "name": "A2_0split",
+      "pair": [
+        13,
+        17
+      ],
+      "split": "0split",
+      "mode": "strided_sample",
+      "sample_size": 500,
+      "total_pairs": 13923,
+      "elapsed_s": 6.57,
+      "sample_w_ok": 286,
+      "sample_w_pct": 57.2,
+      "zero_r3_pct": 34.62,
+      "avg_m12_per_slot": 22.65,
+      "avg_r3_per_slot": 4.18,
+      "projected_w_pairs": 7964,
+      "projected_slots": 7964,
+      "projected_m12_mats": 180386,
+      "projected_r3_mats": 33276,
+      "projected_shards_1500slots": 6,
+      "projected_ci_min": 8.3,
+      "projected_full_py_s": 183.0
+    },
+    {
+      "name": "A2_2split",
+      "pair": [
+        13,
+        17
+      ],
+      "split": "2split",
+      "mode": "strided_sample",
+      "sample_size": 500,
+      "total_pairs": 13923,
+      "elapsed_s": 7.37,
+      "sample_w_ok": 390,
+      "sample_w_pct": 78.0,
+      "zero_r3_pct": 64.87,
+      "avg_m12_per_slot": 21.86,
+      "avg_r3_per_slot": 1.68,
+      "projected_w_pairs": 10860,
+      "projected_slots": 21720,
+      "projected_m12_mats": 474746,
+      "projected_r3_mats": 36478,
+      "projected_shards_1500slots": 15,
+      "projected_ci_min": 20.91,
+      "projected_full_py_s": 205.2
+    },
+    {
+      "name": "A2_4tri",
+      "pair": [
+        13,
+        17
+      ],
+      "split": "4tri",
+      "mode": "strided_sample",
+      "sample_size": 500,
+      "total_pairs": 13923,
+      "elapsed_s": 9.97,
+      "sample_w_ok": 482,
+      "sample_w_pct": 96.4,
+      "zero_r3_pct": 90.4,
+      "avg_m12_per_slot": 20.55,
+      "avg_r3_per_slot": 0.36,
+      "projected_w_pairs": 13422,
+      "projected_slots": 53687,
+      "projected_m12_mats": 1103259,
+      "projected_r3_mats": 19242,
+      "projected_shards_1500slots": 36,
+      "projected_ci_min": 50.21,
+      "projected_full_py_s": 277.7
+    }
+  ],
+  "empirical_10k_primes": [
+    {
+      "name": "Route A1: {5,13} n ({7} U {11} U {17})",
+      "primes_checked": 10000,
+      "max_M_checked": 1183447,
+      "failures": 0,
+      "elapsed_s": 1.24
+    },
+    {
+      "name": "{5, 11, 13}",
+      "primes_checked": 10000,
+      "max_M_checked": 2168587,
+      "failures": 0,
+      "elapsed_s": 1.18
+    },
+    {
+      "name": "Route A2: {13, 17}",
+      "primes_checked": 10000,
+      "max_M_checked": 1023991,
+      "failures": 0,
+      "elapsed_s": 1.13
+    }
+  ],
+  "total_elapsed_s": 167.14
+}

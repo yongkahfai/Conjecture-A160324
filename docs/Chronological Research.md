@@ -4,13 +4,13 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>  
 **Upstream Target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, Lean `v4.36.0`, Mathlib `v4.36.0`)  
-**Last Updated:** `2026-12-29` (through **Phase 8 / `v7.0`**, local branch `phase8-v7`, commit `f12229c`)
+**Last Updated:** `2026-12-30` (through **Phase 8C / `v7.0`**, branch `phase8-v7`)
 
 > **Purpose:** This living document records the complete end-to-end research and formalization journey from Day 0 through the current state—tracking architecture choices, computational reconnaissance, dead ends and bugs hit, mathematical discoveries, Palomar Registry intake troubleshooting, and every kernel-verified theorem.
 >
 > **Verification Standard:** Every proof module under `proofs/*.lean` begins with `module`, compiles with `-DwarningAsError=true` under default `maxHeartbeats` (`200000`), and contains **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `decide +native`**, **zero custom `axiom`**, **zero `set_option`**, and **zero `termination_by`** (in Phase 7+/8 modules and all `Challenge.lean`-bound helpers). Every headline theorem is audited via `#print axioms` and depends strictly on subsets of `[propext, Classical.choice, Quot.sound]`.
 >
-> **Honesty & Scope Note:** This repository proves substantial unconditional partial, asymptotic-density, complete single-order (`m = 5` for Conjecture 2), and infinite-prime results, plus full from-scratch formalizations of classical theorems (Gauss's Eureka Theorem, Legendre's Three-Square Theorem, the Fermat–Cauchy Polygonal Number Theorem, and Dickson regularity of `2X² + 5Y² + 10Z²`). Unrestricted **Conjecture 1** (all `n ≥ 1`), **Conjecture 2** (general `m ≥ 3`), **Conjecture 3** (all `k ≥ 1`), **Conjecture 4** (all `m > 2, n ≥ 0`), and **Conjecture 5** (general `m ≥ 3, n ≥ 0`) remain **open**.
+> **Honesty & Scope Note:** This repository proves substantial unconditional partial, asymptotic-density, complete single-order (`m = 5` for Conjecture 2), and infinite-prime results, plus full from-scratch formalizations of classical theorems (Gauss's Eureka Theorem, Legendre's Three-Square Theorem, the Fermat–Cauchy Polygonal Number Theorem, and Dickson regularity of `2X² + 5Y² + 10Z²`). Unrestricted **Conjecture 1** (all `n ∈ ℕ`), **Conjecture 2** (general `m ≥ 3`), **Conjecture 3** (all `k ≥ 1`), **Conjecture 4** (all `m > 2, n ≥ 0`), and **Conjecture 5** (general `m ≥ 3, n ≥ 0`) remain **open**.
 
 ---
 
@@ -21,10 +21,11 @@
 | Proof modules (`proofs/*.lean`) | **`20`** (`19,009` exact LF lines) |
 | Audited theorems (`scripts/check_axioms.lean`) | **`134`** (standard Lean axioms only) |
 | Standalone Mathlib4 PR artifacts (`artifacts/*.lean`) | **`2`** (`3,822` lines combined) |
-| JSON verification certificates (`certificates/*.json`) | **`13`** |
-| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`10`** (`6,963` lines combined) |
+| JSON verification certificates (`certificates/*.json`) | **`15`** |
+| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`12`** (`9,342` lines combined) |
 | Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`9 passed`** |
-| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`f12229c`, `v7.0` local) |
+| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`16`** (`mismatches = 0`) |
+| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`v7.0` pushed) |
 
 ---
 
@@ -47,6 +48,7 @@
 | **7d** | `v6.0` | 2026-12-29 | `af829b5` | `Conjecture2M5Complete` (`1,422`) | 14 | 14,916 | 129 | Complete `∀ n : ℕ, Conjecture2At 5 n` (Hensel mod `89401`) + Pell/`m=7` spheres + Phase 8 probe |
 | **P3** | `v6.0` | 2026-12-29 | `e281851`–`eb67f29` | — | 14 | 14,916 | 129 | Calibrated archival release, ORCID/Zenodo DOI, 16pp PDF, 14-decl Palomar bundle |
 | **8** | `v7.0` | 2026-12-29 | `f12229c` | `SplitWalkCore` (`1,897`), `S1..S4` (`1,103`), `SplitWalk5713` (`1,093`) | **20** | **19,009** | **134** | Split-Prime Same-Sphere Walk on `{5,7,13}`: `36/455 ≈ 7.912%` + **infinitely many primes `6n+1`** |
+| **8A–8C** | `v7.0` | 2026-12-30 | `phase8-v7` | — | **20** | **19,009** | **134** | 8A/8B recon diagnostics, 16-decl Palomar bundle, `v7.0` monograph PDF, Mathlib4 6-PR plan |
 
 ---
 
@@ -64,7 +66,7 @@
     - Independent Python exact verifier (`scripts/verify_witnesses.py` under `pytest`).
     - Byte-for-byte immutability of already-verified prior `proofs/*.lean` modules on every new phase.
 - **Problem Statement (Zhi-Wei Sun, 2009 — OEIS A160324):** For polygonal numbers $p_k(x) = \frac{(k-2)x^2 - (k-4)x}{2}$ and $a(n) = \#\{(x, y, z) \in \mathbb{N}^3 : x^2 + p_5(y) + p_6(z) = n\}$:
-  - **Conjecture 1:** $a(n) > 0$ for all $n \ge 1$.
+  - **Conjecture 1:** $a(n) > 0$ for all $n \in \mathbb{N}$ (including $n = 0$, matching `FormalConjectures/OEIS/160324.lean` verbatim).
   - **Conjecture 2:** For every $m \ge 3$ and $n \in \mathbb{N}$, $n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i)$ has a solution in $\mathbb{N}^m$.
   - **Conjecture 3:** The sequence $a(n)$ hits every positive integer $k \ge 1$.
   - **Conjecture 4:** For every $m > 2$ and $n \in \mathbb{N}$, $n = p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3) + r$ has a solution with $x_1, x_2, x_3, r \in \mathbb{N}$ and $r \le m - 3$ (`Conjecture4At m n`).
@@ -96,7 +98,7 @@
 
 ---
 
-### Phase 3 (`v2.0`) — 6-Permutation Criterion, Cubic Breakthrough & Unbounded Families (2026-12-26)
+### Phase 3 (`v2.0`) — 6-Permutation Criterion, Cubic Bound & Unbounded Families (2026-12-26)
 - **Commits:** `3dbcc6a`, `233e2e9`
 - **Module:** `proofs/OeisA160324_SuperQuadratic.lean` (`1,115` lines) — **15 new theorems (`34` total)**
 - **Reconnaissance:** `colab_jobs/sieve_superquadratic.py` → `certificates/colab_superquadratic_recon.json` (`m ∈ [4..120]`, `Q ≤ 3m²`, `7,140` canonical triples, `0` violations, `1.693 s`). Measured exact thresholds for `Q_single_4perm(m)`, `Q_single_6perm(m)`, balanced union gaps, and skew-layer obstructions (e.g., `m = 4, Q = 33` and `m = 6, Q = 8`).
@@ -117,7 +119,7 @@
 - **Resolution:** Built a brand-new Ankeny Gram construction directly atop `GaussEureka.unimodular_three_represents_sq`, handling base case $M = 1$ explicitly via $2 = 1^2 + 1^2 + 0^2$:
   - **`sum_three_squares_of_two_mul_odd`**: $\forall M \text{ odd}, \exists s, t, u \in \mathbb{Z}, s^2 + t^2 + u^2 = 2M$.
   - This completed **2 of the 3** odd congruence classes of Legendre's Three-Square Theorem from scratch.
-- **Breakthrough Results:**
+- **Key Results:**
   1. **Unconditional positive asymptotic density for `m = 3` (Conjectures 1, 2, 4):** Applying integer Euler/Hurwitz similarity rotations ($R^\top R = d^2 I_3$) with pure-kernel `decide` Weyl-chamber covers (zero lookup tables):
      - `d = 49` (`0`-split Weyl cover): `2401k + 400` (`conjecture4_m3_pos_density_49`, `conjecture2_m3_pos_density_49`, `conjecture1_pos_density_49`).
      - `d = 35` (`2`-way Weyl split): `1225k + 204` (`conjecture4_m3_pos_density_35`, `conjecture2_m3_pos_density_35`, `conjecture1_pos_density_35`).
@@ -195,12 +197,12 @@ Because `main` (`78a880c`) was queued for Palomar `v5.0` review, all Phase 7 wor
   - Added `4tri`, `8tri`, and `16tri` Weyl-chamber dispatchers and certified 7 new moduli: `23 (16tri)`, `25 (8tri)`, `29 (8tri)`, `37 (4tri)`, `41 (4tri)`, `47 (2split)`, `59 (4tri)` (`1,047` matrices, `0` failures over `k ≤ 10,000`).
   - Combined with the 6 prior moduli (`31, 35, 43, 49, 53, 55`) into `L13` (`conjecture1_of_dvd_union_one_percent`, `conjecture5_m3_of_dvd_union_one_percent`).
   - Proved a **zero-recursion** integer Bonferroni lower bound (`conjecture1_bonf2_gt_one_percent`): **$\approx 1.01318\% > 1/100$**, completely avoiding `termination_by`!
-  - Extended `Conjecture 3` to **`conjecture3_le_100`** (`1 ≤ k ≤ 100`, `max_n = 14,696`) via chunked `aFast`.
+  - Extended `Conjecture 3` to **`conjecture3_le_100`** (`1 ≤ k ≤ 100`, `max_n = 14,696`) using the primitive `Nat.ble`/`Nat.beq` certified-root evaluator `checkAllCert` for `31 ≤ k ≤ 100` (building on `aFast` for `k ≤ 30`).
 
 #### Phase 7b — First `m > 3` Unconditional `r = 0` Positive Density: `m = 5, d = 299` (`4af96dc`)
 - **Module:** `proofs/OeisA160324_M5PositiveDensity.lean` (`815` lines) — **3 new theorems (`117` total)**
 - **Reconnaissance:** `colab_jobs/probe_m5_phase7b.py` → `certificates/colab_phase7b_m5_probe.json` (`4.01 s`). Tested `d ∈ {119, 161, 187, 209, 221, 247, 253, 299}` on the `m = 5` sphere `S² + T² + U² = 60n + 41`.
-- **Breakthrough:** `d = 299 = 13 × 23` achieved `100.0%` mod-60 coverage under `4tri` with `[97, 98, 97, 96]` = `388` matrices (`0` failures over `k ≤ 10,000`).
+- **Result:** `d = 299 = 13 × 23` achieved `100.0%` mod-60 coverage under `4tri` with `[97, 98, 97, 96]` = `388` matrices (`0` failures over `k ≤ 10,000`).
 - **Results:** **`conjecture5_m5_pos_density_299`** (`89401k + 61090`, density `1/299²`), plus 3-line corollaries `conjecture4_m5_pos_density_299` and `conjecture2_m5_pos_density_299`. Also closed the CI `-DwarningAsError=true` asymmetry across all `proofs/*.lean` libraries.
 
 #### Phase 7c — Regular Ellipsoid `2X² + 5Y² + 10Z²`, Dickson Regularity & `m = 4, D = 1309` (`5a54f8a`)
@@ -238,10 +240,10 @@ Because `main` (`78a880c`) was queued for Palomar `v5.0` review, all Phase 7 wor
   - `proofs/OeisA160324_SplitWalkW4_S1.lean`..`S4.lean` (`276, 276, 276, 275` lines = `1,103` lines)
   - `proofs/OeisA160324_SplitWalk5713.lean` (`1,093` lines)
 
-#### Research Breakthrough Sequence (How We Got From `0%` to `100%`)
-Every earlier `m = 3` positive-density theorem (`d = 49, 35, ..., 59`) required a **fixed square divisor** $d^2 \mid (6n + 1 - c)$, so it could **never** cover primes $6n + 1$. Phase 8 broke that barrier completely using an original **Split-Prime Same-Sphere Walk**:
+#### Research Sequence (How We Got From `0%` to `100%`)
+Every earlier `m = 3` positive-density theorem (`d = 49, 35, ..., 59`) required a **fixed square divisor** $d^2 \mid (6n + 1)$, so it could **never** cover primes $6n + 1$. Phase 8 removed that restriction using a **Split-Prime Same-Sphere Walk**:
 
-1. **Dead End #1 — Single-prime `R_p / p`:** `0/15`, `0/28`, `0/60` states reached `288/288` mod-12 coverage in the 2-wall cone.
+1. **Dead End #1 — Single-prime `R_p / p`:** `0/15`, `0/28`, `0/66` states reached `288/288` mod-12 coverage in the 2-wall cone.
 2. **Coupled `{5, 7}` + Left `R_3 / 3` (`6/35 = 17.14%` density):** Composing `R ∈ {I, A/5, B/7, BA/35}` (`9` sphere points × `48` `O_3(ℤ)` symmetries) plus `R_3 / 3` jumped coverage to **`391/420`** (`4tri`), `395/420` (`8tri`), and **`399/420`** (`16tri`, worst failing state missed only `6 / 7,776` mod-36 lifts!).
 3. **Black-Box Avalanche & Exact Tangent-Line Theorem:**
    - Rather than dropping down to `mod 25`/`49`/`108`, we proved a 4-line algebraic theorem (**`tangent_line_sound`**): for $A^\top A = p^2 I_3$ with $A \sigma \equiv 0 \pmod p$ ($\sigma \cdot \sigma \not\equiv 0$), $[A v_0 / p \bmod p]$ is constrained to an exact **`p`-element tangent line** $T_p(A, \sigma) \subset \Sigma_p$ (`5` of `15` for $p=5$; `7` of `28` for $p=7$; `13` of `91` for $p=13$).
@@ -287,6 +289,24 @@ Every earlier `m = 3` positive-density theorem (`d = 49, 35, ..., 59`) required 
 - `pytest -v scripts/verify_witnesses.py`: **`9 passed in 0.27s`** (including `test_phase8_split_walk_5713_certificate`).
 - Privacy scan: `0` local-path or private tracking-URL hits across all `13` new/modified tracked files.
 
+### Phase 8A / 8B Reconnaissance Diagnostics (2026-12-29) — Read-Only Go/Pivot Gates
+Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` with sanitized JSON certificates under `certificates/`:
+
+- **Phase 8A.1 (`colab_jobs/probe_phase8a_split_expand.py` → `certificates/phase8a_split_expand_recon.json`, `167.14 s`):**
+  - Verified exact projective state counts `p(p+1)/2` directly (`3→6, 5→15, 7→28, 11→66, 13→91, 17→153`).
+  - **Route A2 (`{13, 17}`, `13,923` states):** skipped due to CI budget — 500-state strided sampling projected `~53,687` slots / `36` shards / `~50.2 min` CI on `4tri` (and poor `W` rates on `0split`: `57.2%`, `2split`: `78.0%`).
+  - **Route A1 (`{5, 13}` `4tri` base, `1,365` states):** reached `W_4 = 1,270 / 1,365` → avalanche `1,351 / 1,365` (`14` stubborn states, `5,080` slots, `80.08%` pure mod-12), with `p = 7` closing `392/392` decoupled (`surv = 0`), `p = 11` leaving `18/924`, and `p = 17` leaving `8/2,142`.
+  - **Follow-up micro-probe on `B_14`:** multi-hop (`iter 1..10`) + full joint `(C₁, C₂, A₁, A₂, B₁, B₂, R₁, R₂)` Farkas + targeted `8tri`/`16tri` on `B_14` (`1,353/1,365`) still left `11/792` (`p = 11`) and `7/1,836` (`p = 17`) surviving triples. All `7` shared surviving triples sit directly on the `n = 11` (`M = 67`, `2M = 134`) sphere (e.g., `(7, 7, 6)`, `(-11, -2, -3)`, `(-11, -3, -2)`) where `(-134/p) = +1` for `p ∈ {5, 11, 13, 17}` while `(-134/7) = -1` kills them immediately — confirming a `mod 36` boundary gap around `n = 11`.
+- **Phase 8B.1 (`colab_jobs/probe_phase8b_m4_complete.py` → `certificates/colab_phase8b_m4_complete.json`, `21.99 s`) — Clean PIVOT:**
+  - Verified all `p + 1` primitive rank-1 `O(2, 5, 10; p)` Hecke operators and `p(p+1)/2` projective states for `p ∈ {3, 7, 11, 13, 17, 19, 23, 37, 41, 43}`, including universal `p = 3` (`4` ops, `6` states).
+  - Phantom census (`N ≤ 50,000`): `7` nonneg exceptions (`max = 186`), `31` interior-cone phantoms (`max = 452`). `p_8` CRT audit: `0` forbidden residues for `p = 3` and `(10/p) = +1` (`13, 37, 41, 43`), `1` forbidden residue for `(10/p) = -1` (`7, 11, 17, 19, 23`).
+  - **Root obstruction (`8`-vs-`48` symmetry deficit):** `O(2, 5, 10; 1)` has order `8` (diagonal sign flips only, vs. `48` for `m = 3`), and all `4` universal `p = 3` operators are 2D planar rotations (`R₃[0]` fixes `X`, `R₃[2]` fixes `Y`). Empirical failure rates follow Poisson decay: `{3, 13}` (`9` pts) `67.80%`, `{3, 7, 13}` (`27` pts) `38.00%`, `{3, 7, 11, 13}` (`81` pts) `7.33%`, reaching `0/300` only at `{3, 7, 11, 13, 17}` (`243` pts, `~25M` state tuples). `m = 4` Hecke-walk Lean work was formally pivoted/skipped.
+
+### Phase 8C (`v7.0`) — Archival Release, 16-Declaration Palomar Bundle & Stacked Mathlib4 PR Plan (2026-12-30)
+- **Branch:** `phase8-v7` (keeping `main` at `78a880c8` and `phase7-v6` at `eb67f29` untouched).
+- Upgraded `lakefile.toml` to `version = "7.0.0"`, `Challenge.lean` / `Solution.lean` / `comparator.json` / `formalization.yaml` to **`16` flagship declarations** (adding `conjecture1_split_5_7_13` and `conjecture1_infinitely_many_primes`), `.zenodo.json` / `CITATION.cff` to `7.0.0`, `README.md` / `WALKTHROUGH.md` / bilingual monograph PDF to `v7.0`, and authored `docs/MATHLIB4_STACKED_PR_PLAN.md` (6-PR stacked decomposition).
+- Zero edits to any of the `20` `proofs/*.lean` modules (`19,009` exact LF lines, `134` audited theorems).
+
 ---
 
 ## Complete Module & Certificate Inventory (`v7.0`)
@@ -320,7 +340,7 @@ Every earlier `m = 3` positive-density theorem (`d = 49, 35, ..., 59`) required 
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
 - `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines) — Complete Fermat–Cauchy Polygonal Number Theorem
 
-### JSON Verification Certificates (`certificates/*.json`, `13` files)
+### JSON Verification Certificates (`certificates/*.json`, `15` files)
 | Certificate | Bytes | Scope |
 | :--- | ---: | :--- |
 | `bounded_witnesses_smoke.json` | 36,874 | Bounded smoke witnesses |
@@ -336,6 +356,8 @@ Every earlier `m = 3` positive-density theorem (`d = 49, 35, ..., 59`) required 
 | `colab_phase7c_m4_probe.json` | 77,536 | Phase 7c `m=4, D=1309` `8tri` cover (`140` mats) |
 | `colab_phase8_mysteries.json` | 5,734 | Phase 7d 3-in-1 local obstruction & split-prime probe |
 | `phase8_split_walk_5713.json` | 377,652 | Phase 8 `{5,7,13}` `38,220/38,220` + `10k` primes (`0` fails) |
+| `phase8a_split_expand_recon.json` | 15,497 | Phase 8A.1 Route A1/A2/`{5,11,13}` split-prime recon |
+| `colab_phase8b_m4_complete.json` | 32,229 | Phase 8B.1 `O(2,5,10;p)` Hecke recon & `8`-vs-`48` pivot |
 
 ---
 
@@ -353,12 +375,12 @@ Every earlier `m = 3` positive-density theorem (`d = 49, 35, ..., 59`) required 
 
 ## Open Problems & Phase 9+ Roadmap
 
-1. **Unrestricted Conjecture 1 (`∀ n ≥ 1, 0 < a n`):** Currently proved on `36/455 ≈ 7.912%` of $\mathbb{N}$ (covering `12.5%` of all primes $6n+1$) via `{5, 7, 13}`, plus `> 1.013%` via `L13`. Immediate high-yield Phase 9 target: the phantom-free 2-prime pair **`{13, 17}`** (`48/221 ≈ 21.719%`, `25%` of all primes $6n+1$), or combining `{5, 7, 13}` with additional split-prime triples toward `50%+` density!
-2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **`m = 5`** (`∀ n : ℕ, Conjecture2At 5 n`); proved up to $\exp(\Omega(\sqrt{m}\log m))$ for general `m`. Next targets: complete `m = 3` and `m = 4` (for all `n : ℕ`) using the exact same Hensel-lift + polygonal buffer blueprint from `Conjecture2M5Complete.lean`!
+1. **Unrestricted Conjecture 1 (`∀ n ∈ ℕ, 0 < a n`):** Currently proved on `36/455 ≈ 7.912%` of $\mathbb{N}$ (covering `12.5%` of all primes $6n+1$) via `{5, 7, 13}`, plus `> 1.013%` via `L13`. Phase 8A.1 showed `{13, 17}` exceeds a practical CI budget (`~50.2 min`) and `{5, 13, 11/17}` hits a `mod 36` boundary gap around `n = 11` (`2M = 134`); a targeted `mod 108` (`R₃²`) patch on only those `11` / `7` triples could unlock `13,116/85,085 ≈ 15.415%` (`21.875%` of primes $6n+1$).
+2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **`m = 5`** (`∀ n : ℕ, Conjecture2At 5 n`) via **2-variable Hensel surjectivity** (`p_9 + p_{10}` mod `89401 = 13² × 23²`) + polygonal buffering; proved up to $\exp(\Omega(\sqrt{m}\log m))$ for general `m`. Next targets: complete `m = 4` (requiring **single-variable CRT split-shifting** via `p_8`, since only `4` summands exist — note Phase 8B.1 pivoted `O(2,5,10;p)` Hecke walks due to the `8`-vs-`48` symmetry deficit) and `m ≥ 6` (where **2-variable Hensel surjectivity** applies directly).
 3. **Conjecture 3 (all `k ≥ 1`):** Verified for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
-4. **Conjecture 4 & Conjecture 5 (general `m ≥ 3`):** Proved unconditionally with `r = 0` positive density for all three consecutive orders `m = 3, 4, 5`; extend `m = 4` / `m = 5` to split-prime same-sphere walks and push `m = 7` sphere bijection to positive density.
-5. **Documentation & Release Sync (`v7.0`):** Sync `README.md`, `WALKTHROUGH.md`, `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}`, `formalization.yaml`, and Palomar bundle once the active `v5.0` / `v6.0` Palomar review concludes.
-6. **Mathlib4 Upstream PRs:** Submit `artifacts/SumThreeSquares_MathlibPR.lean` (Legendre Three-Square Theorem) and `artifacts/CauchyPolygonal_MathlibPR.lean` (Fermat–Cauchy Polygonal Number Theorem) on dedicated Mathlib-style branches (with full AI-assistance disclosure and human-written reviewer replies per Mathlib policy).
+4. **Conjecture 4 & Conjecture 5 (general `m ≥ 3`):** Proved unconditionally with `r = 0` positive density for all three consecutive orders `m = 3, 4, 5`; extend `m = 5` to split-prime same-sphere walks and push `m = 7` sphere bijection to positive density.
+5. **Documentation & Release Sync (`v7.0`):** Completed in Phase 8C on `phase8-v7` (`16`-declaration Palomar bundle, `v7.0` monograph PDF, `docs/MATHLIB4_STACKED_PR_PLAN.md`).
+6. **Mathlib4 Upstream PRs:** Execute the 6-PR stacked plan in `docs/MATHLIB4_STACKED_PR_PLAN.md` (with `LLM-generated` label, full AI-assistance disclosure, and human-authored Zulip/PR replies).
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "title": "OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4 (v6.0)",
+  "title": "OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4 (v7.0)",
   "upload_type": "software",
   "license": "Apache-2.0",
   "creators": [
@@ -8,7 +8,7 @@
       "orcid": "0009-0004-6461-3938"
     }
   ],
-  "description": "Lean 4.36.0 formalization (14 proof modules, 14,916 exact LF lines, 129 audited theorems, zero sorry, zero native_decide, standard Lean axioms only) containing from-scratch formalizations of Gauss's Eureka theorem, Legendre's complete three-square theorem, Cauchy's polygonal number theorem for all k >= 3, and Dickson's regular ternary quadratic form 2X^2 + 5Y^2 + 10Z^2 (for M % 8 = 7 and M % 5 = 2), together with unconditional partial results for Zhi-Wei Sun's OEIS A160324 Conjectures 1–5 matching google-deepmind/formal-conjectures verbatim. Results include a complete proof of Conjecture 2 at m = 5 for all n : N, a 13-modulus union for Conjecture 1 with a kernel-proved 2-term Bonferroni lower bound exceeding 1.013%, unconditional zero-remainder (r = 0) positive-density arithmetic progressions for Conjecture 5 at m = 4 (density 1/1309^2) and m = 5 (density 1/299^2), Conjecture 4 for all m > 2 and n <= m*(m + 3), Conjecture 2 in the cubic (n <= m^3, m >= 14) and degree-doubling tower regimes, Conjecture 3 for 1 <= k <= 100 plus unboundedness of a(n), and an infinite Pell orthogonal sphere identity. Unrestricted OEIS A160324 Conjectures 1, 2 (general m), 3, 4, and 5 remain open.",
+  "description": "Lean 4.36.0 formalization (20 proof modules, 19,009 exact LF lines, 134 audited theorems, zero sorry, zero native_decide, standard Lean axioms only) containing from-scratch formalizations of Gauss's Eureka theorem, Legendre's complete three-square theorem, Cauchy's polygonal number theorem for all k >= 3, and Dickson's regular ternary quadratic form 2X^2 + 5Y^2 + 10Z^2 (for M % 8 = 7 and M % 5 = 2), together with unconditional partial results for Zhi-Wei Sun's OEIS A160324 Conjectures 1–5 matching google-deepmind/formal-conjectures verbatim. Results include the {5, 7, 13} split-prime same-sphere walk for Conjecture 1 (36/455 ≈ 7.912% of N, 12.5% of primes 6n + 1) plus infinitely many primes 6n + 1 via Dirichlet's theorem (r0 = 73 mod 2730), a complete proof of Conjecture 2 at m = 5 for all n : N, a 13-modulus square-divisor union for Conjecture 1 with a kernel-proved 2-term Bonferroni lower bound exceeding 1.013%, unconditional zero-remainder (r = 0) positive-density arithmetic progressions for Conjecture 5 at m = 4 (density 1/1309^2) and m = 5 (density 1/299^2), Conjecture 4 for all m > 2 and n <= m*(m + 3), Conjecture 2 in the cubic (n <= m^3, m >= 14) and degree-doubling tower regimes, Conjecture 3 for 1 <= k <= 100 plus unboundedness of a(n), and an infinite Pell orthogonal sphere identity. Unrestricted OEIS A160324 Conjectures 1, 2 (general m), 3, 4, and 5 remain open.",
   "keywords": [
     "Lean 4",
     "Mathlib4",
@@ -17,6 +17,7 @@
     "OEIS A160324",
     "Legendre Three-Square Theorem",
     "Cauchy Polygonal Number Theorem",
-    "Dickson Regular Ternary Quadratic Forms"
+    "Dickson Regular Ternary Quadratic Forms",
+    "Split-Prime Same-Sphere Walk"
   ]
 }

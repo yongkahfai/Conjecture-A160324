@@ -2,15 +2,16 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Rat.Defs
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity — Palomar Challenge Surface (`v6.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity — Palomar Challenge Surface (`v7.0`)
 
 DISCLAIMER: The `sorry` stubs in this file are intentional statement-only
-interfaces for Palomar's `lake comparator` verification. All 14 proof modules
-under `proofs/` (14,916 lines total, 129 audited theorems) and `Solution.lean`
+interfaces for Palomar's `lake comparator` verification. All 20 proof modules
+under `proofs/` (19,009 lines total, 134 audited theorems) and `Solution.lean`
 are 100% `sorry`-free and `native_decide`-free, depending only on the standard
 Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -22,8 +23,11 @@ Unrestricted OEIS A160324 Conjectures 1, 2 (general `m`), 3, 4, and 5 remain
 open. The declarations below formalize Gauss's Eureka theorem, Legendre's
 three-square theorem, Cauchy's polygonal number theorem (`k ≥ 3`), Dickson's
 regular ternary form `2X² + 5Y² + 10Z²`, the complete `m = 5` case of
-Conjecture 2 for all `n : ℕ`, and unconditional partial, positive-density,
-polynomial, super-polynomial, and unbounded results for Conjectures 1–5.
+Conjecture 2 for all `n : ℕ`, the `{5, 7, 13}` split-prime same-sphere walk
+for Conjecture 1 (`36 / 455 ≈ 7.912%` of `ℕ`, `12.5%` of primes `6n + 1`)
+plus infinitely many primes `6n + 1` with `0 < a n`, and unconditional
+partial, positive-density, polynomial, super-polynomial, and unbounded results
+for Conjectures 1–5.
 -/
 
 @[expose] public section
@@ -176,6 +180,22 @@ theorem conjecture3_le_100 (k : ℕ) (hk1 : 1 ≤ k) (hk100 : k ≤ 100) :
 
 /-- Unconditional unboundedness of `a`: for every `M`, there exists `n` with `M ≤ a n`. -/
 theorem conjecture3_a_unbounded (M : ℕ) : ∃ n : ℕ, M ≤ a n := by
+  sorry
+
+/-- Split-prime same-sphere walk theorem for Sun's Conjecture 1 (`{5, 7, 13}`,
+`36 / 455 ≈ 7.912%` of `ℕ`, covering `12.5%` of all primes `6n + 1`). -/
+theorem conjecture1_split_5_7_13 (n : ℕ)
+    (h5 : (6 * n + 1) % 5 = 2 ∨ (6 * n + 1) % 5 = 3)
+    (h7 : (6 * n + 1) % 7 = 3 ∨ (6 * n + 1) % 7 = 5 ∨ (6 * n + 1) % 7 = 6)
+    (h13 : (6 * n + 1) % 13 = 2 ∨ (6 * n + 1) % 13 = 5 ∨ (6 * n + 1) % 13 = 6 ∨
+           (6 * n + 1) % 13 = 7 ∨ (6 * n + 1) % 13 = 8 ∨ (6 * n + 1) % 13 = 11) :
+    0 < a n := by
+  sorry
+
+/-- Via Dirichlet's theorem (`r₀ = 73 mod 2730`), infinitely many primes `6n + 1`
+satisfy Sun's Conjecture 1 (`0 < a n`) with zero square-divisor hypothesis. -/
+theorem conjecture1_infinitely_many_primes (N : ℕ) :
+    ∃ n : ℕ, N ≤ n ∧ Nat.Prime (6 * n + 1) ∧ 0 < a n := by
   sorry
 
 end OeisA160324

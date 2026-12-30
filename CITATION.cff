@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it using the metadata below."
 title: "OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, and Dickson Regularity in Lean 4"
-version: "6.0.0"
-date-released: "2026-12-29"
+version: "7.0.0"
+date-released: "2026-12-30"
 license: "Apache-2.0"
 doi: "10.5281/zenodo.25709354"
 repository-code: "https://github.com/yongkahfai/Conjecture-A160324"
