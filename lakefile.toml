@@ -133,6 +133,12 @@ roots = ["OeisA160324_SplitWalk5713"]
 moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
+name = "OeisA160324_Conjecture2AllLargeM"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2AllLargeM"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 

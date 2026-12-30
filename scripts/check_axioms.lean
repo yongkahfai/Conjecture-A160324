@@ -20,9 +20,10 @@ public import OeisA160324_SplitWalkW4_S2
 public import OeisA160324_SplitWalkW4_S3
 public import OeisA160324_SplitWalkW4_S4
 public import OeisA160324_SplitWalk5713
+public import OeisA160324_Conjecture2AllLargeM
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–8, All 20 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–9A, All 21 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -173,3 +174,9 @@ public import OeisA160324_SplitWalk5713
 #print axioms OeisA160324.conjecture5_m3_split_5_7_13
 #print axioms OeisA160324.conjecture1_split_5_7_13
 #print axioms OeisA160324.conjecture1_infinitely_many_primes
+
+#print axioms OeisA160324.symmetric_pairing_pair
+#print axioms OeisA160324.conjecture2_large_ge_13
+#print axioms OeisA160324.conjecture2_all_m_ge_20
+#print axioms OeisA160324.conjecture2_all_m_ge_8
+#print axioms OeisA160324.conjecture2_m5_and_all_ge_8

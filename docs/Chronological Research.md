@@ -308,11 +308,26 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 - In alignment with Mathlib4's mid-2026 `#use-of-ai` standalone-repository guidance, extracted and published the deduplicated, real-free classical theorems as the standalone Reservoir-ready Lake package **`ClassicalNumberTheory` (`v0.1.0`)**: <https://github.com/yongkahfai/lean-classical-number-theory> (`3,131` LF lines across 6 modules, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Zenodo DOI: <https://doi.org/10.5281/zenodo.25778092>).
 - Zero edits to any of the `20` `proofs/*.lean` modules (`19,009` exact LF lines, `134` audited theorems).
 
+### Phase 9A (`v8.0-wip`) — Conjecture 2 for All `m ≥ 8` and All `n : ℕ` (2026-12-30)
+- **Branch:** `phase9-v8` (local commit off `phase8-v7` `a8442ea`; `main`, `phase7-v6`, and `phase8-v7` untouched, no `git push`).
+- **New Module:** `proofs/OeisA160324_Conjecture2AllLargeM.lean` (`1,406` exact LF lines, `85,769` bytes, `module\n`, UTF-8 no BOM, LF-only) — **`5` new audited theorems (`139` total across `21` modules, `20,415` exact LF lines)**.
+- **Proof Architecture (Symmetric Outside-In Pairing + Nathanson Lemma + Polygonal Buffer Engine):**
+  - `symmetric_pairing_pair`: exact index-cancelling identity $p_{m+1+i}(x) + p_{2m-i}(x) = (3m-3)T(x) + 2x$ reducing four outer pairs to a single `CauchyPolygonal.nathanson_cauchy_lemma` call.
+  - `conjecture2_large_ge_13`: uniform linear threshold proving `Conjecture2At m n` for all `m ≥ 13` and `n ≥ 650 * (3m - 3)` using `b4, b5 ∈ {false, true}`, `j ≤ 4`, and `r ≤ m - 10`.
+  - `conjecture2_all_m_ge_20`: certificate-free closure for all `m ≥ 20` and all `n : ℕ`, stitching `conjecture2_quadratic` (`n ≤ 3m`), 2-step `conjecture2_buffer_extend` (`X₁ = m - 9`, `X₂ = ⌊(m² - 18m + 88)/2⌋`) for `20 ≤ m ≤ 39`, `conjecture2_quintic` for `m ≥ 40`, and `conjecture2_large_ge_13`.
+  - `m ∈ {8, 9, 10, 11, 12}` compact residue-table large-`n` engine + tiny `[2m, U₀]` prefix bases (`wits_m8` chunked into 4×63-item blocks `wits_m8_c0..c3` to stay inside default `maxRecDepth`) extended via `conjecture2_buffer_extend`, and `m ∈ {13..19}` tiny prefix bases reaching `n ≥ 650 * (3m - 3)`.
+  - **`conjecture2_all_m_ge_8`** ($\forall m, n : \mathbb{N},\; 8 \le m \to \text{Conjecture2At } m\; n$) and **`conjecture2_m5_and_all_ge_8`** ($\forall m, n : \mathbb{N},\; (m = 5 \lor 8 \le m) \to \text{Conjecture2At } m\; n$), reducing unrestricted Conjecture 2 (`∀ m > 2, ∀ n : ℕ`) to the four small orders `m ∈ {3, 4, 6, 7}`.
+- **Phase 9B.1 Read-Only Probe Summary (`m = 6, 7`, zero `.lean` edits):**
+  - Identified shared regular-ellipsoid sub-triple **`(8, 10, 11)` → `X² + 2Y² + 3Z² = 144n + 227`** (`det = 6`, class number `1`, zero local obstructions, `118` exceptions ≤ `10,000`, max `5,545`) leaving `(7, 9, 12)` for `m = 6` and `(9, 12, 13, 14)` for `m = 7`.
+  - Smaller single-order candidates: `m = 7` `(8, 10, 14)` → `X² + 2Y² + 3Z² = 48n + 93` (`179` exc ≤ 10k, max `8,879`); `m = 6` `(7, 10, 12)` → `X² + 2Y² + 5Z² = 80n + 127` (`128` exc ≤ 10k, max `7,461`), `(7, 10, 11)` → `2X² + 5Y² + 10Z²` (reusing `DicksonRegular2510`, `70` exc ≤ 10k, max `6,534`); shared `(8, 9, 10)` (reusing `m7_orthogonal_sphere_int`, `75` exc ≤ 10k, max `3,828`).
+  - Verified 2-variable smooth Hensel primes `< 45` for remaining pairs (e.g., `(11, 12)`: `[7, 11, 13, 19, 23, 37, 41]`; `(13, 14)`: `[7, 17, 19, 23, 29, 37, 41, 43]`; `(11, 14)`: `[7, 13, 19, 31, 37, 43]`).
+- **Build Pitfalls Resolved:** Chunked `wits_m8` (`249` entries) into `63`-entry blocks to avoid `maxRecDepth`; copied `private` helpers `winFree_to_c2` / `winFree_of_slack` locally; used `linarith only` / `nlinarith only` and avoided `push_cast` over truncating `ℕ` division (`s ^ 2 / 6`); tightened `conjecture2_large_ge_13` quadratic algebra (`s^2 - 54s - 255 ≥ 2s` for `s ≥ 62`).
+
 ---
 
-## Complete Module & Certificate Inventory (`v7.0`)
+## Complete Module & Certificate Inventory (`v8.0-wip` on `phase9-v8`)
 
-### Proof Modules (`proofs/*.lean`, `20` files, `19,009` lines)
+### Proof Modules (`proofs/*.lean`, `21` files, `20,415` lines)
 | Module | Lines | Phase | Audited Theorems (Cumulative) |
 | :--- | ---: | :---: | :---: |
 | `proofs/GaussEureka.lean` | 1,010 | 1 | 2 |
@@ -334,8 +349,9 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `proofs/OeisA160324_SplitWalkW4_S2.lean` | 276 | 8 | *(via `SplitWalk5713`)* |
 | `proofs/OeisA160324_SplitWalkW4_S3.lean` | 276 | 8 | *(via `SplitWalk5713`)* |
 | `proofs/OeisA160324_SplitWalkW4_S4.lean` | 275 | 8 | *(via `SplitWalk5713`)* |
-| `proofs/OeisA160324_SplitWalk5713.lean` | 1,093 | 8 | 3 (**134**) |
-| **Total (`20` modules)** | **19,009** | **1–8** | **134** |
+| `proofs/OeisA160324_SplitWalk5713.lean` | 1,093 | 8 | 3 (134) |
+| `proofs/OeisA160324_Conjecture2AllLargeM.lean` | 1,406 | 9A | 5 (**139**) |
+| **Total (`21` modules)** | **20,415** | **1–9A** | **139** |
 
 ### Archived Standalone Classical Snapshots (`artifacts/*.lean`)
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
@@ -378,7 +394,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 ## Open Problems & Phase 9+ Roadmap
 
 1. **Unrestricted Conjecture 1 (`∀ n ∈ ℕ, 0 < a n`):** Currently proved on `36/455 ≈ 7.912%` of $\mathbb{N}$ (covering `12.5%` of all primes $6n+1$) via `{5, 7, 13}`, plus `> 1.013%` via `L13`. Phase 8A.1 showed `{13, 17}` exceeds a practical CI budget (`~50.2 min`) and `{5, 13, 11/17}` hits a `mod 36` boundary gap around `n = 11` (`2M = 134`); a targeted `mod 108` (`R₃²`) patch on only those `11` / `7` triples could unlock `13,116/85,085 ≈ 15.415%` (`21.875%` of primes $6n+1$).
-2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **`m = 5`** (`∀ n : ℕ, Conjecture2At 5 n`) via **2-variable Hensel surjectivity** (`p_9 + p_{10}` mod `89401 = 13² × 23²`) + polygonal buffering; proved up to $\exp(\Omega(\sqrt{m}\log m))$ for general `m`. Next targets: complete `m = 4` (requiring **single-variable CRT split-shifting** via `p_8`, since only `4` summands exist — note Phase 8B.1 pivoted `O(2,5,10;p)` Hecke walks due to the `8`-vs-`48` symmetry deficit) and `m ≥ 6` (where **2-variable Hensel surjectivity** applies directly).
+2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **`m = 5` and ALL `m ≥ 8`** (`conjecture2_m5_and_all_ge_8`, zero exceptions across all `n : ℕ`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 to just the four small orders **`m ∈ {3, 4, 6, 7}`**. Next targets: `m = 6, 7` (via shared regular-ellipsoid `(8, 10, 11) → X² + 2Y² + 3Z² = 144n + 227` or `m = 7` `(8, 10, 14)` / `m = 6` `(7, 10, 12)` + verified 2-variable smooth Hensel primes) and `m = 3, 4`.
 3. **Conjecture 3 (all `k ≥ 1`):** Verified for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
 4. **Conjecture 4 & Conjecture 5 (general `m ≥ 3`):** Proved unconditionally with `r = 0` positive density for all three consecutive orders `m = 3, 4, 5`; extend `m = 5` to split-prime same-sphere walks and push `m = 7` sphere bijection to positive density.
 5. **Documentation & Release Sync (`v7.0`):** Completed in Phase 8C on `phase8-v7` (`16`-declaration Palomar bundle, `v7.0` monograph PDF, `docs/MATHLIB4_STACKED_PR_PLAN.md`).

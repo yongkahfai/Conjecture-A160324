@@ -2,7 +2,7 @@ name: Lean 4 Proof Suite & Certificate CI
 
 on:
   push:
-    branches: [main, phase5-v4, phase6-v5, phase7-v6, phase8-v7]
+    branches: [main, phase5-v4, phase6-v5, phase7-v6, phase8-v7, phase9-v8]
   pull_request:
     branches: [main]
 
@@ -49,6 +49,7 @@ jobs:
               "proofs/OeisA160324_SplitWalkW4_S3.lean",
               "proofs/OeisA160324_SplitWalkW4_S4.lean",
               "proofs/OeisA160324_SplitWalk5713.lean",
+              "proofs/OeisA160324_Conjecture2AllLargeM.lean",
               "artifacts/SumThreeSquares_MathlibPR.lean",
               "artifacts/CauchyPolygonal_MathlibPR.lean",
           ]
@@ -113,6 +114,7 @@ jobs:
           OeisA160324_SplitWalkW4_S3
           OeisA160324_SplitWalkW4_S4
           OeisA160324_SplitWalk5713
+          OeisA160324_Conjecture2AllLargeM
           Challenge
           Solution
 
@@ -121,7 +123,7 @@ jobs:
           lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
           lake env lean -DwarningAsError=true artifacts/CauchyPolygonal_MathlibPR.lean
 
-      - name: Strict warning-as-error compile on all 20 proof modules
+      - name: Strict warning-as-error compile on all 21 proof modules
         run: |
           lake env lean -DwarningAsError=true proofs/GaussEureka.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_Target1.lean
@@ -143,6 +145,7 @@ jobs:
           lake env lean -DwarningAsError=true proofs/OeisA160324_SplitWalkW4_S3.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_SplitWalkW4_S4.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_SplitWalk5713.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_Conjecture2AllLargeM.lean
 
       - name: Run #print axioms audit
         run: |
