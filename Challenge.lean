@@ -7,11 +7,11 @@ public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Rat.Defs
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Challenge Surface (`v8.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Challenge Surface (`v9.0`)
 
 DISCLAIMER: The `sorry` stubs in this file are intentional statement-only
-interfaces for Palomar's `lake comparator` verification. All 23 proof modules
-under `proofs/` (23,398 lines total, 146 audited theorems) and `Solution.lean`
+interfaces for Palomar's `lake comparator` verification. All 29 proof modules
+under `proofs/` (26,777 lines total, 152 audited theorems) and `Solution.lean`
 are 100% `sorry`-free and `native_decide`-free, depending only on the standard
 Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -19,12 +19,12 @@ Definitions `polygonalNumber`, `pentagonal`, `hexagonal`, and `a` match
 `google-deepmind/formal-conjectures` (`FormalConjectures/OEIS/160324.lean`,
 commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`) verbatim.
 
-Unrestricted OEIS A160324 Conjectures 1, 2 (orders `m ∈ {3, 4}`), 3, 4, and 5
-remain open. The 15 declarations below formalize Gauss's Eureka theorem,
+Unrestricted OEIS A160324 Conjectures 1, 2 (order `m = 3`), 3, 4, and 5
+remain open. The 16 declarations below formalize Gauss's Eureka theorem,
 Legendre's three-square theorem, Cauchy's polygonal number theorem (`k ≥ 3`),
 Dickson's regular ternary form `2X² + 5Y² + 10Z²`, the regular ternary form
-`X² + 2Y² + 3Z²` (`M % 24 = 11`), Conjecture 2 for ALL `m ≥ 5` and ALL `n : ℕ`
-(reducing Conjecture 2 to just `m ∈ {3, 4}`), the `{5, 7, 13}` split-prime
+`X² + 2Y² + 3Z²` (`M % 24 = 11`), Conjecture 2 for ALL `m ≥ 4` and ALL `n : ℕ`,
+the formal equivalence `conjecture2 ↔ conjecture1`, the `{5, 7, 13}` split-prime
 same-sphere walk for Conjecture 1 (`36 / 455 ≈ 7.912%` of `ℕ`, `12.5%` of
 primes `6n + 1`) plus infinitely many primes `6n + 1` with `0 < a n`, and
 unconditional partial, positive-density, polynomial, and unbounded results for
@@ -139,9 +139,16 @@ end CauchyPolygonal
 
 namespace OeisA160324
 
-/-- Complete resolution of Sun's Conjecture 2 for ALL `m ≥ 5` and ALL `n : ℕ`,
-reducing unrestricted Conjecture 2 (`∀ m > 2, ∀ n : ℕ`) to just `m ∈ {3, 4}`. -/
-theorem conjecture2_all_m_ge_5 (m n : ℕ) (hm : 5 ≤ m) : Conjecture2At m n := by
+/-- Complete resolution of Sun's Conjecture 2 for ALL `m ≥ 4` and ALL `n : ℕ`,
+uniting `conjecture2_m4_all_nat` with `conjecture2_all_m_ge_5`. -/
+theorem conjecture2_all_m_ge_4 (m n : ℕ) (hm : 4 ≤ m) : Conjecture2At m n := by
+  sorry
+
+/-- Formal equivalence between unrestricted Conjecture 2 and Conjecture 1:
+since every order `m ≥ 4` is unconditionally resolved for all `n : ℕ`,
+Sun's Conjecture 2 holds in full if and only if Conjecture 1 holds for all `n : ℕ`. -/
+theorem conjecture2_iff_conjecture1 :
+    (∀ m > 2, ∀ n : ℕ, Conjecture2At m n) ↔ (∀ n : ℕ, 0 < a n) := by
   sorry
 
 /-- Unified 13-modulus positive-density union for Sun's Conjecture 1 (`L13`). -/

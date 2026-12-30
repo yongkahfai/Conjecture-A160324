@@ -14,7 +14,7 @@
 
 ---
 
-## Live Project Dashboard (`v9.0-wip`, Branch `phase10-v9`)
+## Live Project Dashboard (`v9.0`, Branch `phase10-v9`)
 
 | Metric | Value |
 | :--- | :--- |
@@ -24,8 +24,8 @@
 | JSON verification certificates (`certificates/*.json`) | **`17`** |
 | Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`14`** (`10,094` exact LF lines) |
 | Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`11 passed`** |
-| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`15`** (`v8.0` bundle on `phase9-v8`; `v9.0` packaging pending) |
-| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`05e5c35`, `v8.0` pushed), `phase10-v9` (`v9.0-wip` local) |
+| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`16`** (`mismatches = 0` on `phase10-v9`) |
+| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`05e5c35`, `v8.0`), `phase10-v9` (`v9.0` pushed) |
 
 ---
 
@@ -52,7 +52,8 @@
 | **9A** | `v8.0-wip` | 2026-12-30 | `c793b7f` | `Conjecture2AllLargeM` (`1,406`) | 21 | 20,415 | 139 | Symmetric pairing + Nathanson: Conjecture 2 for all `m ≥ 8`, all `n : ℕ` |
 | **9B** | `v8.0` | 2026-12-30 | `8c6964a` | `RegularForm123` (`1,203`), `Conjecture2M6M7Complete` (`1,780`) | **23** | **23,398** | **146** | Regular `X²+2Y²+3Z²` + `D=11,951` `4tri` cover: Conjecture 2 for **all `m ≥ 5`, all `n : ℕ`** |
 | **9C** | `v8.0` | 2026-12-30 | `05e5c35` | — | 23 | 23,398 | 146 | Archival `v8.0` release, 15-decl Palomar bundle, bilingual monograph PDF, pushed `phase9-v8` |
-| **10** | `v9.0-wip` | 2026-12-30 | `phase10-v9` (local) | `RegularForm123_ThreeMulOdd` (`332`), `Conjecture2M4Base_S1..S4` (`2,180`), `Conjecture2M4Complete` (`867`) | **29** | **26,777** | **152** | Conjecture 2 complete for **all `m ≥ 4`, all `n : ℕ`** + **`conjecture2 ↔ conjecture1`** |
+| **10** | `v9.0` | 2026-12-30 | `8421b57` | `RegularForm123_ThreeMulOdd` (`332`), `Conjecture2M4Base_S1..S4` (`2,180`), `Conjecture2M4Complete` (`867`) | **29** | **26,777** | **152** | Conjecture 2 complete for **all `m ≥ 4`, all `n : ℕ`** + **`conjecture2 ↔ conjecture1`** |
+| **10B** | `v9.0` | 2026-12-30 | `phase10-v9` | — | **29** | **26,777** | **152** | Archival `v9.0` release, 16-decl Palomar bundle, bilingual monograph PDF, pushed `phase10-v9` |
 
 ---
 
@@ -384,9 +385,15 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
   - `pytest -v scripts/verify_witnesses.py`: **`11 passed in 0.20s`**.
   - Headers & privacy: all `35` tracked `.lean` files verified `module\n` in git index (no BOM, `≤ 10,000` lines; `6` new files LF-only on disk), `PRIVACY_HITS=0`.
 
+### Phase 10B (`v9.0`) — Final Archival Release & 16-Declaration Palomar Bundle (2026-12-30)
+- **Branch:** `phase10-v9` (keeping `main` at `78a880c8`, `phase7-v6` at `eb67f29`, `phase8-v7` at `a8442ea`, `phase9-v8` at `05e5c35`, and all `29` `proofs/*.lean` files untouched).
+- Upgraded `lakefile.toml` to `version = "9.0.0"`, `Solution.lean` (importing all `29` proof modules), and `Challenge.lean` / `comparator.json` / `formalization.yaml` to **`16` non-redundant flagship declarations** (replacing `conjecture2_all_m_ge_5` with `conjecture2_all_m_ge_4` and adding `conjecture2_iff_conjecture1`).
+- Synced `.zenodo.json`, `CITATION.cff` (`9.0.0`), `README.md`, `WALKTHROUGH.md`, and the bilingual monograph (`docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}`, adding Section 12 for Phase 10 and expanding Table 2 to all `152` audited theorems), compiled via `colab-mcp` XeLaTeX (`OVERFULL_COUNT=0`, `UNDEFINED_WARNINGS=0`).
+- Verified all 6 local gates (`git diff 8421b57 -- proofs/` empty, `compare_transitive.lean` `mismatches=0`, `check-jsonschema v0.4`, `verify_lean.ps1 -ChangedOnly`, `pytest: 11 passed`, `PRIVACY_HITS=0`, `HYPE_HITS=[]`) and pushed ONLY `phase10-v9` to `origin`.
+
 ---
 
-## Complete Module & Certificate Inventory (`v9.0-wip` on `phase10-v9`)
+## Complete Module & Certificate Inventory (`v9.0` on `phase10-v9`)
 
 ### Proof Modules (`proofs/*.lean`, `29` files, `26,777` lines)
 | Module | Lines | Phase | Audited Theorems (Cumulative) |
