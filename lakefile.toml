@@ -151,6 +151,42 @@ roots = ["OeisA160324_Conjecture2M6M7Complete"]
 moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
+name = "RegularForm123_ThreeMulOdd"
+srcDir = "proofs"
+roots = ["RegularForm123_ThreeMulOdd"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_Conjecture2M4Base_S1"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2M4Base_S1"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_Conjecture2M4Base_S2"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2M4Base_S2"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_Conjecture2M4Base_S3"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2M4Base_S3"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_Conjecture2M4Base_S4"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2M4Base_S4"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_Conjecture2M4Complete"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2M4Complete"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 

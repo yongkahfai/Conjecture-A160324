@@ -23,9 +23,15 @@ public import OeisA160324_SplitWalk5713
 public import OeisA160324_Conjecture2AllLargeM
 public import RegularForm123
 public import OeisA160324_Conjecture2M6M7Complete
+public import RegularForm123_ThreeMulOdd
+public import OeisA160324_Conjecture2M4Base_S1
+public import OeisA160324_Conjecture2M4Base_S2
+public import OeisA160324_Conjecture2M4Base_S3
+public import OeisA160324_Conjecture2M4Base_S4
+public import OeisA160324_Conjecture2M4Complete
 
 /-!
-# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–9B, All 23 Modules)
+# Axiom Audit for OEIS A160324 Proof Suite (Phases 1–10, All 29 Modules)
 -/
 
 #print axioms GaussEureka.sum_three_squares_of_mod_eight_eq_three
@@ -191,3 +197,10 @@ public import OeisA160324_Conjecture2M6M7Complete
 #print axioms OeisA160324.conjecture2_m6_all_nat
 #print axioms OeisA160324.conjecture2_m7_all_nat
 #print axioms OeisA160324.conjecture2_all_m_ge_5
+
+#print axioms RegularForm123.regular_1_2_3_of_three_mul_odd
+#print axioms OeisA160324.subtriple_5_6_8_pos_density_125
+#print axioms OeisA160324.poly7_surj_mod_15625
+#print axioms OeisA160324.conjecture2_m4_all_nat
+#print axioms OeisA160324.conjecture2_all_m_ge_4
+#print axioms OeisA160324.conjecture2_iff_conjecture1

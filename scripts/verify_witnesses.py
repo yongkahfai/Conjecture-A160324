@@ -505,4 +505,59 @@ def test_phase9b_m67_recon_schema() -> None:
         assert len(covered) == 288
 
 
+def test_phase10_m4_c2_recon_schema() -> None:
+    cert = CERT_DIR / "phase10_m4_c2_recon.json"
+    assert cert.exists(), f"Missing {cert}"
+    data = json.loads(cert.read_text(encoding="utf-8"))
+    assert data["subtriple"] == [5, 6, 8] and data["free_var"] == 7
+    assert data["d"] == 125 and data["d_sq"] == 15625 and data["c0"] == 7812
+    assert data["threshold_n"] == 610257816
+    assert data["split"] == "16tri" and data["num_cones"] == 16
+    assert data["eff_classes"] == 96
+    assert data["per_cone_counts"] == [8] * 16 and data["total_matrices"] == 128
+    assert data["real_seed_check"] == {"checked": 5001, "failures": 0}
+    assert data["ankeny_3m0_check"] == {"checked": 499, "failures": 0}
+    assert data["poly7_bijection"] == {"5^2": True, "5^4": True, "5^6": True}
+    wb = data["witness_bounds"]
+    assert wb["lo"] == 1118 and wb["hi"] == 79239 and wb["count"] == 78122
+    assert wb["max_x"] < 256 and wb["max_y"] < 256 and wb["max_w"] < 32
+    assert wb["small_exceptions"] == [4, 25, 82, 95, 130, 164, 206, 1117]
+
+    classes_eff = [
+        (u, w, v)
+        for u in range(12)
+        for w in range(3)
+        for v in range(12)
+        if (u * u + 2 * w * w + 3 * v * v) % 6 == 3 and (u % 3 != 0 or w % 3 != 0)
+    ]
+    assert len(classes_eff) == 96
+
+    cones = data["cones"]
+    assert len(cones) == 16
+    for cone in cones:
+        rays = cone["rays"]
+        mats = cone["matrices"]
+        assert len(rays) == 3 and len(mats) == 8
+        covered = set()
+        for entry in mats:
+            R = entry["R"]
+            sy = entry["sign_y"]
+            assert sy in (1, -1)
+            assert _check_mat_quad(R, (1, 2, 3), 125)
+            assert R[0][1] % 2 == 0 and R[2][1] % 2 == 0
+            for u, w, v in rays:
+                up = R[0][0] * u + R[0][1] * w + R[0][2] * v
+                wp = R[1][0] * u + R[1][1] * w + R[1][2] * v
+                vp = R[2][0] * u + R[2][1] * w + R[2][2] * v
+                assert up + 3 * vp >= 0 and sy * (up - vp) >= 0 and wp >= 0
+            for i, (u, w, v) in enumerate(classes_eff):
+                up = R[0][0] * u + R[0][1] * w + R[0][2] * v
+                wp = R[1][0] * u + R[1][1] * w + R[1][2] * v
+                vp = R[2][0] * u + R[2][1] * w + R[2][2] * v
+                if (up + 3 * vp + 1) % 6 == 0 and (sy * (up - vp) + 1) % 4 == 0 and (wp + 1) % 3 == 0:
+                    covered.add(i)
+        assert len(covered) == 96
+
+
+
 

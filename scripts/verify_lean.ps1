@@ -1,4 +1,4 @@
-﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-9B, 23 modules):
+﻿# Strict Lean 4 verification for OEIS A160324 proof suite (Phases 1-10, 29 modules):
 #   - proofs/GaussEureka.lean
 #   - proofs/OeisA160324_Target1.lean
 #   - proofs/OeisA160324_Quadratic.lean
@@ -22,17 +22,23 @@
 #   - proofs/OeisA160324_Conjecture2AllLargeM.lean
 #   - proofs/RegularForm123.lean
 #   - proofs/OeisA160324_Conjecture2M6M7Complete.lean
+#   - proofs/RegularForm123_ThreeMulOdd.lean
+#   - proofs/OeisA160324_Conjecture2M4Base_S1.lean
+#   - proofs/OeisA160324_Conjecture2M4Base_S2.lean
+#   - proofs/OeisA160324_Conjecture2M4Base_S3.lean
+#   - proofs/OeisA160324_Conjecture2M4Base_S4.lean
+#   - proofs/OeisA160324_Conjecture2M4Complete.lean
 #
 # Modes:
-#   Default      : [1/4] forbidden-token scan (all 23) + [2/4-3/4] root `lake build`
+#   Default      : [1/4] forbidden-token scan (all 29) + [2/4-3/4] root `lake build`
 #                  (parallel, cached, per-lib -DwarningAsError=true in lakefile.toml)
-#                  + [4/4] full 146-theorem `#print axioms` audit.
-#   -ChangedOnly : [1/4] forbidden-token scan (all 23) + root `lake build` (cached)
+#                  + [4/4] full 152-theorem `#print axioms` audit.
+#   -ChangedOnly : [1/4] forbidden-token scan (all 29) + root `lake build` (cached)
 #                  + explicit -DwarningAsError=true recompile of git-modified/specified
-#                  modules into proofs/.olean + [4/4] full 146-theorem `#print axioms` audit.
-#   -Full        : [1/4] forbidden-token scan (all 23) + upstream target build
-#                  + cold sequential compile of all 23 modules to proofs/.olean/*.olean
-#                  with -DwarningAsError=true + [4/4] full 146-theorem `#print axioms` audit.
+#                  modules into proofs/.olean + [4/4] full 152-theorem `#print axioms` audit.
+#   -Full        : [1/4] forbidden-token scan (all 29) + upstream target build
+#                  + cold sequential compile of all 29 modules to proofs/.olean/*.olean
+#                  with -DwarningAsError=true + [4/4] full 152-theorem `#print axioms` audit.
 
 param(
     [switch]$ChangedOnly,
@@ -73,7 +79,13 @@ $allModules = @(
     'OeisA160324_SplitWalk5713',
     'OeisA160324_Conjecture2AllLargeM',
     'RegularForm123',
-    'OeisA160324_Conjecture2M6M7Complete'
+    'OeisA160324_Conjecture2M6M7Complete',
+    'RegularForm123_ThreeMulOdd',
+    'OeisA160324_Conjecture2M4Base_S1',
+    'OeisA160324_Conjecture2M4Base_S2',
+    'OeisA160324_Conjecture2M4Base_S3',
+    'OeisA160324_Conjecture2M4Base_S4',
+    'OeisA160324_Conjecture2M4Complete'
 )
 
 function Strip-LeanComments {

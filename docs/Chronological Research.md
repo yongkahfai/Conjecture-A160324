@@ -4,28 +4,28 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>  
 **Upstream Target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, Lean `v4.36.0`, Mathlib `v4.36.0`)  
-**Last Updated:** `2026-12-30` (through **Phase 9C / `v8.0`**, branch `phase9-v8`)
+**Last Updated:** `2026-12-30` (through **Phase 10 / `v9.0`**, branch `phase10-v9`)
 
 > **Purpose:** This living document records the complete end-to-end research and formalization journey from Day 0 through the current state—tracking architecture choices, computational reconnaissance, dead ends and bugs hit, mathematical discoveries, Palomar Registry intake troubleshooting, and every kernel-verified theorem.
 >
-> **Verification Standard:** Every proof module under `proofs/*.lean` begins with `module`, compiles with `-DwarningAsError=true` under default `maxHeartbeats` (`200000`), and contains **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `decide +native`**, **zero custom `axiom`**, **zero `set_option`**, and **zero `termination_by`** (in Phase 7+/8 modules and all `Challenge.lean`-bound helpers). Every headline theorem is audited via `#print axioms` and depends strictly on subsets of `[propext, Classical.choice, Quot.sound]`.
+> **Verification Standard:** Every proof module under `proofs/*.lean` begins with `module`, compiles with `-DwarningAsError=true` under default `maxHeartbeats` (`200000`), and contains **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `decide +native`**, **zero custom `axiom`**, **zero `set_option`**, and **zero `termination_by`** (in Phase 7+/8/9/10 modules and all `Challenge.lean`-bound helpers). Every headline theorem is audited via `#print axioms` and depends strictly on subsets of `[propext, Classical.choice, Quot.sound]`.
 >
-> **Honesty & Scope Note:** This repository proves substantial unconditional partial, asymptotic-density, complete single-order (`m = 5` for Conjecture 2), and infinite-prime results, plus full from-scratch formalizations of classical theorems (Gauss's Eureka Theorem, Legendre's Three-Square Theorem, the Fermat–Cauchy Polygonal Number Theorem, and Dickson regularity of `2X² + 5Y² + 10Z²`). Unrestricted **Conjecture 1** (all `n ∈ ℕ`), **Conjecture 2** (general `m ≥ 3`), **Conjecture 3** (all `k ≥ 1`), **Conjecture 4** (all `m > 2, n ≥ 0`), and **Conjecture 5** (general `m ≥ 3, n ≥ 0`) remain **open**.
+> **Honesty & Scope Note:** This repository proves **Conjecture 2 completely for all `m ≥ 4` and all `n : ℕ`**, together with the formal equivalence **`conjecture2 ↔ conjecture1`** (reducing unrestricted Conjecture 2 to Conjecture 1 at `m = 3`), plus substantial unconditional partial, asymptotic-density, and infinite-prime results, and full from-scratch formalizations of classical theorems (Gauss's Eureka Theorem, Legendre's Three-Square Theorem, the Fermat–Cauchy Polygonal Number Theorem, Dickson regularity of `2X² + 5Y² + 10Z²`, and regularity of `X² + 2Y² + 3Z²` on `24k + 11` and `3(2k + 1)`). Unrestricted **Conjecture 1** (all `n ∈ ℕ`), **Conjecture 2 at `m = 3`**, **Conjecture 3** (all `k ≥ 1`), **Conjecture 4** (all `m > 2, n ≥ 0`), and **Conjecture 5** (general `m ≥ 3, n ≥ 0`) remain **open**.
 
 ---
 
-## Live Project Dashboard (`v8.0`, Branch `phase9-v8`)
+## Live Project Dashboard (`v9.0-wip`, Branch `phase10-v9`)
 
 | Metric | Value |
 | :--- | :--- |
-| Proof modules (`proofs/*.lean`) | **`23`** (`23,398` exact LF lines) |
-| Audited theorems (`scripts/check_axioms.lean`) | **`146`** (standard Lean axioms only) |
+| Proof modules (`proofs/*.lean`) | **`29`** (`26,777` exact LF lines) |
+| Audited theorems (`scripts/check_axioms.lean`) | **`152`** (standard Lean axioms only) |
 | Standalone Mathlib4 PR artifacts (`artifacts/*.lean`) | **`2`** (`3,822` lines combined) |
-| JSON verification certificates (`certificates/*.json`) | **`16`** |
-| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`13`** (`9,688` exact LF lines) |
-| Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`10 passed`** |
-| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`15`** (`mismatches = 0` on `phase9-v8`) |
-| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`v8.0` pushed) |
+| JSON verification certificates (`certificates/*.json`) | **`17`** |
+| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`14`** (`10,094` exact LF lines) |
+| Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`11 passed`** |
+| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`15`** (`v8.0` bundle on `phase9-v8`; `v9.0` packaging pending) |
+| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`05e5c35`, `v8.0` pushed), `phase10-v9` (`v9.0-wip` local) |
 
 ---
 
@@ -51,7 +51,8 @@
 | **8A–8C** | `v7.0` | 2026-12-30 | `phase8-v7` | — | 20 | 19,009 | 134 | 8A/8B recon diagnostics, 16-decl Palomar bundle, `v7.0` monograph PDF, Mathlib4 6-PR plan |
 | **9A** | `v8.0-wip` | 2026-12-30 | `c793b7f` | `Conjecture2AllLargeM` (`1,406`) | 21 | 20,415 | 139 | Symmetric pairing + Nathanson: Conjecture 2 for all `m ≥ 8`, all `n : ℕ` |
 | **9B** | `v8.0` | 2026-12-30 | `8c6964a` | `RegularForm123` (`1,203`), `Conjecture2M6M7Complete` (`1,780`) | **23** | **23,398** | **146** | Regular `X²+2Y²+3Z²` + `D=11,951` `4tri` cover: Conjecture 2 for **all `m ≥ 5`, all `n : ℕ`** |
-| **9C** | `v8.0` | 2026-12-30 | `phase9-v8` | — | **23** | **23,398** | **146** | Archival `v8.0` release, 15-decl Palomar bundle, bilingual monograph PDF, pushed `phase9-v8` |
+| **9C** | `v8.0` | 2026-12-30 | `05e5c35` | — | 23 | 23,398 | 146 | Archival `v8.0` release, 15-decl Palomar bundle, bilingual monograph PDF, pushed `phase9-v8` |
+| **10** | `v9.0-wip` | 2026-12-30 | `phase10-v9` (local) | `RegularForm123_ThreeMulOdd` (`332`), `Conjecture2M4Base_S1..S4` (`2,180`), `Conjecture2M4Complete` (`867`) | **29** | **26,777** | **152** | Conjecture 2 complete for **all `m ≥ 4`, all `n : ℕ`** + **`conjecture2 ↔ conjecture1`** |
 
 ---
 
@@ -351,11 +352,43 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 - Synced `.zenodo.json`, `CITATION.cff` (`8.0.0`), `README.md`, `WALKTHROUGH.md`, and the bilingual monograph (`docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}`, adding Section 11 for Phase 9 and expanding the axiom audit table to all `146` audited theorems), compiled via `colab-mcp` XeLaTeX (`OVERFULL_COUNT=0`, `UNDEFINED_WARNINGS=0`).
 - Verified all 6 local gates (`git diff 8c6964a -- proofs/` empty, `compare_transitive.lean` `mismatches=0`, `check-jsonschema v0.4`, `verify_lean.ps1 -ChangedOnly`, `pytest: 10 passed`, `PRIVACY_HITS=0`, `HYPE_HITS=[]`) and pushed ONLY `phase9-v8` to `origin`.
 
+### Phase 10 (`v9.0-wip`) — Complete Resolution of Conjecture 2 for All `m ≥ 4` & Equivalence `conjecture2 ↔ conjecture1` (2026-12-30)
+- **Branch:** `phase10-v9` (local commit off `phase9-v8` `05e5c35`; `main`, `phase7-v6`, `phase8-v7`, and `phase9-v8` untouched, no `git push`).
+- **New Modules (`6` files, `3,379` exact LF lines — `29` total modules, `26,777` total lines, `152` audited theorems):**
+  - `proofs/RegularForm123_ThreeMulOdd.lean` (`332` lines, `15,637` bytes; built `40s`) — `1` audited theorem
+  - `proofs/OeisA160324_Conjecture2M4Base_S1.lean` (`577` lines, `130,528` bytes; built `6.3s`) — witness shard `[0..1,117]` (excl. `8` exceptions) + `[1,118..20,117]`
+  - `proofs/OeisA160324_Conjecture2M4Base_S2.lean` (`541` lines, `128,382` bytes; built `7.7s`) — witness shard `[20,118..40,117]`
+  - `proofs/OeisA160324_Conjecture2M4Base_S3.lean` (`541` lines, `128,378` bytes; built `7.6s`) — witness shard `[40,118..60,117]`
+  - `proofs/OeisA160324_Conjecture2M4Base_S4.lean` (`521` lines, `122,847` bytes; built `7.2s`) — witness shard `[60,118..79,239]`
+  - `proofs/OeisA160324_Conjecture2M4Complete.lean` (`867` lines, `42,656` bytes; built `42s`) — `5` audited theorems
+- **Reconnaissance Certificate (`colab_jobs/probe_phase10_m4_c2.py` → `certificates/phase10_m4_c2_recon.json`, `46,236` bytes, `2.559 s`):**
+  - Subtriple `[5, 6, 8]` with free variable `p₇(z)` maps to `U² + 2W² + 3V² = 6N + 3`.
+  - `D = 125` (`D² = 15,625`, `c₀ = 7,812`, `threshold_n = 610,257,816`), `16tri` cover (`128` matrices = `[8] × 16`), `96` effective non-radical CRT classes, `primitive_rep_counts = {d5: 6, d25: 30, d125: 150}`.
+  - Real-seed check: `5,001 / 5,001` (`0` failures); unified Ankeny `3m₀` check: `499 / 499` (`0` failures); `p₇` bijections verified mod `5², 5⁴, 5⁶`; base-witness bounds `[1,118..79,239]` (`78,122` entries, `max_x = 230`, `max_y = 199`, `max_w = 29`, `8` small exceptions `[4, 25, 82, 95, 130, 164, 206, 1117]` handled explicitly with `z = 1`).
+- **Mathematical & Engineering Highlights:**
+  - **`p₇` Mod `5^j` Bijection (`poly7_surj_mod_15625`):** Because $p_7(z) = z(5z-3)/2$ has derivative $5z - 3/2 \equiv 1 \pmod 5$ everywhere, $p_7 : \mathbb{Z}/5^j\mathbb{Z} \to \mathbb{Z}/5^j\mathbb{Z}$ is a bijection for every $j \ge 1$ (base $j=1$ is $z = r \bmod 5$; explicit Hensel step $t = q \bmod 5$).
+  - **Signed `(p₅, p₆, p₈)` Ellipsoid Bijection & `D = 125` Cover (`subtriple_5_6_8_pos_density_125`):** Picking sign $s \in \{+1, -1\}$ so $4 \mid X - sY$ maps $(p_5, p_6, p_8)$ onto $U^2 + 2W^2 + 3V^2 = 6N + 3$ with exact `D`-orthogonal cone $(U+3V \ge 0,\; s(U-V) \ge 0,\; W \ge 0)$. All `128` reduced `O(1,2,3)` matrices satisfy $2 \mid R_{01}$, $2 \mid R_{21}$, and $4 \mid (R_{01} - R_{21})$, keeping the mod-`4` divisibility check sound across just `96` CRT classes.
+  - **Unified Mod-`24m₀` Ankeny Construction (`RegularForm123_ThreeMulOdd.lean`):** Proves `regular_1_2_3_of_three_mul_odd` reusing `RegularForm123.genus_1_2_3_represents_diag` verbatim with zero `m₀ % 3` case split.
+  - **Single-Step `Nat.findGreatest` Bridge + `Init`-Only `HexBigNat` Shards:** A single `p₇` step (`z ≤ 15,624`, max gap `78,121`) bridges `[1,118..610,257,816]` onto `[1,118..79,239]`, where `4` `Init`-only shards pack `200` 21-bit witnesses per hex `Nat` literal (`6.3–7.7s` compile time each under default `maxHeartbeats`).
+- **Phase 10 Headline Theorems (`[propext, Classical.choice, Quot.sound]`):**
+  - `RegularForm123.regular_1_2_3_of_three_mul_odd`
+  - `OeisA160324.subtriple_5_6_8_pos_density_125`
+  - `OeisA160324.poly7_surj_mod_15625`
+  - `OeisA160324.conjecture2_m4_all_nat` ($\forall n : \mathbb{N},\; \text{Conjecture2At } 4\; n$)
+  - `OeisA160324.conjecture2_all_m_ge_4` ($\forall m, n : \mathbb{N},\; 4 \le m \to \text{Conjecture2At } m\; n$)
+  - `OeisA160324.conjecture2_iff_conjecture1` ($(\forall m > 2, \forall n : \mathbb{N},\; \text{Conjecture2At } m\; n) \leftrightarrow (\forall n : \mathbb{N},\; 0 < a(n))$)
+- **Phase 10 Verification Summary:**
+  - Immutability: `0` diff lines vs `phase9-v8` across all `23` prior `proofs/*.lean`, `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`, and `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}`.
+  - Parallel `lake build` (6 new modules): Exit `0`, zero warnings (`18,301` jobs, `13s` cached).
+  - `scripts/verify_lean.ps1 -ChangedOnly`: **`ALL LEAN CHECKS PASSED.`** (`29` modules clean of forbidden tokens, `6` changed modules rechecked with `-DwarningAsError=true`, **`152` audited theorems** strictly standard axioms).
+  - `pytest -v scripts/verify_witnesses.py`: **`11 passed in 0.20s`**.
+  - Headers & privacy: all `35` tracked `.lean` files verified `module\n` in git index (no BOM, `≤ 10,000` lines; `6` new files LF-only on disk), `PRIVACY_HITS=0`.
+
 ---
 
-## Complete Module & Certificate Inventory (`v8.0-wip` on `phase9-v8`)
+## Complete Module & Certificate Inventory (`v9.0-wip` on `phase10-v9`)
 
-### Proof Modules (`proofs/*.lean`, `23` files, `23,398` lines)
+### Proof Modules (`proofs/*.lean`, `29` files, `26,777` lines)
 | Module | Lines | Phase | Audited Theorems (Cumulative) |
 | :--- | ---: | :---: | :---: |
 | `proofs/GaussEureka.lean` | 1,010 | 1 | 2 |
@@ -380,15 +413,21 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `proofs/OeisA160324_SplitWalk5713.lean` | 1,093 | 8 | 3 (134) |
 | `proofs/OeisA160324_Conjecture2AllLargeM.lean` | 1,406 | 9A | 5 (139) |
 | `proofs/RegularForm123.lean` | 1,203 | 9B | 2 (141) |
-| `proofs/OeisA160324_Conjecture2M6M7Complete.lean` | 1,780 | 9B | 5 (**146**) |
-| **Total (`23` modules)** | **23,398** | **1–9B** | **146** |
+| `proofs/OeisA160324_Conjecture2M6M7Complete.lean` | 1,780 | 9B | 5 (146) |
+| `proofs/RegularForm123_ThreeMulOdd.lean` | 332 | 10 | 1 (147) |
+| `proofs/OeisA160324_Conjecture2M4Base_S1.lean` | 577 | 10 | *(via `Conjecture2M4Complete`)* |
+| `proofs/OeisA160324_Conjecture2M4Base_S2.lean` | 541 | 10 | *(via `Conjecture2M4Complete`)* |
+| `proofs/OeisA160324_Conjecture2M4Base_S3.lean` | 541 | 10 | *(via `Conjecture2M4Complete`)* |
+| `proofs/OeisA160324_Conjecture2M4Base_S4.lean` | 521 | 10 | *(via `Conjecture2M4Complete`)* |
+| `proofs/OeisA160324_Conjecture2M4Complete.lean` | 867 | 10 | 5 (**152**) |
+| **Total (`29` modules)** | **26,777** | **1–10** | **152** |
 
 ### Archived Standalone Classical Snapshots (`artifacts/*.lean`)
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
 - `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines) — Complete Fermat–Cauchy Polygonal Number Theorem
 - *(Superseded for distribution by the deduplicated, real-free standalone Reservoir package [`ClassicalNumberTheory` `v0.1.0`](https://github.com/yongkahfai/lean-classical-number-theory), DOI: <https://doi.org/10.5281/zenodo.25778092>.)*
 
-### JSON Verification Certificates (`certificates/*.json`, `16` files)
+### JSON Verification Certificates (`certificates/*.json`, `17` files)
 | Certificate | Bytes | Scope |
 | :--- | ---: | :--- |
 | `bounded_witnesses_smoke.json` | 36,874 | Bounded smoke witnesses |
@@ -407,6 +446,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `phase8a_split_expand_recon.json` | 15,497 | Phase 8A.1 Route A1/A2/`{5,11,13}` split-prime recon |
 | `colab_phase8b_m4_complete.json` | 32,229 | Phase 8B.1 `O(2,5,10;p)` Hecke recon & `8`-vs-`48` pivot |
 | `phase9b_m67_recon.json` | 24,633 | Phase 9B `(8,10,11)` `D=11,951` `4tri` cover (`96` mats, `0` fails) |
+| `phase10_m4_c2_recon.json` | 46,236 | Phase 10 `(5,6,8)` `D=125` `16tri` cover (`128` mats, `0` fails) + `p₇` mod `5⁶` |
 
 ---
 
@@ -425,7 +465,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 ## Open Problems & Phase 9+ Roadmap
 
 1. **Unrestricted Conjecture 1 (`∀ n ∈ ℕ, 0 < a n`):** Currently proved on `36/455 ≈ 7.912%` of $\mathbb{N}$ (covering `12.5%` of all primes $6n+1$) via `{5, 7, 13}`, plus `> 1.013%` via `L13`. Phase 8A.1 showed `{13, 17}` exceeds a practical CI budget (`~50.2 min`) and `{5, 13, 11/17}` hits a `mod 36` boundary gap around `n = 11` (`2M = 134`); a targeted `mod 108` (`R₃²`) patch on only those `11` / `7` triples could unlock `13,116/85,085 ≈ 15.415%` (`21.875%` of primes $6n+1$).
-2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **ALL `m ≥ 5`** (`conjecture2_all_m_ge_5`, zero exceptions across all `n : ℕ`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 to just the two orders **`m ∈ {3, 4}`**. Next targets: `m = 3` (`x² + p₅(y) + p₆(z)`) and `m = 4` (`p₅(x₁) + p₆(x₂) + p₇(x₃) + p₈(x₄)`).
+2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **ALL `m ≥ 4`** (`conjecture2_all_m_ge_4`, zero exceptions across all `n : ℕ`) and formally proved equivalent to Conjecture 1 (`conjecture2_iff_conjecture1`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 solely to **`m = 3`** (`x² + p₅(y) + p₆(z)`).
 3. **Conjecture 3 (all `k ≥ 1`):** Verified for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
 4. **Conjecture 4 & Conjecture 5 (general `m ≥ 3`):** Proved unconditionally with `r = 0` positive density for all three consecutive orders `m = 3, 4, 5`; extend `m = 5` to split-prime same-sphere walks and push `m = 7` sphere bijection to positive density.
 5. **Documentation & Release Sync (`v7.0`):** Completed in Phase 8C on `phase8-v7` (`16`-declaration Palomar bundle, `v7.0` monograph PDF, `docs/MATHLIB4_STACKED_PR_PLAN.md`).
