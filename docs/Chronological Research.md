@@ -391,11 +391,41 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 - Synced `.zenodo.json`, `CITATION.cff` (`9.0.0`), `README.md`, `WALKTHROUGH.md`, and the bilingual monograph (`docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}`, adding Section 12 for Phase 10 and expanding Table 2 to all `152` audited theorems), compiled via `colab-mcp` XeLaTeX (`OVERFULL_COUNT=0`, `UNDEFINED_WARNINGS=0`).
 - Verified all 6 local gates (`git diff 8421b57 -- proofs/` empty, `compare_transitive.lean` `mismatches=0`, `check-jsonschema v0.4`, `verify_lean.ps1 -ChangedOnly`, `pytest: 11 passed`, `PRIVACY_HITS=0`, `HYPE_HITS=[]`) and pushed ONLY `phase10-v9` to `origin`.
 
+### Phase 11 (`v10.0`) — `{5, 13}` Mod-36 Split-Prime Same-Sphere Walk with Killers `{7, 29, 37, 41}` (`17.026%` of `ℕ`, `23.438%` of Primes) (2026-12-30)
+- **Branch & Commits:** `phase11-v10` (Stage 11A: `83447b7fd5b3675925d3c5e6dca3dcb3f646a942`, local only off `phase10-v9` `78bb6f78`; `main`, `phase7-v6`, `phase8-v7`, `phase9-v8`, and `phase10-v9` untouched, no `git push`).
+- **Modules (`20` new files, `7,659` exact LF lines, `1,381,518` bytes — `49` total modules, `34,436` exact LF lines, `157` audited theorems):**
+  - `proofs/OeisA160324_SplitWalk513Core.lean` (`2,041` lines, `131,806` B)
+  - `proofs/OeisA160324_SplitWalk513W4_S1.lean`..`S13.lean` (`S1..S9`: `277` lines each; `S10..S13`: `276` lines each; `3,597` lines total)
+  - `proofs/OeisA160324_SplitWalk513WStar.lean` (`364` lines, `18,809` B)
+  - `proofs/OeisA160324_SplitWalk513_K7.lean` (`124` lines, `6,980` B)
+  - `proofs/OeisA160324_SplitWalk513_K29.lean` (`341` lines, `58,225` B)
+  - `proofs/OeisA160324_SplitWalk513_K37.lean` (`321` lines, `64,180` B)
+  - `proofs/OeisA160324_SplitWalk513_K41.lean` (`344` lines, `70,447` B)
+  - `proofs/OeisA160324_SplitWalk513_7_29_37_41.lean` (`527` lines, `31,720` B) — `5` audited headline theorems
+- **Generator & Certificate:** `colab_jobs/gen_phase11_split_walk_513.py` (100% self-contained in-repo, optional `--cache` defaulting to in-memory) → `certificates/phase11_split_walk_513.json` (`30,712` B, `37.03 s`).
+- **Mathematical Architecture (Zero `mod 108`, Zero Square-Divisor Hypothesis):**
+  - **`{5, 13}` shared `4tri` mod-36 base:** `W_4 = 1,270 / 1,365` states (`5,080` slots, `4,068` zero-`R₃` pure mod-12, `110,685` m12 mats, `3,942` r3 mats across `13` parallel shards).
+  - **4-hop tangent-line avalanche:** `hops = [40, 25, 10, 6]` expands `W_4` → **`W* = 1,351 / 1,365`**, leaving `B_14 = 14` stubborn pairs.
+  - **Exact mod-36 killer criterion & four killer primes:** For `p ≤ 61`, primes satisfying `(-14/p) ≤ 0` and `(-134/p) = -1` kill the `n = 11` (`2M = 134`) boundary sphere; `{7, 29, 37, 41}` cover `28,378` triples (`28,353` decoupled; `25` non-decoupled = **`50` Farkas certs** + **`5` Wave-1 `it1`**, `surv = 0`):
+    - `p = 7`: `392/392` decoupled (`surv = 0`)
+    - `p = 29`: `6,075/6,090` decoupled (`f2 = 4, f3 = 3, fr3 = 3, it1 = 5`, `30` Farkas certs, `surv = 0`)
+    - `p = 37`: `9,836/9,842` decoupled (`f2 = 2, f3 = 4`, `14` Farkas certs, `surv = 0`)
+    - `p = 41`: `12,050/12,054` decoupled (`f2 = 1, f3 = 3`, `6` Farkas certs, `surv = 0`)
+  - **Kernel engineering:** operator-level bitmask (`escMaskP` / `opEscapesP`) and `O(p²)` sorted projective completeness (`sortedCovers`); `Nat.ModEq` + `Nat.Coprime.mul_dvd_of_dvd_of_dvd` + `List.countP` CRT bijection for exact rational densities over `Q = 20,016,815`.
+- **Headline Theorems (`[propext, Classical.choice, Quot.sound]`):**
+  - `OeisA160324.conjecture5_m3_split_5_13_killers_7_29_37_41` (`Conjecture5At 3 n`, `r = 0`)
+  - **`OeisA160324.conjecture1_split_5_13_killers_7_29_37_41`** (`0 < a n`, zero square-divisor hypothesis)
+  - `OeisA160324.conjecture2_m3_split_5_13_killers_7_29_37_41` (`Conjecture2At 3 n`)
+  - **`OeisA160324.conjecture1_split_5_13_nat_density`** (`37,452 / 219,965 > 17 / 100 ≈ 17.0263%` of `ℕ`, `2.15×` Phase 8)
+  - **`OeisA160324.conjecture1_split_5_13_prime_density`** (`15 / 64 = 23.4375%` of coprime/prime classes `6n + 1`, `93.75%` of the `{5, 13}` `25%` ceiling)
+- **Empirical pre-audit:** `10,000 / 10,000` qualifying primes `6n + 1` (`max_n = 182,401`, `max_prime = 1,094,407`, `0` failures).
+- **Stage 11B (`v10.0` Archival Release & Palomar Bundle):** bumped `lakefile.toml` to `10.0.0`, `.github/workflows/lean_ci.yml` to `timeout-minutes: 120`, `Solution.lean` (re-exporting all 18 flagship declarations), `Challenge.lean` / `comparator.json` / `formalization.yaml` (`18` flagship declarations, replacing `conjecture1_split_5_7_13` with the 3 Phase 11 headline theorems), `CITATION.cff`, `.zenodo.json`, `README.md`, `WALKTHROUGH.md`, and compiled the `v10.0` bilingual monograph PDF via `colab-mcp` XeLaTeX.
+
 ---
 
-## Complete Module & Certificate Inventory (`v9.0` on `phase10-v9`)
+## Complete Module & Certificate Inventory (`v10.0` on `phase11-v10`)
 
-### Proof Modules (`proofs/*.lean`, `29` files, `26,777` lines)
+### Proof Modules (`proofs/*.lean`, `49` files, `34,436` lines)
 | Module | Lines | Phase | Audited Theorems (Cumulative) |
 | :--- | ---: | :---: | :---: |
 | `proofs/GaussEureka.lean` | 1,010 | 1 | 2 |
@@ -426,15 +456,24 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `proofs/OeisA160324_Conjecture2M4Base_S2.lean` | 541 | 10 | *(via `Conjecture2M4Complete`)* |
 | `proofs/OeisA160324_Conjecture2M4Base_S3.lean` | 541 | 10 | *(via `Conjecture2M4Complete`)* |
 | `proofs/OeisA160324_Conjecture2M4Base_S4.lean` | 521 | 10 | *(via `Conjecture2M4Complete`)* |
-| `proofs/OeisA160324_Conjecture2M4Complete.lean` | 867 | 10 | 5 (**152**) |
-| **Total (`29` modules)** | **26,777** | **1–10** | **152** |
+| `proofs/OeisA160324_Conjecture2M4Complete.lean` | 867 | 10 | 5 (152) |
+| `proofs/OeisA160324_SplitWalk513Core.lean` | 2,041 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513W4_S1.lean`..`S9.lean` (`9` files) | 2,493 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513W4_S10.lean`..`S13.lean` (`4` files) | 1,104 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513WStar.lean` | 364 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513_K7.lean` | 124 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513_K29.lean` | 341 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513_K37.lean` | 321 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513_K41.lean` | 344 | 11 | *(via `SplitWalk513_7_29_37_41`)* |
+| `proofs/OeisA160324_SplitWalk513_7_29_37_41.lean` | 527 | 11 | 5 (**157**) |
+| **Total (`49` modules)** | **34,436** | **1–11** | **157** |
 
 ### Archived Standalone Classical Snapshots (`artifacts/*.lean`)
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
 - `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines) — Complete Fermat–Cauchy Polygonal Number Theorem
 - *(Superseded for distribution by the deduplicated, real-free standalone Reservoir package [`ClassicalNumberTheory` `v0.1.0`](https://github.com/yongkahfai/lean-classical-number-theory), DOI: <https://doi.org/10.5281/zenodo.25778092>.)*
 
-### JSON Verification Certificates (`certificates/*.json`, `17` files)
+### JSON Verification Certificates (`certificates/*.json`, `18` files)
 | Certificate | Bytes | Scope |
 | :--- | ---: | :--- |
 | `bounded_witnesses_smoke.json` | 36,874 | Bounded smoke witnesses |
@@ -454,6 +493,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `colab_phase8b_m4_complete.json` | 32,229 | Phase 8B.1 `O(2,5,10;p)` Hecke recon & `8`-vs-`48` pivot |
 | `phase9b_m67_recon.json` | 24,633 | Phase 9B `(8,10,11)` `D=11,951` `4tri` cover (`96` mats, `0` fails) |
 | `phase10_m4_c2_recon.json` | 46,236 | Phase 10 `(5,6,8)` `D=125` `16tri` cover (`128` mats, `0` fails) + `p₇` mod `5⁶` |
+| `phase11_split_walk_513.json` | 30,712 | Phase 11 `{5,13}` + `{7,29,37,41}` `37,452/219,965` (`17.026%` of `ℕ`, `15/64` of primes, `10k` primes `0` fails) |
 
 ---
 
@@ -471,7 +511,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 
 ## Open Problems & Phase 9+ Roadmap
 
-1. **Unrestricted Conjecture 1 (`∀ n ∈ ℕ, 0 < a n`):** Currently proved on `36/455 ≈ 7.912%` of $\mathbb{N}$ (covering `12.5%` of all primes $6n+1$) via `{5, 7, 13}`, plus `> 1.013%` via `L13`. Phase 8A.1 showed `{13, 17}` exceeds a practical CI budget (`~50.2 min`) and `{5, 13, 11/17}` hits a `mod 36` boundary gap around `n = 11` (`2M = 134`); a targeted `mod 108` (`R₃²`) patch on only those `11` / `7` triples could unlock `13,116/85,085 ≈ 15.415%` (`21.875%` of primes $6n+1$).
+1. **Unrestricted Conjecture 1 (`∀ n ∈ ℕ, 0 < a n`):** Currently proved on **`37,452/219,965 ≈ 17.0263%`** of $\mathbb{N}$ (covering **`15/64 = 23.4375%`** of coprime/prime classes $6n+1$, `93.75%` of the `{5, 13}` `25%` ceiling) via `{5, 13}` + `{7, 29, 37, 41}` (Phase 11), plus `36/455 ≈ 7.912%` (`12.5%` of primes) via `{5, 7, 13}` (Phase 8), `conjecture1_infinitely_many_primes`, and `> 1.013%` via `L13`. Adding `p = 31` (the remaining `(-14/p) ≤ 0, (-134/p) = -1` prime `≤ 61`) or a targeted `mod 108` (`R₃²`) patch on the stubborn triples remains future work.
 2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **ALL `m ≥ 4`** (`conjecture2_all_m_ge_4`, zero exceptions across all `n : ℕ`) and formally proved equivalent to Conjecture 1 (`conjecture2_iff_conjecture1`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 solely to **`m = 3`** (`x² + p₅(y) + p₆(z)`).
 3. **Conjecture 3 (all `k ≥ 1`):** Verified for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
 4. **Conjecture 4 & Conjecture 5 (general `m ≥ 3`):** Proved unconditionally with `r = 0` positive density for all three consecutive orders `m = 3, 4, 5`; extend `m = 5` to split-prime same-sphere walks and push `m = 7` sphere bijection to positive density.

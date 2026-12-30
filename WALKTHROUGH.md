@@ -1,22 +1,22 @@
-# Walkthrough: OEIS A160324 Conjectures 1–5, Legendre, Cauchy Polygonal, Dickson Regularity, RegularForm123, `{5, 7, 13}` Split-Prime Walk, and Conjecture 2 for All `m ≥ 4` (`v9.0`, Phases 1–10)
+# Walkthrough: OEIS A160324 Conjectures 1–5, Legendre, Cauchy Polygonal, Dickson Regularity, RegularForm123, `{5, 13}` Split-Prime Walk (`17.026%` of `ℕ`), and Conjecture 2 for All `m ≥ 4` (`v10.0`, Phases 1–11)
 
 **Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`, ORCID: `0009-0004-6461-3938`)  
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>
 
-For the bilingual (English / 简体中文) monograph (`v9.0`), research chronicle, standalone Reservoir-ready classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)), and classical packaging reference plan, see:
-- [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md) (`v9.0`)
-- [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex) (`v9.0`)
-- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v9.0`)
+For the bilingual (English / 简体中文) monograph (`v10.0`), research chronicle, standalone Reservoir-ready classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)), and classical packaging reference plan, see:
+- [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md) (`v10.0`)
+- [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex) (`v10.0`)
+- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v10.0`)
 - [docs/Chronological Research.md](docs/Chronological%20Research.md)
 - [docs/MATHLIB4_STACKED_PR_PLAN.md](docs/MATHLIB4_STACKED_PR_PLAN.md)
 
 ---
 
-## 1. Exact Line Counts (LF / `wc -l`) & Proof Inventory (`v9.0`)
+## 1. Exact Line Counts (LF / `wc -l`) & Proof Inventory (`v10.0`)
 
 - **Upstream target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`, Lean `v4.36.0`).
-- **All 29 core proof modules (`proofs/*.lean`, 100% `sorry`-free and `native_decide`-free):**
+- **All 49 core proof modules (`proofs/*.lean`, 100% `sorry`-free and `native_decide`-free):**
 
 | Module | Exact LF Lines | Bytes | Audited Theorems | Phase |
 | :--- | ---: | ---: | ---: | :---: |
@@ -49,7 +49,27 @@ For the bilingual (English / 简体中文) monograph (`v9.0`), research chronicl
 | [proofs/OeisA160324_Conjecture2M4Base_S3.lean](proofs/OeisA160324_Conjecture2M4Base_S3.lean) | 541 | 128,378 | *(via `Conjecture2M4Complete`)* | 10 |
 | [proofs/OeisA160324_Conjecture2M4Base_S4.lean](proofs/OeisA160324_Conjecture2M4Base_S4.lean) | 521 | 122,847 | *(via `Conjecture2M4Complete`)* | 10 |
 | [proofs/OeisA160324_Conjecture2M4Complete.lean](proofs/OeisA160324_Conjecture2M4Complete.lean) | 867 | 42,656 | 5 | 10 |
-| **Total (29 proof modules)** | **26,777** | **2,920,020** | **152** | **1–10** |
+| [proofs/OeisA160324_SplitWalk513Core.lean](proofs/OeisA160324_SplitWalk513Core.lean) | 2,041 | 131,806 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S1.lean](proofs/OeisA160324_SplitWalk513W4_S1.lean) | 277 | 74,597 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S2.lean](proofs/OeisA160324_SplitWalk513W4_S2.lean) | 277 | 75,164 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S3.lean](proofs/OeisA160324_SplitWalk513W4_S3.lean) | 277 | 76,312 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S4.lean](proofs/OeisA160324_SplitWalk513W4_S4.lean) | 277 | 78,331 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S5.lean](proofs/OeisA160324_SplitWalk513W4_S5.lean) | 277 | 79,895 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S6.lean](proofs/OeisA160324_SplitWalk513W4_S6.lean) | 277 | 76,388 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S7.lean](proofs/OeisA160324_SplitWalk513W4_S7.lean) | 277 | 75,588 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S8.lean](proofs/OeisA160324_SplitWalk513W4_S8.lean) | 277 | 77,820 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S9.lean](proofs/OeisA160324_SplitWalk513W4_S9.lean) | 277 | 77,783 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S10.lean](proofs/OeisA160324_SplitWalk513W4_S10.lean) | 276 | 75,509 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S11.lean](proofs/OeisA160324_SplitWalk513W4_S11.lean) | 276 | 76,148 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S12.lean](proofs/OeisA160324_SplitWalk513W4_S12.lean) | 276 | 77,504 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513W4_S13.lean](proofs/OeisA160324_SplitWalk513W4_S13.lean) | 276 | 78,312 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513WStar.lean](proofs/OeisA160324_SplitWalk513WStar.lean) | 364 | 18,809 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513_K7.lean](proofs/OeisA160324_SplitWalk513_K7.lean) | 124 | 6,980 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513_K29.lean](proofs/OeisA160324_SplitWalk513_K29.lean) | 341 | 58,225 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513_K37.lean](proofs/OeisA160324_SplitWalk513_K37.lean) | 321 | 64,180 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513_K41.lean](proofs/OeisA160324_SplitWalk513_K41.lean) | 344 | 70,447 | *(via `SplitWalk513_7_29_37_41`)* | 11 |
+| [proofs/OeisA160324_SplitWalk513_7_29_37_41.lean](proofs/OeisA160324_SplitWalk513_7_29_37_41.lean) | 527 | 31,720 | 5 | 11 |
+| **Total (49 proof modules)** | **34,436** | **4,301,538** | **157** | **1–11** |
 
 - **Archived standalone classical snapshots (NOT in `lakefile.toml`; deduplicated real-free package published at [`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)):**
   - [artifacts/SumThreeSquares_MathlibPR.lean](artifacts/SumThreeSquares_MathlibPR.lean) (`1,564` lines, `80,313` B)
@@ -57,9 +77,9 @@ For the bilingual (English / 简体中文) monograph (`v9.0`), research chronicl
 
 ---
 
-## 2. Phase 7–10 (`v6.0`–`v9.0`) Audited Theorems (`49` New; `152` Total)
+## 2. Phase 7–11 (`v6.0`–`v10.0`) Audited Theorems (`54` New; `157` Total)
 
-All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axioms.lean](scripts/check_axioms.lean). The 49 Phase 7–10 theorems are:
+All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axioms.lean](scripts/check_axioms.lean). The 54 Phase 7–11 theorems are:
 
 | Module | Theorem / Lemma | Phase |
 | :--- | :--- | :---: |
@@ -93,21 +113,26 @@ All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axi
 | `RegularForm123_ThreeMulOdd` | `regular_1_2_3_of_three_mul_odd` (`U² + 2W² + 3V² = 3m₀`, odd `m₀`) | 10 |
 | `Conjecture2M4Complete` | `subtriple_5_6_8_pos_density_125` (`15625k + 7812`), `poly7_surj_mod_15625` | 10 |
 | `Conjecture2M4Complete` | `conjecture2_m4_all_nat`, **`conjecture2_all_m_ge_4`**, **`conjecture2_iff_conjecture1`** | 10 |
+| `SplitWalk513_7_29_37_41` | `conjecture5_m3_split_5_13_killers_7_29_37_41` (`r = 0`, zero square-divisor hypothesis) | 11 |
+| `SplitWalk513_7_29_37_41` | **`conjecture1_split_5_13_killers_7_29_37_41`** (`0 < a n`), `conjecture2_m3_split_5_13_killers_7_29_37_41` | 11 |
+| `SplitWalk513_7_29_37_41` | **`conjecture1_split_5_13_nat_density`** (`37452 / 219965 > 17 / 100 ≈ 17.0263%`) | 11 |
+| `SplitWalk513_7_29_37_41` | **`conjecture1_split_5_13_prime_density`** (`15 / 64 = 23.4375%`) | 11 |
 
 ---
 
-## 3. Verification & Palomar Release Gates (`v9.0`)
+## 3. Verification & Palomar Release Gates (`v10.0`)
 
-- `lakefile.toml` (`version = "9.0.0"`): per-library `moreLeanArgs = ["-DwarningAsError=true"]` on all 29 `proofs/` libraries only (never globally, never on `Challenge`).
-- `scripts/verify_lean.ps1 -ChangedOnly` (and `-Full` mode): `[1/4]` comment-stripped forbidden-token audit across all 29 proof modules, `[2/4–3/4]` cached parallel `lake build` with `-DwarningAsError=true`, `[4/4]` 152-theorem `#print axioms` audit (`propext`, `Classical.choice`, `Quot.sound` only).
-- Palomar bundle (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`): **16 flagship declarations** led by `conjecture2_all_m_ge_4` and `conjecture2_iff_conjecture1`, verified with `compare_transitive.lean` (`mismatches=0`, zero synthesized `._proof_*` / `._match_*` helpers) and direct `#print axioms` on `Solution`. Note: `Challenge.lean` contains intentional statement-only `sorry` stubs for Palomar `lake comparator`; `proofs/*.lean` and `Solution.lean` have zero `sorry`.
+- `lakefile.toml` (`version = "10.0.0"`): per-library `moreLeanArgs = ["-DwarningAsError=true"]` on all 49 `proofs/` libraries only (never globally, never on `Challenge` or `Solution`).
+- `.github/workflows/lean_ci.yml`: `timeout-minutes: 120`, covering all 49 proof modules + `Challenge` + `Solution` + both standalone PR snapshots + `#print axioms` + `pytest`.
+- `scripts/verify_lean.ps1 -ChangedOnly` (and `-Full` mode): `[1/4]` comment-stripped forbidden-token audit across all 49 proof modules, `[2/4–3/4]` cached parallel `lake build` with `-DwarningAsError=true`, `[4/4]` 157-theorem `#print axioms` audit (`propext`, `Classical.choice`, `Quot.sound` only).
+- Palomar bundle (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`): **18 flagship declarations**, adding `conjecture1_split_5_13_killers_7_29_37_41`, `conjecture1_split_5_13_nat_density`, and `conjecture1_split_5_13_prime_density` (replacing `conjecture1_split_5_7_13`, which stays audited in `proofs/`). Note: `Challenge.lean` contains 18 intentional statement-only `sorry` stubs for Palomar `lake comparator`; `proofs/*.lean` and `Solution.lean` have zero `sorry`.
 - `formalization.yaml` (`v0.4`, `source-based` mode): passes `check-jsonschema` against `v0.4.schema.json`.
-- `pytest -v scripts/verify_witnesses.py`: **`11 passed`** (includes `test_phase10_m4_c2_recon_schema`).
+- `pytest -v scripts/verify_witnesses.py`: **`12 passed`** (includes `test_phase11_split_walk_513_certificate`).
 - Open-problem status: unrestricted `conjecture1`, `conjecture2` (order `m = 3`), `conjecture3`, `conjecture4`, and `conjecture5` remain open.
 
 ---
 
-## 4. Computational Verification Certificates (Phases 1–10, `17` Files)
+## 4. Computational Verification Certificates (Phases 1–11, `18` Files)
 
 1. **Phases 1–2:** `colab_deep_verification.json` (`27,000,017` pairs, `0` counterexamples, `4.16 s`); `window_coverage_summary_colab.json` (`N_tri(m) = 2m + 1`, `1.63 s`); `window_coverage_summary.json`; `bounded_witnesses_smoke.json`.
 2. **Phase 3:** `colab_superquadratic_recon.json` (`7,140` canonical triples, `0` violations, `1.693 s`).
@@ -123,3 +148,4 @@ All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axi
 12. **Phase 8B.1:** `colab_phase8b_m4_complete.json` (`32,229` B, `21.99 s`): `O(2, 5, 10; p)` Hecke operator audit (`p ∈ {3, 7, 11, 13, 17, 19, 23, 37, 41, 43}`), phantom census (`7` nonneg / `31` interior), and `8`-vs-`48` symmetry-deficit pivot diagnostics.
 13. **Phase 9B:** `phase9b_m67_recon.json` (`24,633` B, `3.937 s`): shared `(8, 10, 11)` regular ellipsoid `X² + 2Y² + 3Z² = 144n + 227`, maximal-order reduced `O(1, 2, 3)` `4tri` cover at `D = 11,951 = 17 × 19 × 37` (`[24, 24, 24, 24]` = `96` matrices, `288/288` classes, `0/10,000` failures), `500/500` Ankeny `det = 6` + mod-3 invariant checks, and smooth 2-variable Hensel lifting at `q ∈ {17, 19, 37}`.
 14. **Phase 10:** `phase10_m4_c2_recon.json` (`46,236` B, `2.559 s`): `(5, 6, 8)` signed ellipsoid `U² + 2W² + 3V² = 6N + 3`, `D = 125` `16tri` cover (`128` matrices = `[8] × 16`, `96` non-radical CRT classes, `5,001/5,001` real-seed checks), `499/499` unified mod-`24m₀` Ankeny `3m₀` checks, `p₇` bijections mod `5², 5⁴, 5⁶`, and base-witness bounds `[1,118..79,239]` (`78,122` entries, `max_x = 230`, `max_y = 199`, `max_w = 29`, `8` small exceptions).
+15. **Phase 11:** `phase11_split_walk_513.json` (`30,712` B, `37.03 s`): `{5, 13}` `4tri` mod-36 base (`W_4 = 1,270/1,365`, `5,080` slots / `4,068` zero-`R₃`, `110,685` m12 + `3,942` r3 mats across `13` shards), 4-hop avalanche (`W* = 1,351/1,365`, `hops = [40, 25, 10, 6]`, `B_14 = 14`), killer primes `{7, 29, 37, 41}` (`28,378` triples, `25` non-decoupled = `50` Farkas certs + `5` Wave-1 `it1`, `surv = 0`), exact densities `37,452 / 219,965 ≈ 17.0263%` of `ℕ` and `15 / 64 = 23.4375%` of coprime/prime `6n + 1`, and `10,000 / 10,000` qualifying primes (`max_prime = 1,094,407`, `0` failures).

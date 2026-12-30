@@ -7,28 +7,29 @@ public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Rat.Defs
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Challenge Surface (`v9.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Challenge Surface (`v10.0`)
 
 DISCLAIMER: The `sorry` stubs in this file are intentional statement-only
-interfaces for Palomar's `lake comparator` verification. All 29 proof modules
-under `proofs/` (26,777 lines total, 152 audited theorems) and `Solution.lean`
-are 100% `sorry`-free and `native_decide`-free, depending only on the standard
-Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
+interfaces for Palomar's `lake comparator` verification. All 49 proof modules
+under `proofs/` (34,436 exact LF lines total, 157 audited theorems) and
+`Solution.lean` are 100% `sorry`-free and `native_decide`-free, depending only on
+the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 Definitions `polygonalNumber`, `pentagonal`, `hexagonal`, and `a` match
 `google-deepmind/formal-conjectures` (`FormalConjectures/OEIS/160324.lean`,
 commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`) verbatim.
 
 Unrestricted OEIS A160324 Conjectures 1, 2 (order `m = 3`), 3, 4, and 5
-remain open. The 16 declarations below formalize Gauss's Eureka theorem,
+remain open. The 18 declarations below formalize Gauss's Eureka theorem,
 Legendre's three-square theorem, Cauchy's polygonal number theorem (`k ≥ 3`),
 Dickson's regular ternary form `2X² + 5Y² + 10Z²`, the regular ternary form
 `X² + 2Y² + 3Z²` (`M % 24 = 11`), Conjecture 2 for ALL `m ≥ 4` and ALL `n : ℕ`,
-the formal equivalence `conjecture2 ↔ conjecture1`, the `{5, 7, 13}` split-prime
-same-sphere walk for Conjecture 1 (`36 / 455 ≈ 7.912%` of `ℕ`, `12.5%` of
-primes `6n + 1`) plus infinitely many primes `6n + 1` with `0 < a n`, and
-unconditional partial, positive-density, polynomial, and unbounded results for
-Conjectures 1, 3, 4, and 5.
+the formal equivalence `conjecture2 ↔ conjecture1`, the `{5, 13}` mod-36
+split-prime same-sphere walk with killers `{7, 29, 37, 41}` for Conjecture 1
+(`37,452 / 219,965 ≈ 17.0263%` of `ℕ`, `15 / 64 = 23.4375%` of coprime/prime
+classes `6n + 1`, zero square-divisor hypothesis) plus infinitely many primes
+`6n + 1` with `0 < a n`, and unconditional partial, positive-density,
+polynomial, and unbounded results for Conjectures 1, 3, 4, and 5.
 -/
 
 @[expose] public section
@@ -126,6 +127,24 @@ def bonf2NegQ : List ℕ → ℚ
 /-- Exact zero-recursion 2-term Bonferroni lower bound `∑ 1/d² - ∑_{i<j} 1/lcm(d_i, d_j)²`. -/
 def bonf2Q (L : List ℕ) : ℚ := bonf2PosQ L - bonf2NegQ L
 
+/-- Exact decidable predicate for the `{5, 13} ∩ ({7} ∪ {29} ∪ {37} ∪ {41})` split-prime family
+evaluated at `M = 6 * n + 1` (pure `%` / `==` / `||` / `&&`, zero recursion). -/
+def isSplit513KillersMod (M : ℕ) : Bool :=
+  (M % 5 == 2 || M % 5 == 3) &&
+  (M % 13 == 2 || M % 13 == 5 || M % 13 == 6 || M % 13 == 7 || M % 13 == 8 || M % 13 == 11) &&
+  ((M % 7 == 3 || M % 7 == 5 || M % 7 == 6) ||
+   (M % 29 == 2 || M % 29 == 3 || M % 29 == 8 || M % 29 == 10 || M % 29 == 11 ||
+    M % 29 == 12 || M % 29 == 14 || M % 29 == 15 || M % 29 == 17 || M % 29 == 18 ||
+    M % 29 == 19 || M % 29 == 21 || M % 29 == 26 || M % 29 == 27) ||
+   (M % 37 == 2 || M % 37 == 5 || M % 37 == 6 || M % 37 == 8 || M % 37 == 13 ||
+    M % 37 == 14 || M % 37 == 15 || M % 37 == 17 || M % 37 == 18 || M % 37 == 19 ||
+    M % 37 == 20 || M % 37 == 22 || M % 37 == 23 || M % 37 == 24 || M % 37 == 29 ||
+    M % 37 == 31 || M % 37 == 32 || M % 37 == 35) ||
+   (M % 41 == 1 || M % 41 == 2 || M % 41 == 4 || M % 41 == 5 || M % 41 == 8 ||
+    M % 41 == 9 || M % 41 == 10 || M % 41 == 16 || M % 41 == 18 || M % 41 == 20 ||
+    M % 41 == 21 || M % 41 == 23 || M % 41 == 25 || M % 41 == 31 || M % 41 == 32 ||
+    M % 41 == 33 || M % 41 == 36 || M % 41 == 37 || M % 41 == 39 || M % 41 == 40))
+
 end OeisA160324
 
 namespace CauchyPolygonal
@@ -149,6 +168,39 @@ since every order `m ≥ 4` is unconditionally resolved for all `n : ℕ`,
 Sun's Conjecture 2 holds in full if and only if Conjecture 1 holds for all `n : ℕ`. -/
 theorem conjecture2_iff_conjecture1 :
     (∀ m > 2, ∀ n : ℕ, Conjecture2At m n) ↔ (∀ n : ℕ, 0 < a n) := by
+  sorry
+
+/-- Headline Conjecture 1 (`0 < a n`): covers `37,452 / 219,965 ≈ 17.0263%` of `ℕ`
+and `15 / 64 = 23.4375%` of all coprime/prime classes `6n + 1`. -/
+theorem conjecture1_split_5_13_killers_7_29_37_41 (n : ℕ)
+    (h : isSplit513KillersMod (6 * n + 1) = true) :
+    0 < a n := by
+  sorry
+
+/-- Exact natural-number asymptotic density over the full CRT period
+`Q = 5 * 13 * 7 * 29 * 37 * 41 = 20016815`:
+`3,408,132 / 20,016,815 = 37,452 / 219,965 > 17 / 100` (`≈ 17.0263%`). -/
+theorem conjecture1_split_5_13_nat_density :
+    ((((Finset.range 20016815).filter fun n => isSplit513KillersMod (6 * n + 1) = true).card : ℚ) /
+      (20016815 : ℚ) = 37452 / 219965) ∧
+    (17 : ℚ) / 100 <
+      (((Finset.range 20016815).filter fun n => isSplit513KillersMod (6 * n + 1) = true).card : ℚ) /
+        (20016815 : ℚ) := by
+  sorry
+
+/-- Exact coprime / prime-class density among reduced classes `M = 6n + 1` coprime to `Q = 20016815`
+(`φ(Q) = 11,612,160`, qualifying count `2,721,600`, exact ratio `15 / 64 = 23.4375%`). -/
+theorem conjecture1_split_5_13_prime_density :
+    ((((Finset.range 20016815).filter fun n =>
+        Nat.Coprime (6 * n + 1) 20016815 ∧ isSplit513KillersMod (6 * n + 1) = true).card : ℚ) /
+      (((Finset.range 20016815).filter fun n =>
+        Nat.Coprime (6 * n + 1) 20016815).card : ℚ) = 15 / 64) := by
+  sorry
+
+/-- Via Dirichlet's theorem (`r₀ = 73 mod 2730`), infinitely many primes `6n + 1`
+satisfy Sun's Conjecture 1 (`0 < a n`) with zero square-divisor hypothesis. -/
+theorem conjecture1_infinitely_many_primes (N : ℕ) :
+    ∃ n : ℕ, N ≤ n ∧ Nat.Prime (6 * n + 1) ∧ 0 < a n := by
   sorry
 
 /-- Unified 13-modulus positive-density union for Sun's Conjecture 1 (`L13`). -/
@@ -186,22 +238,6 @@ theorem conjecture3_le_100 (k : ℕ) (hk1 : 1 ≤ k) (hk100 : k ≤ 100) :
 
 /-- Unconditional unboundedness of `a`: for every `M`, there exists `n` with `M ≤ a n`. -/
 theorem conjecture3_a_unbounded (M : ℕ) : ∃ n : ℕ, M ≤ a n := by
-  sorry
-
-/-- Split-prime same-sphere walk theorem for Sun's Conjecture 1 (`{5, 7, 13}`,
-`36 / 455 ≈ 7.912%` of `ℕ`, covering `12.5%` of all primes `6n + 1`). -/
-theorem conjecture1_split_5_7_13 (n : ℕ)
-    (h5 : (6 * n + 1) % 5 = 2 ∨ (6 * n + 1) % 5 = 3)
-    (h7 : (6 * n + 1) % 7 = 3 ∨ (6 * n + 1) % 7 = 5 ∨ (6 * n + 1) % 7 = 6)
-    (h13 : (6 * n + 1) % 13 = 2 ∨ (6 * n + 1) % 13 = 5 ∨ (6 * n + 1) % 13 = 6 ∨
-           (6 * n + 1) % 13 = 7 ∨ (6 * n + 1) % 13 = 8 ∨ (6 * n + 1) % 13 = 11) :
-    0 < a n := by
-  sorry
-
-/-- Via Dirichlet's theorem (`r₀ = 73 mod 2730`), infinitely many primes `6n + 1`
-satisfy Sun's Conjecture 1 (`0 < a n`) with zero square-divisor hypothesis. -/
-theorem conjecture1_infinitely_many_primes (N : ℕ) :
-    ∃ n : ℕ, N ≤ n ∧ Nat.Prime (6 * n + 1) ∧ 0 < a n := by
   sorry
 
 end OeisA160324
