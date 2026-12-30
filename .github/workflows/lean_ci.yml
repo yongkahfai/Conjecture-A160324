@@ -50,6 +50,8 @@ jobs:
               "proofs/OeisA160324_SplitWalkW4_S4.lean",
               "proofs/OeisA160324_SplitWalk5713.lean",
               "proofs/OeisA160324_Conjecture2AllLargeM.lean",
+              "proofs/RegularForm123.lean",
+              "proofs/OeisA160324_Conjecture2M6M7Complete.lean",
               "artifacts/SumThreeSquares_MathlibPR.lean",
               "artifacts/CauchyPolygonal_MathlibPR.lean",
           ]
@@ -115,6 +117,8 @@ jobs:
           OeisA160324_SplitWalkW4_S4
           OeisA160324_SplitWalk5713
           OeisA160324_Conjecture2AllLargeM
+          RegularForm123
+          OeisA160324_Conjecture2M6M7Complete
           Challenge
           Solution
 
@@ -123,7 +127,7 @@ jobs:
           lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
           lake env lean -DwarningAsError=true artifacts/CauchyPolygonal_MathlibPR.lean
 
-      - name: Strict warning-as-error compile on all 21 proof modules
+      - name: Strict warning-as-error compile on all 23 proof modules
         run: |
           lake env lean -DwarningAsError=true proofs/GaussEureka.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_Target1.lean
@@ -146,6 +150,8 @@ jobs:
           lake env lean -DwarningAsError=true proofs/OeisA160324_SplitWalkW4_S4.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_SplitWalk5713.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_Conjecture2AllLargeM.lean
+          lake env lean -DwarningAsError=true proofs/RegularForm123.lean
+          lake env lean -DwarningAsError=true proofs/OeisA160324_Conjecture2M6M7Complete.lean
 
       - name: Run #print axioms audit
         run: |

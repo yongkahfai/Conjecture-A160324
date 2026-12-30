@@ -435,3 +435,74 @@ def test_phase8_split_walk_5713_certificate() -> None:
     assert len(data["layer3_final"]) == 1
 
 
+def test_phase9b_m67_recon_schema() -> None:
+    cert = CERT_DIR / "phase9b_m67_recon.json"
+    assert cert.exists(), f"Missing {cert}"
+    data = json.loads(cert.read_text(encoding="utf-8"))
+    assert data["schema_version"] == "phase9b_m67_v1"
+    assert data["subtriple"] == [8, 10, 11]
+    assert data["D"] == 11951
+    assert data["D_factors"] == [17, 19, 37]
+    assert data["D_sq"] == 142826401
+    assert data["r0"] == 83 and data["c0"] == 82323549
+    assert data["D_sq"] * data["r0"] == 144 * data["c0"] + 227
+    assert data["split"] == "4tri"
+    assert data["cone_counts"] == [24, 24, 24, 24]
+    assert data["total_matrices"] == 96
+    assert data["empirical_checked_k"] == 10000
+    assert data["empirical_failures_10k"] == 0
+    assert data["ankeny_det6_checked"] == 500
+    assert data["ankeny_det6_mod3_invariant_verified"] is True
+    assert data["hensel_p9_p12_smooth"] == {"17": True, "19": True, "37": True}
+
+    c2 = [
+        (X, Y, Z)
+        for X in range(8)
+        for Y in range(4)
+        for Z in range(8)
+        if (X * X + 2 * Y * Y + 3 * Z * Z) % 16 == 3
+    ]
+    c3 = [
+        (X, Y, Z)
+        for X in range(9)
+        for Y in range(9)
+        for Z in range(3)
+        if (X * X + 2 * Y * Y + 3 * Z * Z) % 9 == 2
+    ]
+    assert len(c2) == 16 and len(c3) == 18
+
+    cones = data["cones"]
+    covers = data["covers"]
+    assert len(cones) == 4 and len(covers) == 4
+    for rays, cov in zip(cones, covers):
+        assert len(cov) == 24
+        covered = set()
+        for R in cov:
+            assert _check_mat_quad(R, (1, 2, 3), 11951)
+            assert R[0][1] % 2 == 0 and R[2][1] % 2 == 0
+            assert R[0][1] % 3 == 0 and R[0][2] % 3 == 0
+            assert R[1][0] % 3 == 0 and R[1][2] % 3 == 0
+            for ray in rays:
+                for row in R:
+                    assert row[0] * ray[0] + row[1] * ray[1] + row[2] * ray[2] >= 0
+            h2 = [
+                i
+                for i, (x, y, z) in enumerate(c2)
+                if (R[0][0] * x + R[0][1] * y + R[0][2] * z) % 8 == 7
+                and (R[1][0] * x + R[1][1] * y + R[1][2] * z) % 2 == 1
+                and (R[2][0] * x + R[2][1] * y + R[2][2] * z) % 4 == 0
+            ]
+            h3 = [
+                j
+                for j, (x, y, z) in enumerate(c3)
+                if (R[0][0] * x + R[0][1] * y + R[0][2] * z) % 3 == 0
+                and (R[1][0] * x + R[1][1] * y + R[1][2] * z) % 9 == 2
+                and (R[2][0] * x + R[2][1] * y + R[2][2] * z) % 3 == 2
+            ]
+            for i in h2:
+                for j in h3:
+                    covered.add((i, j))
+        assert len(covered) == 288
+
+
+

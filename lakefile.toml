@@ -139,6 +139,18 @@ roots = ["OeisA160324_Conjecture2AllLargeM"]
 moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
+name = "RegularForm123"
+srcDir = "proofs"
+roots = ["RegularForm123"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "OeisA160324_Conjecture2M6M7Complete"
+srcDir = "proofs"
+roots = ["OeisA160324_Conjecture2M6M7Complete"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
 name = "Challenge"
 roots = ["Challenge"]
 

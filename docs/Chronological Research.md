@@ -4,7 +4,7 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>  
 **Upstream Target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, Lean `v4.36.0`, Mathlib `v4.36.0`)  
-**Last Updated:** `2026-12-30` (through **Phase 8C / `v7.0`**, branch `phase8-v7`)
+**Last Updated:** `2026-12-30` (through **Phase 9B / `v8.0-wip`**, branch `phase9-v8`)
 
 > **Purpose:** This living document records the complete end-to-end research and formalization journey from Day 0 through the current state—tracking architecture choices, computational reconnaissance, dead ends and bugs hit, mathematical discoveries, Palomar Registry intake troubleshooting, and every kernel-verified theorem.
 >
@@ -14,18 +14,18 @@
 
 ---
 
-## Live Project Dashboard (`v7.0`, Branch `phase8-v7`)
+## Live Project Dashboard (`v8.0-wip`, Branch `phase9-v8`)
 
 | Metric | Value |
 | :--- | :--- |
-| Proof modules (`proofs/*.lean`) | **`20`** (`19,009` exact LF lines) |
-| Audited theorems (`scripts/check_axioms.lean`) | **`134`** (standard Lean axioms only) |
+| Proof modules (`proofs/*.lean`) | **`23`** (`23,398` exact LF lines) |
+| Audited theorems (`scripts/check_axioms.lean`) | **`146`** (standard Lean axioms only) |
 | Standalone Mathlib4 PR artifacts (`artifacts/*.lean`) | **`2`** (`3,822` lines combined) |
-| JSON verification certificates (`certificates/*.json`) | **`15`** |
-| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`12`** (`9,342` lines combined) |
-| Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`9 passed`** |
-| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`16`** (`mismatches = 0`) |
-| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`v7.0` pushed) |
+| JSON verification certificates (`certificates/*.json`) | **`16`** |
+| Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`13`** |
+| Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`10 passed`** |
+| Palomar Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`16`** (`v7.0` surface on `phase8-v7`; untouched during Phase 9A–9B) |
+| Branch state | `main` (`78a880c`, `v5.0` Palomar), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`v8.0-wip` local only) |
 
 ---
 
@@ -48,7 +48,9 @@
 | **7d** | `v6.0` | 2026-12-29 | `af829b5` | `Conjecture2M5Complete` (`1,422`) | 14 | 14,916 | 129 | Complete `∀ n : ℕ, Conjecture2At 5 n` (Hensel mod `89401`) + Pell/`m=7` spheres + Phase 8 probe |
 | **P3** | `v6.0` | 2026-12-29 | `e281851`–`eb67f29` | — | 14 | 14,916 | 129 | Calibrated archival release, ORCID/Zenodo DOI, 16pp PDF, 14-decl Palomar bundle |
 | **8** | `v7.0` | 2026-12-29 | `f12229c` | `SplitWalkCore` (`1,897`), `S1..S4` (`1,103`), `SplitWalk5713` (`1,093`) | **20** | **19,009** | **134** | Split-Prime Same-Sphere Walk on `{5,7,13}`: `36/455 ≈ 7.912%` + **infinitely many primes `6n+1`** |
-| **8A–8C** | `v7.0` | 2026-12-30 | `phase8-v7` | — | **20** | **19,009** | **134** | 8A/8B recon diagnostics, 16-decl Palomar bundle, `v7.0` monograph PDF, Mathlib4 6-PR plan |
+| **8A–8C** | `v7.0` | 2026-12-30 | `phase8-v7` | — | 20 | 19,009 | 134 | 8A/8B recon diagnostics, 16-decl Palomar bundle, `v7.0` monograph PDF, Mathlib4 6-PR plan |
+| **9A** | `v8.0-wip` | 2026-12-30 | `c793b7f` | `Conjecture2AllLargeM` (`1,406`) | 21 | 20,415 | 139 | Symmetric pairing + Nathanson: Conjecture 2 for all `m ≥ 8`, all `n : ℕ` |
+| **9B** | `v8.0-wip` | 2026-12-30 | `phase9-v8` | `RegularForm123` (`1,203`), `Conjecture2M6M7Complete` (`1,780`) | **23** | **23,398** | **146** | Regular `X²+2Y²+3Z²` + `D=11,951` `4tri` cover: Conjecture 2 for **all `m ≥ 5`, all `n : ℕ`** |
 
 ---
 
@@ -323,11 +325,30 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
   - Verified 2-variable smooth Hensel primes `< 45` for remaining pairs (e.g., `(11, 12)`: `[7, 11, 13, 19, 23, 37, 41]`; `(13, 14)`: `[7, 17, 19, 23, 29, 37, 41, 43]`; `(11, 14)`: `[7, 13, 19, 31, 37, 43]`).
 - **Build Pitfalls Resolved:** Chunked `wits_m8` (`249` entries) into `63`-entry blocks to avoid `maxRecDepth`; copied `private` helpers `winFree_to_c2` / `winFree_of_slack` locally; used `linarith only` / `nlinarith only` and avoided `push_cast` over truncating `ℕ` division (`s ^ 2 / 6`); tightened `conjecture2_large_ge_13` quadratic algebra (`s^2 - 54s - 255 ≥ 2s` for `s ≥ 62`).
 
+### Phase 9B (`v8.0-wip`) — Regular Form `X² + 2Y² + 3Z²` & Conjecture 2 for All `m ≥ 5` (2026-12-30)
+- **Branch:** `phase9-v8` (local commit off `c793b7f`; `main`, `phase7-v6`, and `phase8-v7` untouched, no `git push`).
+- **New Modules (`2` files, `2,983` exact LF lines — `23` total modules, `23,398` total lines, `146` audited theorems):**
+  - `proofs/RegularForm123.lean` (`1,203` exact LF lines, `61,637` bytes) — `2` audited theorems
+  - `proofs/OeisA160324_Conjecture2M6M7Complete.lean` (`1,780` exact LF lines, `154,577` bytes) — `5` audited theorems
+- **Candidate A vs. Candidate B Diagnosis (`colab_jobs/probe_phase9b_m67.py` → `certificates/phase9b_m67_recon.json`, `3.937 s`):**
+  - **Candidate A — Shared `(8, 9, 10)` orthogonal sphere (`S² + T² + U² = 2(336n + 451)`):** No-go for compact pure-kernel cover — `258,048` effective CRT classes required a `768` matrix/cone lower bound.
+  - **Candidate B — Shared `(8, 10, 11)` regular ellipsoid (`X² + 2Y² + 3Z² = 144n + 227`, `det = 6`):** With maximal-order reduced `O(1, 2, 3)` similarities (`R / gcd(D, entries)`) breaking the unreduced Cayley parity lock, the effective CRT space shrinks to just **`288 = 16 × 18` classes**. At **`D = 11,951 = 17 × 19 × 37`**, a **`4tri` partition of `96` matrices (`24` mats/cone)** achieved `100.0%` coverage with `0` empirical failures across `10,000` values of `k`, `500/500` Ankeny `det = 6` checks, and smooth 2-variable Hensel lifting at `q ∈ {17, 19, 37}` for `p₉ + p₁₂`.
+- **Crucial `diag(1, 1, 6)` Separation (`RegularForm123.lean`):**
+  - Standard mod-8 reasoning does **not** rule out `diag(1, 1, 6)` because `11 = 2² + 1² + 6·1² ≡ 3 (mod 8)`.
+  - Instead, we used a 3-line **mod-3 isotropic-outside-radical unimodular invariant**: `∃ v, 3 ∣ Q_G(v) ∧ ¬ (∀ i, 3 ∣ (G *ᵥ v) i)`. On the Ankeny `det = 6` Gram matrix `[[M, 0, 1], [0, q, b], [1, b, c]]` (`M ≡ 11 ≡ 2 mod 3`, `q ≡ 1 mod 24`), `v = ![1, 1, 0]` gives `Q_G(v) = M + q ≡ 0 (mod 3)` while `(G *ᵥ v) 0 = M ≡ 2 ≢ 0 (mod 3)`. On `diag(1, 1, 6)`, `3 ∣ (x² + y² + 6z²)` forces `3 ∣ x ∧ 3 ∣ y`, forcing `3 ∣ (diag(1, 1, 6) *ᵥ v) i` for all `i` — instant contradiction. Both reduced `m₁ = 2` classes are even-valued, contradicting odd `G 0 0 = M`.
+- **Phase 9B Headline Theorems (`[propext, Classical.choice, Quot.sound]`):**
+  - `RegularForm123.genus_1_2_3_represents_diag` and `RegularForm123.regular_1_2_3_of_mod_24` (real-free, Minkowski-free regularity of `X² + 2Y² + 3Z²` on `M % 24 = 11`).
+  - `OeisA160324.subtriple_8_10_11_pos_density_11951` (`∀ k : ℕ, ∃ x y z : ℕ, p₈(x) + p₁₀(y) + p₁₁(z) = 142826401 * k + 82323549`).
+  - `OeisA160324.poly9_add_poly12_surj_mod_142826401` (3-prime smooth Hensel + CRT surjectivity of `p₉ + p₁₂` mod `17² × 19² × 37²`).
+  - `OeisA160324.conjecture2_m6_all_nat` (`∀ n : ℕ, Conjecture2At 6 n`, packed base-128 witnesses `small=7`, `4var=5539`, `3var=1455` + 3-step `poly_step_cover_9b` up to `578,957,059,289,886,437 ≥ 1.734e17`).
+  - `OeisA160324.conjecture2_m7_all_nat` (`∀ n : ℕ, Conjecture2At 7 n`, packed base-128 witnesses `small=17`, `4var=2484` + 3-step `poly_step_cover_9b` up to `810,588,984,691,265,801 ≥ 1.734e17`).
+  - **`OeisA160324.conjecture2_all_m_ge_5`** (`∀ m n : ℕ, 5 ≤ m → Conjecture2At m n`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 (`∀ m > 2, ∀ n : ℕ`) to just the two orders **`m ∈ {3, 4}`**.
+
 ---
 
 ## Complete Module & Certificate Inventory (`v8.0-wip` on `phase9-v8`)
 
-### Proof Modules (`proofs/*.lean`, `21` files, `20,415` lines)
+### Proof Modules (`proofs/*.lean`, `23` files, `23,398` lines)
 | Module | Lines | Phase | Audited Theorems (Cumulative) |
 | :--- | ---: | :---: | :---: |
 | `proofs/GaussEureka.lean` | 1,010 | 1 | 2 |
@@ -350,15 +371,17 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `proofs/OeisA160324_SplitWalkW4_S3.lean` | 276 | 8 | *(via `SplitWalk5713`)* |
 | `proofs/OeisA160324_SplitWalkW4_S4.lean` | 275 | 8 | *(via `SplitWalk5713`)* |
 | `proofs/OeisA160324_SplitWalk5713.lean` | 1,093 | 8 | 3 (134) |
-| `proofs/OeisA160324_Conjecture2AllLargeM.lean` | 1,406 | 9A | 5 (**139**) |
-| **Total (`21` modules)** | **20,415** | **1–9A** | **139** |
+| `proofs/OeisA160324_Conjecture2AllLargeM.lean` | 1,406 | 9A | 5 (139) |
+| `proofs/RegularForm123.lean` | 1,203 | 9B | 2 (141) |
+| `proofs/OeisA160324_Conjecture2M6M7Complete.lean` | 1,780 | 9B | 5 (**146**) |
+| **Total (`23` modules)** | **23,398** | **1–9B** | **146** |
 
 ### Archived Standalone Classical Snapshots (`artifacts/*.lean`)
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
 - `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines) — Complete Fermat–Cauchy Polygonal Number Theorem
 - *(Superseded for distribution by the deduplicated, real-free standalone Reservoir package [`ClassicalNumberTheory` `v0.1.0`](https://github.com/yongkahfai/lean-classical-number-theory), DOI: <https://doi.org/10.5281/zenodo.25778092>.)*
 
-### JSON Verification Certificates (`certificates/*.json`, `15` files)
+### JSON Verification Certificates (`certificates/*.json`, `16` files)
 | Certificate | Bytes | Scope |
 | :--- | ---: | :--- |
 | `bounded_witnesses_smoke.json` | 36,874 | Bounded smoke witnesses |
@@ -376,6 +399,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 | `phase8_split_walk_5713.json` | 377,652 | Phase 8 `{5,7,13}` `38,220/38,220` + `10k` primes (`0` fails) |
 | `phase8a_split_expand_recon.json` | 15,497 | Phase 8A.1 Route A1/A2/`{5,11,13}` split-prime recon |
 | `colab_phase8b_m4_complete.json` | 32,229 | Phase 8B.1 `O(2,5,10;p)` Hecke recon & `8`-vs-`48` pivot |
+| `phase9b_m67_recon.json` | 24,633 | Phase 9B `(8,10,11)` `D=11,951` `4tri` cover (`96` mats, `0` fails) |
 
 ---
 
@@ -394,7 +418,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 ## Open Problems & Phase 9+ Roadmap
 
 1. **Unrestricted Conjecture 1 (`∀ n ∈ ℕ, 0 < a n`):** Currently proved on `36/455 ≈ 7.912%` of $\mathbb{N}$ (covering `12.5%` of all primes $6n+1$) via `{5, 7, 13}`, plus `> 1.013%` via `L13`. Phase 8A.1 showed `{13, 17}` exceeds a practical CI budget (`~50.2 min`) and `{5, 13, 11/17}` hits a `mod 36` boundary gap around `n = 11` (`2M = 134`); a targeted `mod 108` (`R₃²`) patch on only those `11` / `7` triples could unlock `13,116/85,085 ≈ 15.415%` (`21.875%` of primes $6n+1$).
-2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **`m = 5` and ALL `m ≥ 8`** (`conjecture2_m5_and_all_ge_8`, zero exceptions across all `n : ℕ`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 to just the four small orders **`m ∈ {3, 4, 6, 7}`**. Next targets: `m = 6, 7` (via shared regular-ellipsoid `(8, 10, 11) → X² + 2Y² + 3Z² = 144n + 227` or `m = 7` `(8, 10, 14)` / `m = 6` `(7, 10, 12)` + verified 2-variable smooth Hensel primes) and `m = 3, 4`.
+2. **Conjecture 2 (general `m ≥ 3`):** Completely proved for **ALL `m ≥ 5`** (`conjecture2_all_m_ge_5`, zero exceptions across all `n : ℕ`), reducing Zhi-Wei Sun's unrestricted Conjecture 2 to just the two orders **`m ∈ {3, 4}`**. Next targets: `m = 3` (`x² + p₅(y) + p₆(z)`) and `m = 4` (`p₅(x₁) + p₆(x₂) + p₇(x₃) + p₈(x₄)`).
 3. **Conjecture 3 (all `k ≥ 1`):** Verified for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
 4. **Conjecture 4 & Conjecture 5 (general `m ≥ 3`):** Proved unconditionally with `r = 0` positive density for all three consecutive orders `m = 3, 4, 5`; extend `m = 5` to split-prime same-sphere walks and push `m = 7` sphere bijection to positive density.
 5. **Documentation & Release Sync (`v7.0`):** Completed in Phase 8C on `phase8-v7` (`16`-declaration Palomar bundle, `v7.0` monograph PDF, `docs/MATHLIB4_STACKED_PR_PLAN.md`).
