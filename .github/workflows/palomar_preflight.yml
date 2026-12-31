@@ -1,0 +1,24 @@
+name: Palomar preflight
+
+# Runs the Palomar registry's own mechanical checks on the exact commit: it builds the proofs,
+# compares the 18 statements in Challenge.lean with Solution.lean, and replays the proofs with
+# independent kernels. It does not submit or register anything.
+# Manual only, because it is a long run: Actions > Palomar preflight > Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    # Both commit references below must be the same PalomarSubmission commit.
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
