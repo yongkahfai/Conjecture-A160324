@@ -1,19 +1,19 @@
-# Walkthrough: OEIS A160324 Conjectures 1–5, Legendre, Cauchy Polygonal, Dickson Regularity, RegularForm123, `{5, 13}` Split-Prime Walk (`17.026%` of `ℕ`), and Conjecture 2 for All `m ≥ 4` (`v10.0`, Phases 1–11)
+# Walkthrough: OEIS A160324 Conjectures 1–5, Legendre, Cauchy Polygonal, Dickson Regularity, RegularForm123, `{5, 13}` Split-Prime Walk (`17.026%` of `ℕ`), and Conjecture 2 for All `m ≥ 4` (`v10.1`, Phases 1–11)
 
 **Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`, ORCID: `0009-0004-6461-3938`)  
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
-**Zenodo DOI:** <https://doi.org/10.5281/zenodo.25709354>
+**Zenodo Concept DOI:** <https://doi.org/10.5281/zenodo.25709353>
 
-For the bilingual (English / 简体中文) monograph (`v10.0`), research chronicle, standalone Reservoir-ready classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)), and classical packaging reference plan, see:
-- [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md) (`v10.0`)
-- [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex) (`v10.0`)
-- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v10.0`)
+For the bilingual (English / 简体中文) monograph (`v10.1`), research chronicle, standalone Reservoir-ready classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.2.0`, Concept DOI [`10.5281/zenodo.25778091`](https://doi.org/10.5281/zenodo.25778091)), and classical packaging reference plan, see:
+- [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md) (`v10.1`)
+- [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex) (`v10.1`)
+- [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v10.1`)
 - [docs/Chronological Research.md](docs/Chronological%20Research.md)
 - [docs/MATHLIB4_STACKED_PR_PLAN.md](docs/MATHLIB4_STACKED_PR_PLAN.md)
 
 ---
 
-## 1. Exact Line Counts (LF / `wc -l`) & Proof Inventory (`v10.0`)
+## 1. Exact Line Counts (LF / `wc -l`) & Proof Inventory (`v10.1`)
 
 - **Upstream target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`, Lean `v4.36.0`).
 - **All 49 core proof modules (`proofs/*.lean`, 100% `sorry`-free and `native_decide`-free):**
@@ -71,13 +71,13 @@ For the bilingual (English / 简体中文) monograph (`v10.0`), research chronic
 | [proofs/OeisA160324_SplitWalk513_7_29_37_41.lean](proofs/OeisA160324_SplitWalk513_7_29_37_41.lean) | 527 | 31,720 | 5 | 11 |
 | **Total (49 proof modules)** | **34,436** | **4,301,538** | **157** | **1–11** |
 
-- **Archived standalone classical snapshots (NOT in `lakefile.toml`; deduplicated real-free package published at [`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)):**
+- **Archived standalone classical snapshots (NOT in `lakefile.toml`; deduplicated real-free package published at [`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.2.0`, Concept DOI [`10.5281/zenodo.25778091`](https://doi.org/10.5281/zenodo.25778091)):**
   - [artifacts/SumThreeSquares_MathlibPR.lean](artifacts/SumThreeSquares_MathlibPR.lean) (`1,564` lines, `80,313` B)
   - [artifacts/CauchyPolygonal_MathlibPR.lean](artifacts/CauchyPolygonal_MathlibPR.lean) (`2,258` lines, `117,994` B)
 
 ---
 
-## 2. Phase 7–11 (`v6.0`–`v10.0`) Audited Theorems (`54` New; `157` Total)
+## 2. Phase 7–11 (`v6.0`–`v10.1`) Audited Theorems (`54` New; `157` Total)
 
 All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axioms.lean](scripts/check_axioms.lean). The 54 Phase 7–11 theorems are:
 
@@ -120,15 +120,15 @@ All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axi
 
 ---
 
-## 3. Verification & Palomar Release Gates (`v10.0`)
+## 3. Verification & Archival Release Gates (`v10.1`)
 
-- `lakefile.toml` (`version = "10.0.0"`): per-library `moreLeanArgs = ["-DwarningAsError=true"]` on all 49 `proofs/` libraries only (never globally, never on `Challenge` or `Solution`).
-- `.github/workflows/lean_ci.yml`: `timeout-minutes: 120`, covering all 49 proof modules + `Challenge` + `Solution` + both standalone PR snapshots + `#print axioms` + `pytest`.
+- `lakefile.toml` (`version = "10.1.0"`): per-library `moreLeanArgs = ["-DwarningAsError=true"]` on all 49 `proofs/` libraries only (never globally, never on `Challenge` or `Solution`).
+- `.github/workflows/lean_ci.yml`: `timeout-minutes: 120`, job-level `shell: bash`, and `set -euo pipefail` in every bash step (including the piped `#print axioms` audit with exact `157`-theorem count check), covering all 49 proof modules + `Challenge` + `Solution` + both standalone PR snapshots + `#print axioms` + `pytest`.
 - `scripts/verify_lean.ps1 -ChangedOnly` (and `-Full` mode): `[1/4]` comment-stripped forbidden-token audit across all 49 proof modules, `[2/4–3/4]` cached parallel `lake build` with `-DwarningAsError=true`, `[4/4]` 157-theorem `#print axioms` audit (`propext`, `Classical.choice`, `Quot.sound` only).
-- Palomar bundle (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`): **18 flagship declarations**, adding `conjecture1_split_5_13_killers_7_29_37_41`, `conjecture1_split_5_13_nat_density`, and `conjecture1_split_5_13_prime_density` (replacing `conjecture1_split_5_7_13`, which stays audited in `proofs/`). Note: `Challenge.lean` contains 18 intentional statement-only `sorry` stubs for Palomar `lake comparator`; `proofs/*.lean` and `Solution.lean` have zero `sorry`.
+- Palomar-compatible comparator bundle (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`): **18 flagship declarations**, adding `conjecture1_split_5_13_killers_7_29_37_41`, `conjecture1_split_5_13_nat_density`, and `conjecture1_split_5_13_prime_density` (replacing `conjecture1_split_5_7_13`, which stays audited in `proofs/`). The earlier `v5.0.0` Palomar submission was withdrawn and `google-deepmind/formal-conjectures#12029` closed; this repository is archived independently on GitHub/Zenodo. Note: `Challenge.lean` contains 18 intentional statement-only `sorry` stubs for `lake comparator`; `proofs/*.lean` and `Solution.lean` have zero `sorry`.
 - `formalization.yaml` (`v0.4`, `source-based` mode): passes `check-jsonschema` against `v0.4.schema.json`.
 - `pytest -v scripts/verify_witnesses.py`: **`12 passed`** (includes `test_phase11_split_walk_513_certificate`).
-- Open-problem status: unrestricted `conjecture1`, `conjecture2` (order `m = 3`), `conjecture3`, `conjecture4`, and `conjecture5` remain open.
+- **Scope & Prior-Work Status:** `conjecture2_all_m_ge_4` and `conjecture2_iff_conjecture1` provide an **independent Lean 4 formal proof** with standard axioms only (note `proofs/GaussEureka.lean` imports Mathlib real analysis and measure theory; "real-free" applies only to `DicksonRegular2510`, `RegularForm123`, `RegularForm123_ThreeMulOdd`, and `lean-classical-number-theory`). `DicksonRegular2510` and `RegularForm123` are congruence-class representation theorems (`M % 8 = 7, M % 5 = 2`; `M % 24 = 11` and `3 * m0` with odd `m0`). Unrestricted `conjecture1`, `conjecture2` (order `m = 3`), `conjecture3`, and `conjecture4` remain open; unrestricted **`conjecture5`** was **disproved in Lean 4 at `m = 33`** (`lefttosolve2/open-math-agents#15250`, Nov 28, 2026; `google-deepmind/formal-conjectures#10965`, approved Dec 23, 2026), while our `m = 3, 4, 5` positive-density progressions remain valid partial results.
 
 ---
 
@@ -142,7 +142,7 @@ All 103 Phases 1–6 theorems remain unchanged and audited in [scripts/check_axi
 6. **Phase 7a:** `colab_phase7_recon.json` (`10.89 s`): `L13` zero-recursion Bonferroni lower bound `1.01318%` (`1,047` matrices, `0` failures over `k ≤ 10,000`), `conjecture3` witnesses `k ∈ [1..100]` (`max_n = 14,696`).
 7. **Phase 7b:** `colab_phase7b_m5_probe.json` (`4.01 s`): `m = 5` `d = 299` `4tri` cover (`[97, 98, 97, 96]` = `388` matrices, `0` failures over `k ≤ 10,000`).
 8. **Phase 7c:** `colab_phase7c_m4_probe.json` (`16.38 s`): `m = 4` regular ellipsoid `2X² + 5Y² + 10Z²`, full `O(2,5,10)` cover at `Δ = 1309` (`[20, 17, 18, 18, 17, 16, 18, 16]` = `140` matrices, `384/384` classes, `0` failures over `k ≤ 10,000`).
-9. **Phase 7d:** `colab_phase8_mysteries.json`: local obstruction scan for `conjecture5` across `m, q ∈ [2, 120]` (`0` obstructed `m` found), split-prime `m = 3` probe, and `conjecture4` boundary diagnostics.
+9. **Phase 7d:** `colab_phase8_mysteries.json`: local obstruction scan for `conjecture5` across `m, q ∈ [2, 120]` (`0` obstructed `m` found — **caveat:** this checked single-modulus congruence obstructions only, correctly finding none at `m = 33`, whereas the Lean 4 disproof of Conjecture 5 at `m = 33` relies on an inert-prime odd-multiplicity obstruction on `v² + 2u²` norms), split-prime `m = 3` probe, and `conjecture4` boundary diagnostics.
 10. **Phase 8:** `phase8_split_walk_5713.json` (`377,652` B): `{5, 7, 13}` `38,220/38,220` closure (`W_4 = 391`, Layer 2 `→ 409`, Layer 3 `→ 420`) and `10,000 / 10,000` qualifying primes `6n + 1` (`0` failures).
 11. **Phase 8A.1:** `phase8a_split_expand_recon.json` (`15,497` B, `167.14 s`): Route A1 (`{5, 13}` `4tri`, `1,351/1,365`), `{5, 11, 13}`, and Route A2 (`{13, 17}`, `~50.2 min` CI projection) read-only diagnostics.
 12. **Phase 8B.1:** `colab_phase8b_m4_complete.json` (`32,229` B, `21.99 s`): `O(2, 5, 10; p)` Hecke operator audit (`p ∈ {3, 7, 11, 13, 17, 19, 23, 37, 41, 43}`), phantom census (`7` nonneg / `31` interior), and `8`-vs-`48` symmetry-deficit pivot diagnostics.

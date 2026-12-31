@@ -10,6 +10,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - name: Checkout repository
@@ -17,15 +20,19 @@ jobs:
 
       - name: Install elan and Lean toolchain
         run: |
+          set -euo pipefail
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" default "$(cat lean-toolchain)"
 
       - name: Fetch prebuilt Mathlib cache
-        run: lake exe cache get
+        run: |
+          set -euo pipefail
+          lake exe cache get
 
       - name: Comment-stripped forbidden token audit
         run: |
+          set -euo pipefail
           python3 - <<'PY'
           import pathlib, re, sys
           files = [
@@ -120,67 +127,70 @@ jobs:
           PY
 
       - name: Build all proof libraries, Challenge, and Solution
-        run: >-
-          lake build
-          GaussEureka
-          OeisA160324_Target1
-          OeisA160324_Quadratic
-          OeisA160324_SuperQuadratic
-          OeisA160324_SquareDivisors
-          LegendreThreeSquares
-          OeisA160324_MultiLayer
-          CauchyPolygonal
-          OeisA160324_EllipsoidAndC3
-          OeisA160324_OnePercentDensity
-          OeisA160324_M5PositiveDensity
-          DicksonRegular2510
-          OeisA160324_M4PositiveDensity
-          OeisA160324_Conjecture2M5Complete
-          OeisA160324_SplitWalkCore
-          OeisA160324_SplitWalkW4_S1
-          OeisA160324_SplitWalkW4_S2
-          OeisA160324_SplitWalkW4_S3
-          OeisA160324_SplitWalkW4_S4
-          OeisA160324_SplitWalk5713
-          OeisA160324_Conjecture2AllLargeM
-          RegularForm123
-          OeisA160324_Conjecture2M6M7Complete
-          RegularForm123_ThreeMulOdd
-          OeisA160324_Conjecture2M4Base_S1
-          OeisA160324_Conjecture2M4Base_S2
-          OeisA160324_Conjecture2M4Base_S3
-          OeisA160324_Conjecture2M4Base_S4
-          OeisA160324_Conjecture2M4Complete
-          OeisA160324_SplitWalk513Core
-          OeisA160324_SplitWalk513W4_S1
-          OeisA160324_SplitWalk513W4_S2
-          OeisA160324_SplitWalk513W4_S3
-          OeisA160324_SplitWalk513W4_S4
-          OeisA160324_SplitWalk513W4_S5
-          OeisA160324_SplitWalk513W4_S6
-          OeisA160324_SplitWalk513W4_S7
-          OeisA160324_SplitWalk513W4_S8
-          OeisA160324_SplitWalk513W4_S9
-          OeisA160324_SplitWalk513W4_S10
-          OeisA160324_SplitWalk513W4_S11
-          OeisA160324_SplitWalk513W4_S12
-          OeisA160324_SplitWalk513W4_S13
-          OeisA160324_SplitWalk513WStar
-          OeisA160324_SplitWalk513_K7
-          OeisA160324_SplitWalk513_K29
-          OeisA160324_SplitWalk513_K37
-          OeisA160324_SplitWalk513_K41
-          OeisA160324_SplitWalk513_7_29_37_41
-          Challenge
-          Solution
+        run: |
+          set -euo pipefail
+          lake build \
+            GaussEureka \
+            OeisA160324_Target1 \
+            OeisA160324_Quadratic \
+            OeisA160324_SuperQuadratic \
+            OeisA160324_SquareDivisors \
+            LegendreThreeSquares \
+            OeisA160324_MultiLayer \
+            CauchyPolygonal \
+            OeisA160324_EllipsoidAndC3 \
+            OeisA160324_OnePercentDensity \
+            OeisA160324_M5PositiveDensity \
+            DicksonRegular2510 \
+            OeisA160324_M4PositiveDensity \
+            OeisA160324_Conjecture2M5Complete \
+            OeisA160324_SplitWalkCore \
+            OeisA160324_SplitWalkW4_S1 \
+            OeisA160324_SplitWalkW4_S2 \
+            OeisA160324_SplitWalkW4_S3 \
+            OeisA160324_SplitWalkW4_S4 \
+            OeisA160324_SplitWalk5713 \
+            OeisA160324_Conjecture2AllLargeM \
+            RegularForm123 \
+            OeisA160324_Conjecture2M6M7Complete \
+            RegularForm123_ThreeMulOdd \
+            OeisA160324_Conjecture2M4Base_S1 \
+            OeisA160324_Conjecture2M4Base_S2 \
+            OeisA160324_Conjecture2M4Base_S3 \
+            OeisA160324_Conjecture2M4Base_S4 \
+            OeisA160324_Conjecture2M4Complete \
+            OeisA160324_SplitWalk513Core \
+            OeisA160324_SplitWalk513W4_S1 \
+            OeisA160324_SplitWalk513W4_S2 \
+            OeisA160324_SplitWalk513W4_S3 \
+            OeisA160324_SplitWalk513W4_S4 \
+            OeisA160324_SplitWalk513W4_S5 \
+            OeisA160324_SplitWalk513W4_S6 \
+            OeisA160324_SplitWalk513W4_S7 \
+            OeisA160324_SplitWalk513W4_S8 \
+            OeisA160324_SplitWalk513W4_S9 \
+            OeisA160324_SplitWalk513W4_S10 \
+            OeisA160324_SplitWalk513W4_S11 \
+            OeisA160324_SplitWalk513W4_S12 \
+            OeisA160324_SplitWalk513W4_S13 \
+            OeisA160324_SplitWalk513WStar \
+            OeisA160324_SplitWalk513_K7 \
+            OeisA160324_SplitWalk513_K29 \
+            OeisA160324_SplitWalk513_K37 \
+            OeisA160324_SplitWalk513_K41 \
+            OeisA160324_SplitWalk513_7_29_37_41 \
+            Challenge \
+            Solution
 
       - name: Verify standalone Mathlib4 PR artifacts (-DwarningAsError=true)
         run: |
+          set -euo pipefail
           lake env lean -DwarningAsError=true artifacts/SumThreeSquares_MathlibPR.lean
           lake env lean -DwarningAsError=true artifacts/CauchyPolygonal_MathlibPR.lean
 
       - name: Strict warning-as-error compile on all 49 proof modules
         run: |
+          set -euo pipefail
           lake env lean -DwarningAsError=true proofs/GaussEureka.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_Target1.lean
           lake env lean -DwarningAsError=true proofs/OeisA160324_Quadratic.lean
@@ -233,16 +243,26 @@ jobs:
 
       - name: Run #print axioms audit
         run: |
+          set -euo pipefail
           lake env lean scripts/check_axioms.lean | tee axioms.log
           if grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' axioms.log; then
             echo "ERROR: non-standard axiom detected!" >&2
             exit 1
           fi
-          echo "OK: all audited theorems use standard Lean axioms only."
+          count=$(grep -cE 'depends on axioms:|does not depend on any axioms' axioms.log)
+          if [ "$count" -ne 157 ]; then
+            echo "ERROR: expected 157 audited theorems, got $count" >&2
+            exit 1
+          fi
+          echo "OK: all $count audited theorems use standard Lean axioms only."
 
       - name: Set up Python and run exact certificate verifier
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install pytest
-      - run: pytest -v scripts/verify_witnesses.py
+      - run: |
+          set -euo pipefail
+          python -m pip install pytest
+      - run: |
+          set -euo pipefail
+          pytest -v scripts/verify_witnesses.py

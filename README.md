@@ -1,12 +1,12 @@
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Lean 4 Formalization (`v10.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Lean 4 Formalization (`v10.1`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25709354.svg)](https://doi.org/10.5281/zenodo.25709354)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25709353.svg)](https://doi.org/10.5281/zenodo.25709353)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--6461--3938-A6CE39.svg)](https://orcid.org/0009-0004-6461-3938)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`, ORCID: [`0009-0004-6461-3938`](https://orcid.org/0009-0004-6461-3938))
 
-Formal Lean 4 proofs (**49 proof modules, 34,436 exact LF/`wc -l` lines, 157 `#print axioms`-audited theorems**), a published standalone real-free classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.1.0`, DOI [`10.5281/zenodo.25778092`](https://doi.org/10.5281/zenodo.25778092)), GitHub Actions CI, and **18 JSON verification certificates** for **OEIS A160324** (Zhi-Wei Sun, 2009), matching the upstream statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/OEIS/160324.lean`, **Conjectures 1–5**), alongside from-scratch formalizations of **Gauss's Eureka theorem**, **Legendre's complete three-square theorem**, **Cauchy's polygonal number theorem** (`∀ k ≥ 3, ∀ n : ℕ`), **Dickson's regular ternary quadratic form `2X² + 5Y² + 10Z²`** (`M % 8 = 7, M % 5 = 2`), and the **regular ternary quadratic form `X² + 2Y² + 3Z²`** (`M % 24 = 11` and `3 * m0` with odd `m0`):
+Formal Lean 4 proofs (**49 proof modules, 34,436 exact LF/`wc -l` lines, 157 `#print axioms`-audited theorems**), a published standalone real-free classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.2.0`, Concept DOI [`10.5281/zenodo.25778091`](https://doi.org/10.5281/zenodo.25778091)), GitHub Actions CI, and **18 JSON verification certificates** for **OEIS A160324** (Zhi-Wei Sun, 2009), matching the upstream statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/OEIS/160324.lean`, **Conjectures 1–5**), alongside from-scratch formalizations of **Gauss's Eureka theorem**, **Legendre's complete three-square theorem**, **Cauchy's polygonal number theorem** (`∀ k ≥ 3, ∀ n : ℕ`), and congruence-class representation theorems for **`2X² + 5Y² + 10Z²`** (`M % 8 = 7, M % 5 = 2`) and **`X² + 2Y² + 3Z²`** (`M % 24 = 11` and `3 * m0` with odd `m0`):
 
 ```lean
 theorem conjecture2_all_m_ge_4 (m n : ℕ) (hm : 4 ≤ m) : Conjecture2At m n
@@ -36,14 +36,14 @@ theorem conjecture1_infinitely_many_primes (N : ℕ) :
 
 > **Note on `Challenge.lean`:** The `sorry` stubs in [`Challenge.lean`](Challenge.lean) are intentional statement-only interfaces for Palomar's `lake comparator` verification (**18 declarations**). All 49 proof modules under `proofs/` and [`Solution.lean`](Solution.lean) are 100% `sorry`-free and `native_decide`-free, depending solely on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Documentation & Archival Monograph (`v10.0`)
+## Documentation & Archival Monograph (`v10.1`)
 
 - **Bilingual Monograph (English + 简体中文, Phases 1–11):**
   - Markdown: [`docs/WHITEPAPER_A160324_BILINGUAL.md`](docs/WHITEPAPER_A160324_BILINGUAL.md)
   - XeLaTeX source: [`docs/WHITEPAPER_A160324_BILINGUAL.tex`](docs/WHITEPAPER_A160324_BILINGUAL.tex)
   - Compiled PDF: [`docs/WHITEPAPER_A160324_BILINGUAL.pdf`](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
 - **Research Chronicle:** [`docs/Chronological Research.md`](docs/Chronological%20Research.md)
-- **Standalone Reservoir-Ready Classical Package (`ClassicalNumberTheory` `v0.1.0`):** <https://github.com/yongkahfai/lean-classical-number-theory> (DOI: <https://doi.org/10.5281/zenodo.25778092>) — deduplicated, real-free extraction (`3,131` lines, 6 modules, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`) aligned with Mathlib4's mid-2026 standalone-repository guidance.
+- **Standalone Reservoir-Ready Classical Package (`ClassicalNumberTheory` `v0.2.0`):** <https://github.com/yongkahfai/lean-classical-number-theory> (Concept DOI: <https://doi.org/10.5281/zenodo.25778091>) — deduplicated, real-free extraction (`4,281` exact LF lines, `7` modules including `RegularForm123`, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`) aligned with Mathlib4's mid-2026 standalone-repository guidance.
 - **Classical Packaging & Mathlib4 Reference Plan:** [`docs/MATHLIB4_STACKED_PR_PLAN.md`](docs/MATHLIB4_STACKED_PR_PLAN.md)
 - **Verification Walkthrough:** [`WALKTHROUGH.md`](WALKTHROUGH.md)
 - **Citation & Archival Metadata:** [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`formalization.yaml`](formalization.yaml)
@@ -79,27 +79,42 @@ All 49 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `n
    - `conjecture2_all_m_ge_8` via symmetric outside-in pairing, `subtriple_8_10_11_pos_density_11951` (`D = 11,951 = 17 × 19 × 37`, `96` matrices), `conjecture2_m6_all_nat`, `conjecture2_m7_all_nat`, and `conjecture2_all_m_ge_5`.
 9. **Phase 10 (`v9.0`) Results (`RegularForm123_ThreeMulOdd`, `332`; `Conjecture2M4Base_S1..S4`, `2,180`; `Conjecture2M4Complete`, `867`):**
    - `regular_1_2_3_of_three_mul_odd`, signed `(p₅, p₆, p₈)` ellipsoid cover `subtriple_5_6_8_pos_density_125` (`D = 125`, `128` matrices, `96` CRT classes), `poly7_surj_mod_15625`, `conjecture2_m4_all_nat`, **`conjecture2_all_m_ge_4`**, and **`conjecture2_iff_conjecture1`** (reducing unrestricted Conjecture 2 solely to Conjecture 1 at `m = 3`).
-10. **Phase 11 (`v10.0`) Results (`20` new modules, `7,659` exact LF lines, `1,381,518` bytes: `SplitWalk513Core`, `2,041`; `SplitWalk513W4_S1..S13`, `3,597`; `SplitWalk513WStar`, `364`; `SplitWalk513_K7/K29/K37/K41`, `1,130`; `SplitWalk513_7_29_37_41`, `527`):**
+10. **Phase 11 (`v10.0` / `v10.1`) Results (`20` new modules, `7,659` exact LF lines, `1,381,518` bytes: `SplitWalk513Core`, `2,041`; `SplitWalk513W4_S1..S13`, `3,597`; `SplitWalk513WStar`, `364`; `SplitWalk513_K7/K29/K37/K41`, `1,130`; `SplitWalk513_7_29_37_41`, `527`):**
     - **`{5, 13}` Shared `4tri` Mod-36 Base & 4-Hop Avalanche (Zero `mod 108`):** `W_4 = 1,270 / 1,365` states (`5,080` slots, `4,068` zero-`R₃` pure mod-12, `110,685` m12 mats, `3,942` r3 mats across `13` parallel shards) expands via 4-hop tangent-line avalanche (`hops = [40, 25, 10, 6]`) to **`W* = 1,351 / 1,365`**, leaving `B_14 = 14` stubborn pairs.
     - **Four Mod-36 Killer Primes `{7, 29, 37, 41}`:** Following the exact mod-36 killer criterion `(-14/p) ≤ 0` and `(-134/p) = -1` (for `p ≤ 61`), `K7` (`392/392` decoupled), `K29` (`6,075/6,090`, `f2 = 4, f3 = 3, fr3 = 3, it1 = 5`), `K37` (`9,836/9,842`, `f2 = 2, f3 = 4`), and `K41` (`12,050/12,054`, `f2 = 1, f3 = 3`) close all `28,378` triples (`28,353` decoupled, `25` non-decoupled = **`50` Farkas certs** + **`5` Wave-1 `it1`**, `surv = 0`) using `opEscapesP` bitmasks and `O(p²)` sorted projective completeness (`sortedCovers`).
     - **Exact CRT Density Theorems (Zero Square-Divisor Hypothesis):** **`conjecture1_split_5_13_killers_7_29_37_41`**, **`conjecture5_m3_split_5_13_killers_7_29_37_41`**, and **`conjecture2_m3_split_5_13_killers_7_29_37_41`** hold across **`37,452 / 219,965 > 17 / 100` (`≈ 17.0263%` of `ℕ`, `2.15×` Phase 8; `conjecture1_split_5_13_nat_density`)** and **`15 / 64 = 23.4375%` of coprime/prime classes `6n + 1` (`93.75%` of the `{5, 13}` `25%` ceiling; `conjecture1_split_5_13_prime_density`)**, backed by `10,000 / 10,000` qualifying primes (`max_prime = 1,094,407`, `0` failures).
 
-> **Open-Problem Status:** Unrestricted `conjecture1`, `conjecture2` (order `m = 3`), `conjecture3`, `conjecture4`, and `conjecture5` in `google-deepmind/formal-conjectures` remain open research problems in mathematics.
+> **Open-Problem Status:** Unrestricted `conjecture1`, `conjecture2` (order `m = 3`), `conjecture3`, and `conjecture4` in `google-deepmind/formal-conjectures` remain open research problems in mathematics. Unrestricted **`conjecture5`** (that for every `m > 2`, all sufficiently large `n` satisfy `Conjecture5At m n`) was **disproved in Lean 4 at `m = 33`** (polygonal orders `34, 35, 36`) by [`lefttosolve2/open-math-agents#15250`](https://github.com/lefttosolve2/open-math-agents/pull/15250) (merged Nov 28, 2026) and tracked upstream in [`google-deepmind/formal-conjectures#10965`](https://github.com/google-deepmind/formal-conjectures/issues/10965) (approved Dec 23, 2026). Our formalized positive-density progressions for `m = 3, 4, 5` remain valid partial results.
+
+## Prior Work, Archival Status & AI Disclosure
+
+- **Prior Work & Context:**
+  - **Zhi-Wei Sun (`arXiv:0905.0635`, 2009; [OEIS A160324](https://oeis.org/A160324)):** posed Conjectures 1–5; notably already proved the `m = 3` case when negative/generalized indices are allowed.
+  - **[`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (merged Lean 4 proofs):**
+    - Conjecture 5 disproof at `m = 33`: PR `#15250` (merged Nov 28, 2026; upstream `google-deepmind/formal-conjectures#10965`, approved Dec 23, 2026).
+    - Conjecture 2 (`m ≥ 4` and reduction to `m = 3`): PRs `#95512` (Nov 30), `#110705`, `#239245`, `#110140`, `#16279`, `#27384` (through Dec 10, 2026).
+    - Conjecture 1 positive-density walks: PR `#288559` (`23/35`, Dec 15, 2026) and PR `#409735` (`371/455`, Dec 30, 2026).
+    - Conjecture 4: open PR `#292832`.
+  - **Yi Yu (`Zenodo 24769126`, Dec 3, 2026):** symmetric pairing for `m ≥ 22` and `m² + m` bound for Conjecture 4.
+  - **[`Ranbaixin/a160324-square-divisors`](https://github.com/Ranbaixin/a160324-square-divisors):** all square divisors `d > 1` (`≈ 8.8%` of `ℕ`) for Conjecture 1.
+- **Calibration Note:** Our `conjecture2_all_m_ge_4` and `conjecture2_iff_conjecture1` constitute an **independent Lean 4 formal proof** with zero `sorry`, zero `native_decide`, and standard axioms only. We do **not** describe Conjecture 2 in this repository as "real-free", because `proofs/GaussEureka.lean` imports Mathlib real analysis and measure theory; "real-free" applies strictly to `DicksonRegular2510`, `RegularForm123`, `RegularForm123_ThreeMulOdd`, and the separate [`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory) package (`v0.2.0`).
+- **Archival Status:** The earlier `v5.0.0` Palomar Registry submission was withdrawn and upstream issue `google-deepmind/formal-conjectures#12029` closed. This repository is archived as an independent GitHub/Zenodo formalization (Concept DOI [`10.5281/zenodo.25709353`](https://doi.org/10.5281/zenodo.25709353)); the Palomar-compatible `Challenge.lean`/`Solution.lean` comparator bundle is retained for mechanical auditability.
+- **AI Disclosure:** This formalization was developed with assistance from **Gemini** and **Google Antigravity** (used for numerical reconnaissance, proof drafting, and refactoring), under human architecture, mathematical review, and strict mechanical verification by the Lean `4.36.0` kernel (`-DwarningAsError=true`, zero `sorry`/`native_decide`, `#print axioms` audit).
 
 ## Repository Layout
 
 | Path | Description |
 | :--- | :--- |
-| `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}` | Bilingual (EN / 简体中文) `v10.0` monograph in Markdown, XeLaTeX, and compiled PDF. |
-| `docs/Chronological Research.md` | Full research log from Phase 0 through Phase 11 (`v10.0`). |
-| `docs/MATHLIB4_STACKED_PR_PLAN.md` | Classical packaging & Mathlib4 reference plan (extracted to `lean-classical-number-theory` `v0.1.0`). |
+| `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}` | Bilingual (EN / 简体中文) `v10.1` monograph in Markdown, XeLaTeX, and compiled PDF. |
+| `docs/Chronological Research.md` | Full research log from Phase 0 through Phase 11 (`v10.1`). |
+| `docs/MATHLIB4_STACKED_PR_PLAN.md` | Classical packaging & Mathlib4 reference plan (extracted to `lean-classical-number-theory` `v0.2.0`). |
 | `WALKTHROUGH.md` | Sanitized repository walkthrough covering Phases 1–11, 157-theorem axiom audit, exact line counts, and certificates. |
-| `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | Palomar Registry `v10.0` verification bundle (**18 comparator declarations**, `v0.4` metadata schema). |
-| `.zenodo.json`, `CITATION.cff` | Archival Zenodo and CFF `1.2.0` citation metadata (`10.0.0`, ORCID `0009-0004-6461-3938`, DOI `10.5281/zenodo.25709354`). |
+| `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | Palomar-compatible `v10.1` comparator bundle (**18 declarations**, `v0.4` metadata schema). |
+| `.zenodo.json`, `CITATION.cff` | Archival Zenodo and CFF `1.2.0` citation metadata (`10.1.0`, ORCID `0009-0004-6461-3938`, Concept DOI `10.5281/zenodo.25709353`). |
 | `proofs/*.lean` (`49` files, `34,436` lines) | Complete zero-`sorry`, zero-`native_decide` Lean 4 proof suite across Phases 1–11. |
 | `artifacts/SumThreeSquares_MathlibPR.lean` | Archived standalone classical snapshot: Legendre + Gauss's Eureka (`1,564` lines; NOT in `lakefile.toml`). |
 | `artifacts/CauchyPolygonal_MathlibPR.lean` | Archived standalone classical snapshot: Legendre + Eureka + Cauchy Polygonal (`2,258` lines; NOT in `lakefile.toml`). |
-| `.github/workflows/lean_ci.yml` | GitHub Actions workflow (`timeout-minutes: 120`) automating token audit, 49-module `-DwarningAsError=true` build, both standalone PR checks, `#print axioms`, and `pytest`. |
+| `.github/workflows/lean_ci.yml` | GitHub Actions workflow (`timeout-minutes: 120`, `set -euo pipefail`) automating token audit, 49-module `-DwarningAsError=true` build, both standalone PR checks, exact 157-theorem `#print axioms` audit, and `pytest`. |
 | `scripts/verify_lean.ps1` & `check_axioms.lean` | Strict verifier across all 49 Lean modules (`-ChangedOnly` / `-Full`, `157` audited theorems). |
 | `scripts/verify_witnesses.py` | Exact Python `int` witness verifier and `pytest` schema suite (`12 passed`). |
 | `colab_jobs/` & `certificates/` | 15 reconnaissance/emitter scripts (`11,212` lines) and 18 verified JSON certificates (Phases 1–11). |

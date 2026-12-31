@@ -7,7 +7,7 @@ public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Rat.Defs
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Challenge Surface (`v10.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Challenge Surface (`v10.1`)
 
 DISCLAIMER: The `sorry` stubs in this file are intentional statement-only
 interfaces for Palomar's `lake comparator` verification. All 49 proof modules
@@ -19,17 +19,18 @@ Definitions `polygonalNumber`, `pentagonal`, `hexagonal`, and `a` match
 `google-deepmind/formal-conjectures` (`FormalConjectures/OEIS/160324.lean`,
 commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`) verbatim.
 
-Unrestricted OEIS A160324 Conjectures 1, 2 (order `m = 3`), 3, 4, and 5
-remain open. The 18 declarations below formalize Gauss's Eureka theorem,
-Legendre's three-square theorem, Cauchy's polygonal number theorem (`k ≥ 3`),
-Dickson's regular ternary form `2X² + 5Y² + 10Z²`, the regular ternary form
-`X² + 2Y² + 3Z²` (`M % 24 = 11`), Conjecture 2 for ALL `m ≥ 4` and ALL `n : ℕ`,
-the formal equivalence `conjecture2 ↔ conjecture1`, the `{5, 13}` mod-36
-split-prime same-sphere walk with killers `{7, 29, 37, 41}` for Conjecture 1
-(`37,452 / 219,965 ≈ 17.0263%` of `ℕ`, `15 / 64 = 23.4375%` of coprime/prime
-classes `6n + 1`, zero square-divisor hypothesis) plus infinitely many primes
-`6n + 1` with `0 < a n`, and unconditional partial, positive-density,
-polynomial, and unbounded results for Conjectures 1, 3, 4, and 5.
+Unrestricted Conjectures 1, 2 (`m = 3`), 3, and 4 remain open; Conjecture 5
+was disproved in Lean 4 at `m = 33` (`lefttosolve2/open-math-agents#15250`,
+`google-deepmind/formal-conjectures#10965`), while the `m = 3, 4, 5`
+positive-density progressions remain valid. The 18 declarations below formalize
+Gauss's Eureka theorem, Legendre's three-square theorem, Cauchy's polygonal
+number theorem (`k ≥ 3`), congruence-class representation theorems for
+`2X² + 5Y² + 10Z²` (`M % 8 = 7, M % 5 = 2`) and `X² + 2Y² + 3Z²`
+(`M % 24 = 11`), an independent proof of Conjecture 2 for ALL `m ≥ 4` and
+ALL `n : ℕ`, `conjecture2 ↔ conjecture1`, the `{5, 13}` mod-36 split-prime
+walk with killers `{7, 29, 37, 41}` for Conjecture 1 (`37,452/219,965` of `ℕ`,
+`15/64` of coprime/prime `6n + 1`), infinitely many primes `6n + 1`, and
+partial results for Conjectures 1, 3, 4, and 5.
 -/
 
 @[expose] public section

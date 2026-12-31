@@ -29,7 +29,7 @@ public import OeisA160324_SplitWalk513Core
 public import OeisA160324_SplitWalk513_7_29_37_41
 
 /-!
-# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Solution Surface (`v10.0`)
+# OEIS A160324 Conjectures 1–5, Legendre's Three-Square Theorem, Cauchy's Polygonal Number Theorem, Dickson Regularity, and RegularForm123 — Palomar Solution Surface (`v10.1`)
 
 Re-exports all 18 flagship theorems declared in `Challenge.lean` from the 49
 zero-`sorry`, zero-`native_decide` proof modules under `proofs/` (34,436 exact LF
