@@ -53,7 +53,7 @@ sources:
     relationship: "background"
     author_endorsement: "no-response"
     note: "Problem source stating OEIS A160324 Conjectures 1–5. Unrestricted Conjectures 1, 2 (order m = 3), 3, and 4 remain open; Conjecture 5 was disproved in Lean 4 at m = 33 (lefttosolve2/open-math-agents#15250, google-deepmind/formal-conjectures#10965), while our m = 3, 4, 5 positive-density progressions remain valid. This formalization provides an independent Lean 4 proof of Conjecture 2 for all m >= 4 and all n : N, conjecture2_iff_conjecture1, the {5, 13} mod-36 split-prime same-sphere walk with killers {7, 29, 37, 41} for Conjecture 1 (37,452/219,965 ≈ 17.0263% of N, 15/64 = 23.4375% of coprime/prime classes 6n + 1, infinitely many primes 6n + 1), and unconditional partial results."
-  - title: "Mixed sums of squares and triangular numbers (and polygonal number conjectures)"
+  - title: "On universal sums of polygonal numbers"
     authors:
       - "Zhi-Wei Sun"
     id: "arXiv:0905.0635"
@@ -103,7 +103,7 @@ related_formalizations:
     note: "Prior Lean 4 partial formalization for Conjecture 1 covering all square divisors d > 1 (~8.8% of N)."
   - id: "https://github.com/yongkahfai/lean-classical-number-theory"
     relationship: "other"
-    note: "Standalone, real-free Reservoir-ready extraction (ClassicalNumberTheory v0.2.0, 4,281 LF lines, 7 modules, Concept DOI 10.5281/zenodo.25778091) of the classical number-theory theorems."
+    note: "Standalone, real-free Reservoir-ready extraction (ClassicalNumberTheory v0.2.1, 4,280 LF lines, 7 modules, Concept DOI 10.5281/zenodo.25778091) of the classical number-theory theorems."
 
 automation:
   methods:

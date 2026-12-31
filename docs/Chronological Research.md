@@ -4,7 +4,7 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo Concept DOI:** <https://doi.org/10.5281/zenodo.25709353>  
 **Upstream Target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, Lean `v4.36.0`, Mathlib `v4.36.0`)  
-**Last Updated:** `2026-12-31` (through **Phase 11 / `v10.1`**, branch `phase11-v10`)
+**Last Updated:** `2026-12-31` (through **Phase 11 / `v10.1`**, branch `main`)
 
 > **Purpose:** This living document records the complete end-to-end research and formalization journey from Day 0 through the current state—tracking architecture choices, computational reconnaissance, dead ends and bugs hit, mathematical discoveries, Palomar Registry intake troubleshooting, and every kernel-verified theorem.
 >
@@ -16,7 +16,7 @@
 
 ---
 
-## Live Project Dashboard (`v10.1`, Branch `phase11-v10`)
+## Live Project Dashboard (`v10.1`, Branch `main`)
 
 | Metric | Value |
 | :--- | :--- |
@@ -27,7 +27,7 @@
 | Python reconnaissance & emitter scripts (`colab_jobs/*.py`) | **`15`** (`11,212` exact LF lines) |
 | Exact certificate verifier (`pytest -v scripts/verify_witnesses.py`) | **`12 passed`** |
 | Comparator declarations (`Challenge.lean` ↔ `Solution.lean`) | **`18`** (`checked = 40, mismatches = 0` on `phase11-v10`) |
-| Branch state | `main` (`78a880c`, `v5.0`), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`05e5c35`, `v8.0`), `phase10-v9` (`78bb6f7`, `v9.0`), `phase11-v10` (`v10.1`, awaiting green Linux CI before `main` merge/release) |
+| Branch state | `main` (`v10.1` released at `b41e050`, Linux CI green), `phase7-v6` (`eb67f29`, `v6.0`), `phase8-v7` (`a8442ea`, `v7.0`), `phase9-v8` (`05e5c35`, `v8.0`), `phase10-v9` (`78bb6f7`, `v9.0`), `phase11-v10` (`b41e050`, `v10.1`, merged into `main`) |
 
 ---
 
@@ -314,7 +314,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 ### Phase 8C (`v7.0`) — Archival Release, 16-Declaration Palomar Bundle & Standalone Classical Package (2026-12-30)
 - **Branch:** `phase8-v7` (keeping `main` at `78a880c8` and `phase7-v6` at `eb67f29` untouched).
 - Upgraded `lakefile.toml` to `version = "7.0.0"`, `Challenge.lean` / `Solution.lean` / `comparator.json` / `formalization.yaml` to **`16` flagship declarations** (adding `conjecture1_split_5_7_13` and `conjecture1_infinitely_many_primes`), `.zenodo.json` / `CITATION.cff` to `7.0.0`, `README.md` / `WALKTHROUGH.md` / bilingual monograph PDF to `v7.0`, and authored `docs/MATHLIB4_STACKED_PR_PLAN.md` (6-module reference decomposition).
-- In alignment with Mathlib4's mid-2026 `#use-of-ai` standalone-repository guidance, extracted and published the deduplicated, real-free classical theorems as the standalone Reservoir-ready Lake package **`ClassicalNumberTheory`** (initially `v0.1.0`, now `v0.2.0` with `RegularForm123` / `4,281` LF lines across `7` modules): <https://github.com/yongkahfai/lean-classical-number-theory> (zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
+- In alignment with Mathlib4's mid-2026 `#use-of-ai` standalone-repository guidance, extracted and published the deduplicated, real-free classical theorems as the standalone Reservoir-ready Lake package **`ClassicalNumberTheory`** (initially `v0.1.0`, now `v0.2.1` with `RegularForm123` / `4,280` LF lines across `7` modules): <https://github.com/yongkahfai/lean-classical-number-theory> (zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
 - Zero edits to any of the `20` `proofs/*.lean` modules (`19,009` exact LF lines, `134` audited theorems).
 
 ### Phase 9A (`v8.0-wip`) — Conjecture 2 for All `m ≥ 8` and All `n : ℕ` (2026-12-30)
@@ -433,9 +433,16 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
   3. **Concept DOI (`M1`), AI disclosure (`M2`), CI `pipefail` (`M3`), & M5 caveat:** Standardized repository DOI on Concept DOI `10.5281/zenodo.25709353` (and `ClassicalNumberTheory` on `v0.2.0` / Concept DOI `10.5281/zenodo.25778091`); added explicit Gemini / Google Antigravity disclosure across `README.md`, whitepaper, and chronicle; added `shell: bash`, `set -euo pipefail`, and exact `157`-theorem count check to `.github/workflows/lean_ci.yml`; documented the single-modulus scan caveat for `colab_phase8_mysteries.json`.
   4. **Stale counts & whitepaper PDF rebuild:** Updated Section 1 Scope Boundary (`conjecture5_m3_split_5_13_killers_7_29_37_41`), Section 7.5 CI stats (`49` modules, `34,436` lines, `157` theorems, `12 passed`), Phase 4 "even classes" wording, and bumped `lakefile.toml`, `CITATION.cff`, and `.zenodo.json` to `10.1.0` (`v10.1`). Rebuilt `docs/WHITEPAPER_A160324_BILINGUAL.pdf` via two-pass XeLaTeX on Colab (`OVERFULL_COUNT=0`, `UNDEFINED_WARNINGS=0`).
 
+### Text corrections on `main` after `v10.1` (2026-12-31)
+- Text and metadata only, prepared with assistance from Claude Code. No Lean file changed and the version stays `10.1.0`.
+- Corrected the title and journal reference of `arXiv:0905.0635` (*On universal sums of polygonal numbers*, Sci. China Math. 58 (2015), 1367–1396).
+- Updated the branch dashboard, and the `ClassicalNumberTheory` references to `v0.2.1` (`4,280` LF lines).
+- Described `formal-conjectures#10965` as an approved pull request that is not yet merged.
+- Rebuilt `docs/WHITEPAPER_A160324_BILINGUAL.pdf` on Colab with three XeLaTeX passes (22 pages, no overfull boxes or undefined references).
+
 ---
 
-## Complete Module & Certificate Inventory (`v10.1` on `phase11-v10`)
+## Complete Module & Certificate Inventory (`v10.1` on `main`)
 
 ### Proof Modules (`proofs/*.lean`, `49` files, `34,436` lines)
 | Module | Lines | Phase | Audited Theorems (Cumulative) |
@@ -483,7 +490,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 ### Archived Standalone Classical Snapshots (`artifacts/*.lean`)
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
 - `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines) — Complete Fermat–Cauchy Polygonal Number Theorem
-- *(Superseded for distribution by the deduplicated, real-free standalone Reservoir package [`ClassicalNumberTheory` `v0.2.0`](https://github.com/yongkahfai/lean-classical-number-theory), Concept DOI: <https://doi.org/10.5281/zenodo.25778091>.)*
+- *(Superseded for distribution by the deduplicated, real-free standalone Reservoir package [`ClassicalNumberTheory` `v0.2.1`](https://github.com/yongkahfai/lean-classical-number-theory), Concept DOI: <https://doi.org/10.5281/zenodo.25778091>.)*
 
 ### JSON Verification Certificates (`certificates/*.json`, `18` files)
 | Certificate | Bytes | Scope |
@@ -529,7 +536,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 3. **Conjecture 3 (all `k ≥ 1` — OPEN):** Verified here for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
 4. **Conjecture 4 (general `m > 2, n ≥ 0` — OPEN):** Proved here for all `m > 2, n ≤ m(m + 3)` plus unbounded bands and positive-density APs at `m = 3, 4, 5` (see also Yi Yu `Zenodo 24769126`, Dec 3, 2026, and open PR `lefttosolve2/open-math-agents#292832`).
 5. **Conjecture 5 (all `m > 2`, all sufficiently large `n` — DISPROVED at `m = 33`):** Disproved in Lean 4 at `m = 33` (polygonal orders `34, 35, 36`) by `lefttosolve2/open-math-agents#15250` (Nov 28, 2026) and tracked upstream in `google-deepmind/formal-conjectures#10965` (approved Dec 23, 2026). Our formalized positive-density progressions for `m = 3, 4, 5` remain valid partial results.
-6. **Standalone Classical Package (Aligned with Mathlib4 `#use-of-ai` Policy):** Published as [`ClassicalNumberTheory` `v0.2.0`](https://github.com/yongkahfai/lean-classical-number-theory) (`4,281` LF lines, `7` modules including `RegularForm123`, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
+6. **Standalone Classical Package (Aligned with Mathlib4 `#use-of-ai` Policy):** Published as [`ClassicalNumberTheory` `v0.2.1`](https://github.com/yongkahfai/lean-classical-number-theory) (`4,280` LF lines, `7` modules including `RegularForm123`, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
 
 ---
 
