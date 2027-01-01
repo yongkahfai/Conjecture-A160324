@@ -5,6 +5,13 @@ version: "10.1.0"
 date-released: "2026-12-31"
 license: "Apache-2.0"
 doi: "10.5281/zenodo.25709353"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25709353"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25831890"
+    description: "Version DOI (v10.1)"
 repository-code: "https://github.com/yongkahfai/Conjecture-A160324"
 authors:
   - family-names: "Yong"
