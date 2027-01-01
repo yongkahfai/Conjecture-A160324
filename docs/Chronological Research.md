@@ -4,15 +4,15 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo Concept DOI:** <https://doi.org/10.5281/zenodo.25709353>  
 **Upstream Target:** `FormalConjectures.OEIS.«160324»` (`google-deepmind/formal-conjectures`, Lean `v4.36.0`, Mathlib `v4.36.0`)  
-**Last Updated:** `2026-12-31` (through **Phase 11 / `v10.1`**, branch `main`)
+**Last Updated:** `2027-01-01` (through **Phase 11 / `v10.1`**, branch `main`)
 
 > **Purpose:** This living document records the complete end-to-end research and formalization journey from Day 0 through the current state—tracking architecture choices, computational reconnaissance, dead ends and bugs hit, mathematical discoveries, Palomar Registry intake troubleshooting, and every kernel-verified theorem.
 >
-> **Provenance & AI Disclosure:** Phases 1–8 were **reconstructed retrospectively** from git history and artifacts when this chronicle was first committed after Phase 8, and maintained incrementally from Phase 8A onward. This formalization was developed with assistance from **Gemini** and **Google Antigravity** (used for numerical reconnaissance, proof drafting, and refactoring), under human architecture, mathematical review, and strict mechanical verification in Lean `4.36.0`.
+> **Provenance & AI Disclosure:** Phases 1–8 were **reconstructed retrospectively** from git history and artifacts when this chronicle was first committed after Phase 8, and maintained incrementally from Phase 8A onward. This formalization was developed with assistance from **Gemini** and **Google Antigravity** (used for numerical reconnaissance, proof drafting, and refactoring), under human architecture, mathematical review, and strict mechanical verification in Lean `4.36.0`. **Claude Code** assisted later with text and metadata corrections, a CI preflight workflow, and a dependency trace; it did not write or change any proof in `proofs/`.
 >
 > **Verification Standard:** Every proof module under `proofs/*.lean` begins with `module`, compiles with `-DwarningAsError=true` under default `maxHeartbeats` (`200000`), and contains **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero `decide +native`**, **zero custom `axiom`**, **zero `set_option`**, and **zero `termination_by`** (in Phase 7+/8/9/10/11 modules and all `Challenge.lean`-bound helpers). Every headline theorem is audited via `#print axioms` and depends strictly on subsets of `[propext, Classical.choice, Quot.sound]`.
 >
-> **Honesty & Scope Note:** This repository provides an **independent Lean 4 formal proof** of **Conjecture 2 for all `m ≥ 4` and all `n : ℕ`**, together with the formal equivalence **`conjecture2 ↔ conjecture1`** (standard axioms only; note `proofs/GaussEureka.lean` imports Mathlib real analysis and measure theory, so "real-free" applies strictly to `DicksonRegular2510`, `RegularForm123`, `RegularForm123_ThreeMulOdd`, and the separate `lean-classical-number-theory` library), plus unconditional partial, asymptotic-density, and infinite-prime results, and from-scratch formalizations of classical theorems (Gauss's Eureka Theorem, Legendre's Three-Square Theorem, the Fermat–Cauchy Polygonal Number Theorem, and congruence-class representation theorems for `2X² + 5Y² + 10Z²` on `M % 8 = 7, M % 5 = 2` and `X² + 2Y² + 3Z²` on `24k + 11` and `3(2k + 1)`). Unrestricted **Conjecture 1** (all `n ∈ ℕ`), **Conjecture 2 at `m = 3`**, **Conjecture 3** (all `k ≥ 1`), and **Conjecture 4** (all `m > 2, n ≥ 0`) remain **open**. Unrestricted **Conjecture 5** (that for every `m > 2`, all sufficiently large `n` satisfy `Conjecture5At m n`) was **disproved in Lean 4 at `m = 33`** by `lefttosolve2/open-math-agents#15250` (Nov 28, 2026) and tracked upstream in `google-deepmind/formal-conjectures#10965` (approved Dec 23, 2026), while our formalized positive-density progressions for `m = 3, 4, 5` remain valid partial results. The earlier `v5.0.0` Palomar submission was withdrawn and `google-deepmind/formal-conjectures#12029` closed; this repository is archived as an independent GitHub/Zenodo formalization.
+> **Honesty & Scope Note:** This repository provides an **independent Lean 4 formal proof** of **Conjecture 2 for all `m ≥ 4` and all `n : ℕ`**, together with the formal equivalence **`conjecture2 ↔ conjecture1`** (standard axioms only; the proofs depend on real and complex analysis through Mathlib's Dirichlet and Minkowski theorems, and only the 3D Hermite and genus-reduction lemmas of `DicksonRegular2510` and `RegularForm123` avoid real analysis), plus unconditional partial, asymptotic-density, and infinite-prime results, and from-scratch formalizations of classical theorems (Gauss's Eureka Theorem, Legendre's Three-Square Theorem, the Fermat–Cauchy Polygonal Number Theorem, and congruence-class representation theorems for `2X² + 5Y² + 10Z²` on `M % 8 = 7, M % 5 = 2` and `X² + 2Y² + 3Z²` on `24k + 11` and `3(2k + 1)`). Unrestricted **Conjecture 1** (all `n ∈ ℕ`), **Conjecture 2 at `m = 3`**, **Conjecture 3** (all `k ≥ 1`), and **Conjecture 4** (all `m > 2, n ≥ 0`) remain **open**. Unrestricted **Conjecture 5** (that for every `m > 2`, all sufficiently large `n` satisfy `Conjecture5At m n`) was **disproved in Lean 4 at `m = 33`** by `lefttosolve2/open-math-agents#15250` (Nov 28, 2026) and tracked upstream in `google-deepmind/formal-conjectures#10965` (approved Dec 23, 2026), while our formalized positive-density progressions for `m = 3, 4, 5` remain valid partial results. The earlier `v5.0.0` Palomar submission was withdrawn and `google-deepmind/formal-conjectures#12029` closed; this repository is archived as an independent GitHub/Zenodo formalization.
 
 ---
 
@@ -219,9 +219,9 @@ Because `main` (`78a880c`) was queued for Palomar `v5.0` review, all Phase 7 wor
 - **Reconnaissance:** `colab_jobs/probe_m4_regular2510.py` → `certificates/colab_phase7c_m4_probe.json` (`16.38 s`).
 - **Discovery — Eliminating the `CRT8 = 50%` Obstruction:** Replacing `(5, 15, 3)` with the regular ternary form $2X^2 + 5Y^2 + 10Z^2 = 120(p_5(x_1) + p_6(x_2) + p_7(x_3)) + 47$ (via $X = 10x_2 + 5x_3 - 4, Y = 6x_1 - 1, Z = 2x_2 - 5x_3 + 1$) shrank the effective congruence space to just **`384 = 16 × 12 × 2` classes**, with both seeds $M_0 = 47$ and $M_0 = 23$ lying outside Dickson's exceptional set $E(2, 5, 10) = \{8k+3\} \cup \{25^s(5t \pm 1)\}$. Composing primitive `diag(2, 5, 10)` automorphs hit `100.0%` (`384/384`) at **`Δ = 1309 = 7 × 11 × 17`** with only **`140` matrices** (`[20, 17, 18, 18, 17, 16, 18, 16]`, `8tri`).
 - **Results:**
-  - **`DicksonRegular2510.lean`:** Elementary, Minkowski-free from-scratch proof of `genus_2_5_10_represents_diag` (3D Hermite bound $m_1 \le 6$ + orthogonal splitting) and **`dickson_2_5_10_of_mod_40`** ($\forall M, M \equiv 7 \pmod 8 \land M \equiv 2 \pmod 5 \implies \exists X, Y, Z \in \mathbb{Z}, 2X^2 + 5Y^2 + 10Z^2 = M$).
+  - **`DicksonRegular2510.lean`:** Minkowski-free from-scratch proof of `genus_2_5_10_represents_diag` (3D Hermite bound $m_1 \le 6$ + orthogonal splitting, without real analysis) and, using Mathlib's Dirichlet theorem, **`dickson_2_5_10_of_mod_40`** ($\forall M, M \equiv 7 \pmod 8 \land M \equiv 2 \pmod 5 \implies \exists X, Y, Z \in \mathbb{Z}, 2X^2 + 5Y^2 + 10Z^2 = M$).
   - **`OeisA160324_M4PositiveDensity.lean`:** `m4_regular_ellipsoid_int`, `m4_of_regular_cone`, and **`conjecture5_m4_pos_density_1309`** (`1713481k + 671113`, density `1/1309²`), plus `conjecture4_m4_pos_density_1309` and `conjecture2_m4_pos_density_1309`.
-  - **Milestone:** Unconditional zero-remainder (`r = 0`) positive asymptotic density proved for **all three consecutive orders `m = 3, 4, 5`**.
+  - **Result:** Unconditional zero-remainder (`r = 0`) positive asymptotic density proved for **all three consecutive orders `m = 3, 4, 5`**.
 
 #### Phase 7d — Complete Resolution of Conjecture 2 at `m = 5` (`∀ n : ℕ`) & Phase 8 Mystery Probe (`af829b5`)
 - **Module:** `proofs/OeisA160324_Conjecture2M5Complete.lean` (`1,422` lines) — **5 new theorems (`129` total)**
@@ -314,7 +314,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 ### Phase 8C (`v7.0`) — Archival Release, 16-Declaration Palomar Bundle & Standalone Classical Package (2026-12-30)
 - **Branch:** `phase8-v7` (keeping `main` at `78a880c8` and `phase7-v6` at `eb67f29` untouched).
 - Upgraded `lakefile.toml` to `version = "7.0.0"`, `Challenge.lean` / `Solution.lean` / `comparator.json` / `formalization.yaml` to **`16` flagship declarations** (adding `conjecture1_split_5_7_13` and `conjecture1_infinitely_many_primes`), `.zenodo.json` / `CITATION.cff` to `7.0.0`, `README.md` / `WALKTHROUGH.md` / bilingual monograph PDF to `v7.0`, and authored `docs/MATHLIB4_STACKED_PR_PLAN.md` (6-module reference decomposition).
-- In alignment with Mathlib4's mid-2026 `#use-of-ai` standalone-repository guidance, extracted and published the deduplicated, real-free classical theorems as the standalone Reservoir-ready Lake package **`ClassicalNumberTheory`** (initially `v0.1.0`, now `v0.2.1` with `RegularForm123` / `4,280` LF lines across `7` modules): <https://github.com/yongkahfai/lean-classical-number-theory> (zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
+- In alignment with Mathlib4's mid-2026 `#use-of-ai` standalone-repository guidance, extracted and published the deduplicated classical theorems as the standalone Reservoir-ready Lake package **`ClassicalNumberTheory`** (initially `v0.1.0`, now `v0.2.1` with `RegularForm123` / `4,280` LF lines across `7` modules): <https://github.com/yongkahfai/lean-classical-number-theory> (no direct reference to `ℝ`, `MeasureTheory`, or `FreeModule.PID`, Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
 - Zero edits to any of the `20` `proofs/*.lean` modules (`19,009` exact LF lines, `134` audited theorems).
 
 ### Phase 9A (`v8.0-wip`) — Conjecture 2 for All `m ≥ 8` and All `n : ℕ` (2026-12-30)
@@ -344,7 +344,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
   - Standard mod-8 reasoning does **not** rule out `diag(1, 1, 6)` because `11 = 2² + 1² + 6·1² ≡ 3 (mod 8)`.
   - Instead, we used a 3-line **mod-3 isotropic-outside-radical unimodular invariant**: `∃ v, 3 ∣ Q_G(v) ∧ ¬ (∀ i, 3 ∣ (G *ᵥ v) i)`. On the Ankeny `det = 6` Gram matrix `[[M, 0, 1], [0, q, b], [1, b, c]]` (`M ≡ 11 ≡ 2 mod 3`, `q ≡ 1 mod 24`), `v = ![1, 1, 0]` gives `Q_G(v) = M + q ≡ 0 (mod 3)` while `(G *ᵥ v) 0 = M ≡ 2 ≢ 0 (mod 3)`. On `diag(1, 1, 6)`, `3 ∣ (x² + y² + 6z²)` forces `3 ∣ x ∧ 3 ∣ y`, forcing `3 ∣ (diag(1, 1, 6) *ᵥ v) i` for all `i` — instant contradiction. Both reduced `m₁ = 2` classes are even-valued, contradicting odd `G 0 0 = M`.
 - **Phase 9B Headline Theorems (`[propext, Classical.choice, Quot.sound]`):**
-  - `RegularForm123.genus_1_2_3_represents_diag` and `RegularForm123.regular_1_2_3_of_mod_24` (real-free, Minkowski-free regularity of `X² + 2Y² + 3Z²` on `M % 24 = 11`).
+  - `RegularForm123.genus_1_2_3_represents_diag` and `RegularForm123.regular_1_2_3_of_mod_24` (Minkowski-free representation by `X² + 2Y² + 3Z²` for `M % 24 = 11`; the genus lemma avoids real analysis, the representation theorem uses Mathlib's Dirichlet theorem).
   - `OeisA160324.subtriple_8_10_11_pos_density_11951` (`∀ k : ℕ, ∃ x y z : ℕ, p₈(x) + p₁₀(y) + p₁₁(z) = 142826401 * k + 82323549`).
   - `OeisA160324.poly9_add_poly12_surj_mod_142826401` (3-prime smooth Hensel + CRT surjectivity of `p₉ + p₁₂` mod `17² × 19² × 37²`).
   - `OeisA160324.conjecture2_m6_all_nat` (`∀ n : ℕ, Conjecture2At 6 n`, packed base-128 witnesses `small=7`, `4var=5539`, `3var=1455` + 3-step `poly_step_cover_9b` up to `578,957,059,289,886,437 ≥ 1.734e17`).
@@ -440,6 +440,14 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 - Described `formal-conjectures#10965` as an approved pull request that is not yet merged.
 - Rebuilt `docs/WHITEPAPER_A160324_BILINGUAL.pdf` on Colab with three XeLaTeX passes (22 pages, no overfull boxes or undefined references).
 
+### Dependency trace, wording, and foundation citations (2027-01-01)
+- **Branch:** `phase11-v10`, first moved forward to `main` at `762bd3a`. Text and metadata only, prepared with assistance from Claude Code. No Lean file changed and the version stays `10.1.0`.
+- Traced the constants in the compiled proof terms of 18 modules. The 3D Hermite and genus-reduction lemmas do not reach `Real`, `Complex`, `LSeries`, or `MeasureTheory`. `dickson_2_5_10_of_mod_40`, `regular_1_2_3_of_mod_24`, and `regular_1_2_3_of_three_mul_odd` reach all four through Mathlib's Dirichlet theorem, so the earlier description of their modules as "real-free" was too broad and has been removed.
+- `gauss_eureka`, `legendre_sum_three_squares_iff`, `nathanson_cauchy_lemma`, and `cauchy_polygonal_number_theorem` use both Dirichlet's and Minkowski's theorems. The soundness lemmas of the split-prime walk reach `Real` only through Mathlib's norm on `ℤ`.
+- For the split-prime and Conjecture 2 headline theorems, whose modules were not compiled on the tracing machine, the dependencies were read from the lemmas their source calls.
+- Added earlier formalizations of the classical foundation theorems to `README.md`, `formalization.yaml`, and the whitepaper, separate from the prior work on the A160324 conjectures.
+- The whitepaper `.md` and `.tex` were updated. No XeLaTeX installation was available, so `docs/WHITEPAPER_A160324_BILINGUAL.pdf` still shows the text of 2026-12-31 until it is rebuilt.
+
 ---
 
 ## Complete Module & Certificate Inventory (`v10.1` on `main`)
@@ -490,7 +498,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 ### Archived Standalone Classical Snapshots (`artifacts/*.lean`)
 - `artifacts/SumThreeSquares_MathlibPR.lean` (`1,564` lines) — Complete Legendre Three-Square Theorem
 - `artifacts/CauchyPolygonal_MathlibPR.lean` (`2,258` lines) — Complete Fermat–Cauchy Polygonal Number Theorem
-- *(Superseded for distribution by the deduplicated, real-free standalone Reservoir package [`ClassicalNumberTheory` `v0.2.1`](https://github.com/yongkahfai/lean-classical-number-theory), Concept DOI: <https://doi.org/10.5281/zenodo.25778091>.)*
+- *(Superseded for distribution by the deduplicated standalone Reservoir package [`ClassicalNumberTheory` `v0.2.1`](https://github.com/yongkahfai/lean-classical-number-theory), Concept DOI: <https://doi.org/10.5281/zenodo.25778091>.)*
 
 ### JSON Verification Certificates (`certificates/*.json`, `18` files)
 | Certificate | Bytes | Scope |
@@ -536,7 +544,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 3. **Conjecture 3 (all `k ≥ 1` — OPEN):** Verified here for `1 ≤ k ≤ 100` (`max_n = 14,696`) + unboundedness (`∀ M, ∃ n, M ≤ a n`).
 4. **Conjecture 4 (general `m > 2, n ≥ 0` — OPEN):** Proved here for all `m > 2, n ≤ m(m + 3)` plus unbounded bands and positive-density APs at `m = 3, 4, 5` (see also Yi Yu `Zenodo 24769126`, Dec 3, 2026, and open PR `lefttosolve2/open-math-agents#292832`).
 5. **Conjecture 5 (all `m > 2`, all sufficiently large `n` — DISPROVED at `m = 33`):** Disproved in Lean 4 at `m = 33` (polygonal orders `34, 35, 36`) by `lefttosolve2/open-math-agents#15250` (Nov 28, 2026) and tracked upstream in `google-deepmind/formal-conjectures#10965` (approved Dec 23, 2026). Our formalized positive-density progressions for `m = 3, 4, 5` remain valid partial results.
-6. **Standalone Classical Package (Aligned with Mathlib4 `#use-of-ai` Policy):** Published as [`ClassicalNumberTheory` `v0.2.1`](https://github.com/yongkahfai/lean-classical-number-theory) (`4,280` LF lines, `7` modules including `RegularForm123`, zero `ℝ` / `MeasureTheory` / `FreeModule.PID`, Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
+6. **Standalone Classical Package (Aligned with Mathlib4 `#use-of-ai` Policy):** Published as [`ClassicalNumberTheory` `v0.2.1`](https://github.com/yongkahfai/lean-classical-number-theory) (`4,280` LF lines, `7` modules including `RegularForm123`; no direct reference to `ℝ`, `MeasureTheory`, or `FreeModule.PID`; its representation theorems still depend on real and complex analysis through Mathlib's Dirichlet theorem; Concept DOI: <https://doi.org/10.5281/zenodo.25778091>).
 
 ---
 
