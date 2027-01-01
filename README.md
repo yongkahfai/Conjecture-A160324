@@ -6,7 +6,7 @@
 
 **Author / 作者：** Jeff Yong Kah Fai (杨家辉) (`yongkahfai`, ORCID: [`0009-0004-6461-3938`](https://orcid.org/0009-0004-6461-3938))
 
-Formal Lean 4 proofs (**49 proof modules, 34,436 exact LF/`wc -l` lines, 157 `#print axioms`-audited theorems**), a published standalone classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.2.1`, Concept DOI [`10.5281/zenodo.25778091`](https://doi.org/10.5281/zenodo.25778091)), GitHub Actions CI, and **18 JSON verification certificates** for **OEIS A160324** (Zhi-Wei Sun, 2009), matching the upstream statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/OEIS/160324.lean`, **Conjectures 1–5**), alongside from-scratch formalizations of **Gauss's Eureka theorem**, **Legendre's complete three-square theorem**, **Cauchy's polygonal number theorem** (`∀ k ≥ 3, ∀ n : ℕ`), and congruence-class representation theorems for **`2X² + 5Y² + 10Z²`** (`M % 8 = 7, M % 5 = 2`) and **`X² + 2Y² + 3Z²`** (`M % 24 = 11` and `3 * m0` with odd `m0`):
+Formal Lean 4 proofs (**49 proof modules, 34,436 exact LF/`wc -l` lines, 157 `#print axioms`-audited theorems**), a published standalone classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.2.1`, Concept DOI [`10.5281/zenodo.25778091`](https://doi.org/10.5281/zenodo.25778091)), GitHub Actions CI, and **18 JSON verification certificates** for **OEIS A160324** (Zhi-Wei Sun, 2009), matching the upstream statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/OEIS/160324.lean`, **Conjectures 1–5**), alongside formalizations of **Gauss's Eureka theorem**, **Legendre's complete three-square theorem**, **Cauchy's polygonal number theorem** (`∀ k ≥ 3, ∀ n : ℕ`), and congruence-class representation theorems for **`2X² + 5Y² + 10Z²`** (`M % 8 = 7, M % 5 = 2`) and **`X² + 2Y² + 3Z²`** (`M % 24 = 11` and `3 * m0` with odd `m0`):
 
 ```lean
 theorem conjecture2_all_m_ge_4 (m n : ℕ) (hm : 4 ≤ m) : Conjecture2At m n
@@ -36,9 +36,9 @@ theorem conjecture1_infinitely_many_primes (N : ℕ) :
 
 > **Note on `Challenge.lean`:** The `sorry` stubs in [`Challenge.lean`](Challenge.lean) are intentional statement-only interfaces for Palomar's `lake comparator` verification (**18 declarations**). All 49 proof modules under `proofs/` and [`Solution.lean`](Solution.lean) are 100% `sorry`-free and `native_decide`-free, depending solely on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Documentation & Archival Monograph (`v10.1`)
+## Documentation (`v10.1`)
 
-- **Bilingual Monograph (English + 简体中文, Phases 1–11):**
+- **Whitepaper (English + 简体中文):** *Sun's Conjectures on Sums of Polygonal Numbers in Lean 4*. Start here for the method, a worked example, and a comparison with earlier work.
   - Markdown: [`docs/WHITEPAPER_A160324_BILINGUAL.md`](docs/WHITEPAPER_A160324_BILINGUAL.md)
   - XeLaTeX source: [`docs/WHITEPAPER_A160324_BILINGUAL.tex`](docs/WHITEPAPER_A160324_BILINGUAL.tex)
   - Compiled PDF: [`docs/WHITEPAPER_A160324_BILINGUAL.pdf`](docs/WHITEPAPER_A160324_BILINGUAL.pdf)
@@ -55,7 +55,7 @@ theorem conjecture1_infinitely_many_primes (N : ℕ) :
 
 All 49 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `native_decide`, default `maxHeartbeats`, and standard axioms `[propext, Classical.choice, Quot.sound]` (or strict subsets) only:
 
-1. **From-Scratch Classical Formalizations (`GaussEureka.lean`, `1,010`; `SquareDivisors.lean`, `1,959`; `LegendreThreeSquares.lean`, `351`; `CauchyPolygonal.lean`, `683`; `DicksonRegular2510.lean`, `1,111`; `RegularForm123.lean`, `1,203`; `RegularForm123_ThreeMulOdd.lean`, `332`):**
+1. **Classical Formalizations (`GaussEureka.lean`, `1,010`; `SquareDivisors.lean`, `1,959`; `LegendreThreeSquares.lean`, `351`; `CauchyPolygonal.lean`, `683`; `DicksonRegular2510.lean`, `1,111`; `RegularForm123.lean`, `1,203`; `RegularForm123_ThreeMulOdd.lean`, `332`):**
    - **Gauss's Eureka & Complete Legendre Three-Square Theorem (`legendre_sum_three_squares_iff`):** Ankeny (1957) proofs covering all three congruence classes (`N ≡ 3 mod 8`, `2M` for odd `M`, and `N ≡ 1, 5 mod 8`) plus `4^a(8b+7)` necessity.
    - **Cauchy's Polygonal Number Theorem (`cauchy_polygonal_number_theorem`, `∀ k ≥ 3, ∀ n : ℕ`):** Nathanson (1987) argument with integer bounds (`n ≥ 141m`), resting on the three-square theorem for `N ≡ 3 mod 8`, stitched with a 6-chunk 291-node pure-kernel `decide` chain (`n ≤ 145m`).
    - **Dickson Regularity (`dickson_2_5_10_of_mod_40`):** Minkowski-free, descent-free proof, combining a genus reduction that avoids real analysis with Mathlib's Dirichlet theorem, that every `M` with `M % 8 = 7` and `M % 5 = 2` is represented by `2X² + 5Y² + 10Z²`.
@@ -71,7 +71,7 @@ All 49 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `n
 6. **Phase 7 (`v6.0`) Results (`OnePercentDensity`, `2,390`; `M5PositiveDensity`, `815`; `DicksonRegular2510`, `1,111`; `M4PositiveDensity`, `646`; `Conjecture2M5Complete`, `1,422`):**
    - **`conjecture1` `> 1.013%` Density & `conjecture3_le_100`:** 13-modulus union `L13` (`conjecture1_of_dvd_union_one_percent`) with zero-recursion 2-term Bonferroni lower bound **`conjecture1_bonf2_gt_one_percent`** (`≈ 1.01318% > 1/100`), plus `conjecture3_le_100` (`1 ≤ k ≤ 100`, `max_n = 14,696`).
    - **Conjecture 5 (`r = 0`) Positive Density at `m = 4` and `m = 5`:** unconditional APs for `m = 4` (`1713481k + 671113`, density `1/1309²`) and `m = 5` (`89401k + 61090`, density `1/299²`), plus their `Conjecture4At` and `Conjecture2At` corollaries.
-   - **Complete Resolution of Conjecture 2 at `m = 5` (`∀ n : ℕ`):** `conjecture2_m5_all_nat` via Hensel lift mod `89401 = 13² × 23²` and 15-chunk base certificate (`[0, 15,000]`).
+   - **Conjecture 2 at `m = 5` (`∀ n : ℕ`):** `conjecture2_m5_all_nat` via Hensel lift mod `89401 = 13² × 23²` and 15-chunk base certificate (`[0, 15,000]`).
    - **Pell & `m = 7` Orthogonal Sphere Identities:** `pell_orthogonal_sphere_identity` (`m = 2w² + v²`) and `m7_orthogonal_sphere_int` / `m7_sphere_exists`.
 7. **Phase 8 (`v7.0`) Results (`SplitWalkCore`, `1,897`; `SplitWalkW4_S1..S4`, `1,103`; `SplitWalk5713`, `1,093`):**
    - **Split-Prime Same-Sphere Walk on `{5, 7, 13}` (Zero Square-Divisor Hypothesis):** `conjecture1_split_5_7_13` and `conjecture5_m3_split_5_7_13` cover `36/455 ≈ 7.912%` of `ℕ` and `12.5%` of primes `6n + 1`; **`conjecture1_infinitely_many_primes`** applies Dirichlet's theorem (`r₀ = 73 mod 2730`).
@@ -93,10 +93,10 @@ All 49 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `n
   - **[`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (merged Lean 4 proofs):**
     - Conjecture 5 disproof at `m = 33`: PR `#15250` (merged Nov 28, 2026; upstream `google-deepmind/formal-conjectures#10965`, approved Dec 23, 2026).
     - Conjecture 2 (`m ≥ 4` and reduction to `m = 3`): PRs `#95512` (Nov 30), `#110705`, `#239245`, `#110140`, `#16279`, `#27384` (through Dec 10, 2026).
-    - Conjecture 1 positive-density walks: PR `#288559` (`23/35`, Dec 15, 2026) and PR `#409735` (`371/455`, Dec 30, 2026).
-    - Conjecture 4: open PR `#292832`.
-  - **Yi Yu (`Zenodo 24769126`, Dec 3, 2026):** symmetric pairing for `m ≥ 22` and `m² + m` bound for Conjecture 4.
-  - **[`Ranbaixin/a160324-square-divisors`](https://github.com/Ranbaixin/a160324-square-divisors):** all square divisors `d > 1` (`≈ 8.8%` of `ℕ`) for Conjecture 1.
+    - Conjecture 1: PR `#288559` (all `n` with `6n + 1` a nonsquare mod `35`, `23/35`, Dec 15, 2026) and PR `#409735` (also mod `13`, in total `371/455`, Dec 30, 2026). **These results contain our `{5, 7, 13}` and `{5, 13}` walk theorems** (`7.9%` and `17.03%` of `ℕ`), because our conditions make `6n + 1` a nonsquare mod `5`.
+    - Conjecture 4: PR `#292832` (merged Dec 31, 2026; `2n + 6 ≤ 3m² + 2m` when `n ≥ 30000(m - 1)`).
+  - **Yi Yu (Dec 3, 2026; written proofs, not formalized):** Conjecture 2 for `m ≥ 22` ([Zenodo 24769126](https://doi.org/10.5281/zenodo.24769126)) and Conjecture 4 for `n ≤ max(m(m + 1), c·m^(2 + η))` with unspecified constants `c, η > 0` ([Zenodo 24803509](https://doi.org/10.5281/zenodo.24803509)).
+  - **[`Ranbaixin/a160324-square-divisors`](https://github.com/Ranbaixin/a160324-square-divisors):** all square divisors `d > 1` (`≈ 8.8%` of `ℕ`) for Conjecture 1. This contains our 13-modulus theorem (`L13`).
 - **Prior Work on the Classical Foundation Theorems** (separate from the A160324 results above; these theorems are bundled here because the A160324 proofs use them):
   - **Three squares and polygonal numbers:** Isabelle/HOL AFP [`Three_Squares`](https://www.isa-afp.org/entries/Three_Squares.html) and [`Polygonal_Number_Theorem`](https://www.isa-afp.org/entries/Polygonal_Number_Theorem.html); Lean 4 [`arclabs561/geometry-of-numbers`](https://github.com/arclabs561/geometry-of-numbers); Lean 4 three-square theorem by Juan Pablo Traverso Gianini, registered as [PALOMAR-2026-11-07-000011](https://palomar-registry.org/entry?id=PALOMAR-2026-11-07-000011&version=1); and `lefttosolve2/open-math-agents` [PR `#211303`](https://github.com/lefttosolve2/open-math-agents/pull/211303) (merged Dec 6, 2026; sufficiency direction).
   - **`X² + 2Y² + 3Z²`, full characterization:** Kenta Kitamura, [`KitaKen1/lean-eval-conway-schneeberger-fifteen`](https://github.com/KitaKen1/lean-eval-conway-schneeberger-fifteen) (Aug 2, 2026; also the sufficiency direction for `X² + Y² + 2Z²`), and S. D. Kominers, [Hexagon 2611.00357](https://hexagonmath.org/2611.00357v1), with Lean 4 code at [`scduko/Fibonacci-Universality-Criterion`](https://github.com/scduko/Fibonacci-Universality-Criterion) (Nov 2026).
@@ -105,7 +105,7 @@ All 49 proof modules compile with `-DwarningAsError=true`, zero `sorry`, zero `n
   - For these forms this repository proves less: `M % 8 = 7, M % 5 = 2` for `2X² + 5Y² + 10Z²`, and `M % 24 = 11` and odd multiples of `3` for `X² + 2Y² + 3Z²`. The sources were read but not rebuilt here, the list may be incomplete, and no claim of priority is made.
 - **Calibration Note:** Our `conjecture2_all_m_ge_4` and `conjecture2_iff_conjecture1` constitute an **independent Lean 4 formal proof** with zero `sorry`, zero `native_decide`, and standard axioms only. Neither theorem is free of real analysis, nor are the classical representation theorems they use; see [Analytic Dependencies](#analytic-dependencies).
 - **Archival Status:** The earlier `v5.0.0` Palomar Registry submission was withdrawn and upstream issue `google-deepmind/formal-conjectures#12029` closed. This repository is archived as an independent GitHub/Zenodo formalization (Concept DOI [`10.5281/zenodo.25709353`](https://doi.org/10.5281/zenodo.25709353)); the Palomar-compatible `Challenge.lean`/`Solution.lean` comparator bundle is retained for mechanical auditability.
-- **AI Disclosure:** This formalization was developed with assistance from **Gemini** and **Google Antigravity** (used for numerical reconnaissance, proof drafting, and refactoring), under human architecture, mathematical review, and strict mechanical verification by the Lean `4.36.0` kernel (`-DwarningAsError=true`, zero `sorry`/`native_decide`, `#print axioms` audit). **Claude Code** assisted later with text and metadata corrections, a CI preflight workflow, and the dependency trace below; it did not write or change any proof in `proofs/`. No independent human expert has reviewed the formalization.
+- **AI Disclosure:** This formalization was developed with assistance from **Gemini** and **Google Antigravity** (used for numerical reconnaissance, proof drafting, and refactoring), under human architecture, mathematical review, and strict mechanical verification by the Lean `4.36.0` kernel (`-DwarningAsError=true`, zero `sorry`/`native_decide`, `#print axioms` audit). **Claude Code** assisted later with the text (including the reorganized whitepaper), metadata corrections, a CI preflight workflow, and the dependency trace below; it did not write or change any proof in `proofs/`. No independent human expert has reviewed the formalization.
 
 ## Analytic Dependencies
 
@@ -126,7 +126,7 @@ Mathlib's proof of Dirichlet's theorem uses `Real`, `Complex`, `LSeries`, and `M
 
 | Path | Description |
 | :--- | :--- |
-| `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}` | Bilingual (EN / 简体中文) `v10.1` monograph in Markdown, XeLaTeX, and compiled PDF. |
+| `docs/WHITEPAPER_A160324_BILINGUAL.{md,tex,pdf}` | Bilingual (EN / 简体中文) `v10.1` whitepaper in Markdown, XeLaTeX, and compiled PDF. |
 | `docs/Chronological Research.md` | Full research log from Phase 0 through Phase 11 (`v10.1`). |
 | `docs/MATHLIB4_STACKED_PR_PLAN.md` | Classical packaging & Mathlib4 reference plan (extracted to `lean-classical-number-theory` `v0.2.1`). |
 | `WALKTHROUGH.md` | Sanitized repository walkthrough covering Phases 1–11, 157-theorem axiom audit, exact line counts, and certificates. |

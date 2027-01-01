@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[margin=1.65cm,top=1.75cm,bottom=1.75cm]{geometry}
+\usepackage[margin=2.2cm,top=2.1cm,bottom=2.1cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -97,915 +97,613 @@
   belowskip=0.45em
 }
 
+\renewcommand{\arraystretch}{1.12}
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textit{OEIS A160324 in Lean 4 (\texttt{v10.1}: Archival Monograph, Phases 1--11)}}
+\fancyhead[L]{\small\textit{OEIS A160324 in Lean 4 (\texttt{v10.1})}}
 \fancyhead[R]{\small\textit{EN / 简体中文}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-\title{\textbf{Formalizing OEIS A160324 Conjectures 1--5, Legendre's Three-Square Theorem,\\Cauchy's Polygonal Number Theorem, Dickson Regularity, and \texttt{RegularForm123} in Lean 4 (\texttt{v10.1})}\\[0.45em]
-\Large OEIS A160324 猜想 1--5、勒让德三平方和定理、柯西多边形数定理、\\Dickson 正则型与 $X^2+2Y^2+3Z^2$ 的 Lean 4 形式化专著（\texttt{v10.1}）}
+\title{\textbf{Sun's Conjectures on Sums of}\\[0.1em] \textbf{Polygonal Numbers in Lean 4}\\[0.2em]
+\large OEIS A160324 and its classical foundations\\[0.5em]
+\large 孙智伟多边形数和猜想的 Lean 4 形式化：OEIS A160324 及其经典基础}
 
 \author{Jeff Yong Kah Fai (杨家辉)\\[0.3em]
-\small ORCID: \url{https://orcid.org/0009-0004-6461-3938} \quad|\quad Concept DOI: \url{https://doi.org/10.5281/zenodo.25709353}\\
-\small Repository: \url{https://github.com/yongkahfai/Conjecture-A160324}\\
-\small Upstream Target: \texttt{FormalConjectures.OEIS.\guillemotleft 160324\guillemotright} (Lean \texttt{v4.36.0}, commit \texttt{685248b9})}
+\small ORCID: \url{https://orcid.org/0009-0004-6461-3938}\\
+\small Concept DOI: \url{https://doi.org/10.5281/zenodo.25709353}\\
+\small Repository: \url{https://github.com/yongkahfai/Conjecture-A160324} \quad|\quad Lean and Mathlib \texttt{v4.36.0}}
 
-\date{December 31, 2026; text revised January 1, 2027 \quad (\texttt{v10.1}, Archival Monograph, Phases 1--11)}
+\date{December 31, 2026; text revised January 1, 2027 \quad (\texttt{v10.1})}
 
 \begin{document}
 \sloppy
-\emergencystretch=2em
+\emergencystretch=3em
+\setlength{\LTcapwidth}{\linewidth}
 \maketitle
 
 \begin{abstract}
-\textbf{English.}
-We present the \texttt{v10.1} archival Lean~4 formalization (\textbf{49 proof modules, 34,436 exact LF/\texttt{wc -l} lines, 157 \texttt{\#print axioms}-audited theorems}, zero \texttt{sorry}, zero \texttt{native\_decide}, default \texttt{maxHeartbeats}) addressing \textbf{Conjectures~1--5} of Zhi-Wei Sun's OEIS~A160324~\cite{sun2009} in \texttt{google-deepmind/formal-conjectures}~\cite{fc}, alongside from-scratch formalizations of \textbf{Gauss's Eureka theorem}, \textbf{Legendre's complete three-square theorem}, \textbf{Cauchy's polygonal number theorem} ($\forall k \ge 3,\; \forall n \in \mathbb{N}$), and congruence-class representation theorems for $2X^2+5Y^2+10Z^2$ ($M\equiv 7\pmod 8, M\equiv 2\pmod 5$) and $X^2+2Y^2+3Z^2$ ($M\equiv 11\pmod{24}$ and $3m_0$ for odd $m_0$). Building on Phases~1--10 (29 modules, 26,777 lines, 152 audited theorems), \textbf{Phase~11} adds 20 modules (7,659 exact LF lines, 5 new audited theorems) formalizing the \textbf{$\{5,13\}$ mod-36 split-prime same-sphere walk with killers $\{7,29,37,41\}$} (zero square-divisor hypothesis, zero mod-108 machinery), proving Conjecture~1, Conjecture~5 ($m=3$), and Conjecture~2 ($m=3$) over \textbf{$37{,}452/219{,}965 > 17/100$ ($\approx 17.0263\%$ of $\mathbb{N}$, $2.15\times$ Phase~8)} and \textbf{$15/64 = 23.4375\%$ of coprime/prime classes $6n+1$} ($93.75\%$ of the $\{5,13\}$ $25\%$ ceiling). Phase~10 established an \textbf{independent Lean~4 formal proof of Conjecture~2 for ALL $m\ge 4$ and ALL $n\in\mathbb{N}$} (\texttt{conjecture2\_all\_m\_ge\_4}) and \textbf{\texttt{conjecture2\_iff\_conjecture1}} (standard axioms only; \texttt{GaussEureka.lean} imports Mathlib real analysis and measure theory). Earlier phases also establish \texttt{conjecture1\_infinitely\_many\_primes}, the \texttt{L13} Bonferroni bound ($>1.01318\%$), \texttt{conjecture3\_le\_100}, and $r=0$ positive-density APs at $m=4$ ($1/1309^2$) and $m=5$ ($1/299^2$). Unrestricted Conjectures~1, 2 ($m=3$), 3, and 4 remain open; unrestricted Conjecture~5 was disproved in Lean~4 at $m=33$ (\texttt{lefttosolve2/open-math-agents\#15250}~\cite{oma2026}, Nov~28, 2026; \texttt{formal-conjectures\#10965}, approved Dec~23, 2026), while our $m=3,4,5$ positive-density progressions remain valid partial results. Developed with Gemini and Google Antigravity assistance under human direction, review, and strict Lean~4.36.0 kernel verification.
+\textbf{English.} Write $p_k(x)$ for the $x$-th $k$-gonal number. In 2009 Zhi-Wei Sun made five conjectures about sums of polygonal numbers of different orders (OEIS A160324). The first says that every natural number is the sum of a square, a pentagonal number, and a hexagonal number. We describe a Lean 4 formalization of results on all five. The main result is a complete proof of Conjecture 2 for every $m \ge 4$: each natural number is a sum $p_{m+1}(x_1) + p_{m+2}(x_2) + \dots + p_{2m}(x_m)$. Hence the full Conjecture 2 is equivalent to Conjecture 1, which is its case $m = 3$. Others had already formalized this theorem by December 10, 2026. Ours is an independent proof, built on one method that turns a statement about all natural numbers into finite checks by the Lean kernel. We also prove Conjecture 4 for all $n \le m(m+3)$, Conjecture 3 for $k \le 100$, and Conjecture 5 on one arithmetic progression for each of $m = 4$ and $m = 5$. Our results on Conjecture 1 cover 17.03\% of the natural numbers, but earlier formal proofs already contain them and reach 371 of 455 residue classes (81.5\%). The development also proves the three-square theorem and Cauchy's polygonal number theorem, starting from the theorems of Dirichlet and Minkowski in Mathlib. It uses only the three standard axioms and contains no \texttt{sorry} and no \texttt{native\_\allowbreak decide}. Conjectures 1, 3, and 4 and the case $m = 3$ of Conjecture 2 remain open. Conjecture 5 is false at $m = 33$.
 
-\medskip
-\noindent\textbf{简体中文。}
-本文呈现 \texttt{v10.1} 归档版 Lean~4 形式化专著（\textbf{49 个证明模块、34,436 行精确 LF/\texttt{wc -l}、157 个审计定理}，全程零 \texttt{sorry}、零 \texttt{native\_decide}、默认 \texttt{maxHeartbeats}），涵盖 \texttt{google-deepmind/formal-conjectures}~\cite{fc} 中孙智伟 OEIS~A160324~\cite{sun2009} 的\textbf{猜想 1--5}，并从零形式化\textbf{高斯尤里卡定理}、\textbf{完整勒让德三平方和定理}、\textbf{柯西多边形数定理}，以及 $2X^2+5Y^2+10Z^2$ 与 $X^2+2Y^2+3Z^2$（$M\equiv 11\pmod{24}$ 及奇数 $m_0$ 下的 $3m_0$）在特定同余类上的表示定理。在第一至第十阶段（29 个模块，26,777 行，152 个定理）的基础上，\textbf{第十一阶段}新增 20 个模块（7,659 行精确 LF，5 个新审计定理），完成 \textbf{$\{5,13\}$ 模 36 分裂素数同球游走及消除素数 $\{7,29,37,41\}$}（零平方因子假设、零模 108），在 \textbf{$37{,}452/219{,}965 > 17/100$（约 $17.0263\%$ 自然数）}与 \textbf{$15/64 = 23.4375\%$ 互素/素数类 $6n+1$} 上无条件证毕猜想~1、猜想~5（$m=3$）与猜想~2（$m=3$）。第十阶段给出了一切 $m\ge 4$ 与一切 $n\in\mathbb{N}$ 上猜想~2 的独立 Lean~4 形式化证明及等价定理（注：\texttt{GaussEureka.lean} 导入 Mathlib 实分析与测度论）。一般情形的猜想~1、猜想~2（$m=3$）、猜想~3 与猜想~4 仍为开放问题；一般情形的猜想~5 已于 $m=33$ 处被 Lean~4 证伪（\texttt{open-math-agents\#15250}~\cite{oma2026}；\texttt{formal-conjectures\#10965}），本文在 $m=3,4,5$ 上的正密度结果仍然有效。本工作在人工架构、审查与 Lean~4.36.0 内核严格检验下，借助 Gemini 与 Google Antigravity 辅助完成。
+\textbf{简体中文。} 记 $p_k(x)$ 为第 $x$ 个 $k$ 边形数。2009 年，孙智伟就不同阶多边形数之和提出五个猜想（OEIS A160324），其中第一个断言：每个自然数都是一个平方数、一个五边形数与一个六边形数之和。本文介绍关于这五个猜想的 Lean 4 形式化结果。主要结果是对一切 $m \ge 4$ 完整证明猜想 2：每个自然数都可写成 $p_{m+1}(x_1) + p_{m+2}(x_2) + \dots + p_{2m}(x_m)$。因此完整的猜想 2 等价于猜想 1，即其 $m = 3$ 的情形。他人已于 2026 年 12 月 10 日前完成该定理的形式化；本文给出独立证明，其核心是一种统一方法，把关于全体自然数的命题化为 Lean 内核可检验的有限计算。我们还证明：猜想 4 对一切 $n \le m(m+3)$ 成立；猜想 3 对 $k \le 100$ 成立；猜想 5 在 $m = 4$ 与 $m = 5$ 时各在一个等差数列上成立。关于猜想 1，我们的结果覆盖 17.03\% 的自然数，但已包含于更早的形式化结果，后者覆盖 455 个剩余类中的 371 个（81.5\%）。本项目还从 Mathlib 中的 Dirichlet 定理与 Minkowski 定理出发，证明了三平方和定理与柯西多边形数定理。全部证明只用三条标准公理，不含 \texttt{sorry} 与 \texttt{native\_\allowbreak decide}。猜想 1、3、4 以及猜想 2 的 $m = 3$ 情形仍未解决；猜想 5 在 $m = 33$ 时不成立。
 \end{abstract}
 
 \tableofcontents
-\medskip
+\clearpage
 
-% =====================================================================
-\section{Introduction, Problem Statement \& Scope / 引言、精确问题描述与证明边界}
-% =====================================================================
+\section{Introduction / 引言}\label{sec:intro}
 
-\textbf{English.} For $k \ge 3$ and $x \in \mathbb{N}$, \texttt{FormalConjectures/OEIS/160324.lean}~\cite{fc} defines the 0-indexed $k$-gonal number and the representation-count sequence $a(n)$ by:
-\begin{lstlisting}
-def polygonalNumber (k x : $\mathbb{N}$) : $\mathbb{N}$ :=
-  (k - 2) * (x * (x - 1) / 2) + x
+\subsection{The conjectures / 五个猜想}\label{sec:conj}
 
-def pentagonal (y : $\mathbb{N}$) : $\mathbb{N}$ := polygonalNumber 5 y
-def hexagonal  (z : $\mathbb{N}$) : $\mathbb{N}$ := polygonalNumber 6 z
+For $k \ge 3$ and $x \in \mathbb{N}$, the $x$-th $k$-gonal number is
 
-def a (n : $\mathbb{N}$) : $\mathbb{N}$ :=
-  let max_coord_bound := n.sqrt + 2
-  $\sum$ x $\in$ Finset.range max_coord_bound,
-    $\sum$ y $\in$ Finset.range max_coord_bound,
-      $\sum$ z $\in$ Finset.range max_coord_bound,
-        if x ^ 2 + pentagonal y + hexagonal z = n then 1 else 0
-\end{lstlisting}
-Writing $T_x := \mathrm{tri}(x) = x(x-1)/2$, we have $p_k(x) = (k-2)T_x + x$. Zhi-Wei Sun's conjectures (2009; OEIS~A160324~\cite{sun2009}; see also Sun's 2009 paper \texttt{arXiv:0905.0635}~\cite{sun2009paper}, which already proved the $m=3$ case when negative/generalized indices are allowed) ask whether:
-\begin{itemize}
-  \item \textbf{Conjecture 1 (\texttt{conjecture1}, April 2009):} $\forall n \in \mathbb{N},\; 0 < a(n)$ (equivalently, $n = x^2 + p_5(y) + p_6(z)$).
-  \item \textbf{Conjecture 2 (\texttt{conjecture2}, Aug 15 2009):} $\forall m > 2,\; \forall n \in \mathbb{N},\; \exists x : \mathrm{Fin}\,m \to \mathbb{N},\; n = \sum_{i=0}^{m-1} p_{m+i+1}(x_i)$.
-  \item \textbf{Conjecture 3 (\texttt{conjecture3}, Sep 04 2009):} $\forall k \in \mathbb{N},\; 0 < k \implies \exists n \in \mathbb{N},\; a(n) = k$ (the sequence $a$ contains every positive integer).
-  \item \textbf{Conjecture 4 (\texttt{conjecture4}, Aug 21 2009):} $\forall m > 2,\; \forall n \in \mathbb{N},\; \exists x_1, x_2, x_3, r \in \mathbb{N},\; r \le m-3 \land n = p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$.
-  \item \textbf{Conjecture 5 (\texttt{conjecture5}, Aug 21 2009):} $\forall m > 2,\; \forall^{\infty} n \text{ in } \mathrm{Filter.atTop},\; \exists x_1, x_2, x_3 \in \mathbb{N},\; n = p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)$ \emph{(disproved in Lean~4 at $m=33$ by \texttt{open-math-agents\#15250}~\cite{oma2026}; upstream \texttt{formal-conjectures\#10965})}.
-\end{itemize}
-Observe that \texttt{Conjecture4At 3 n} sets $r \le 0$ and therefore coincides identically with \texttt{Conjecture5At 3 n} and \texttt{conjecture1}.
-
-\textbf{简体中文。} \texttt{FormalConjectures/OEIS/160324.lean}~\cite{fc} 定义了 0 起始的 $k$ 边形数 $p_k(x) = (k-2)T_x + x$（其中 $T_x = x(x-1)/2$）以及表示数序列 $a(n)$。孙智伟（2009，OEIS~A160324~\cite{sun2009}；另见 \texttt{arXiv:0905.0635}~\cite{sun2009paper}，已证毕允许负指标/广义指标时的 $m=3$ 情形）提出全部五个猜想：猜想 1 断言对一切 $n \in \mathbb{N}$ 有 $0 < a(n)$；猜想 2 断言对一切 $m>2, n\in\mathbb{N}$ 有 $n=\sum_{i=0}^{m-1}p_{m+i+1}(x_i)$；猜想 3 断言每个正整数 $k>0$ 都会作为 $a(n)$ 出现；猜想 4 断言存在 $r\le m-3$ 使 $n=p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)+r$；猜想 5 断言对每个 $m>2$，一切充分大的 $n$ 均可零余数地表示为 $p_{m+1}(x_1)+p_{m+2}(x_2)+p_{m+3}(x_3)$（已于 $m=33$ 处被 Lean~4 证伪~\cite{oma2026}）。注意到当 $m=3$ 时 $r \le 0$，因此 \texttt{Conjecture4At 3 n}、\texttt{Conjecture5At 3 n} 与猜想 1 完全等价。
-
-\begin{scopebox}{Scope \& Honesty Declaration / 证明边界与严谨性声明 (\texttt{v10.1})}
-\textbf{Formally proved (49 proof modules, 34,436 lines exact LF/\texttt{wc -l}, 157 audited theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, default \texttt{maxHeartbeats}):}
-\emph{Note:} The \texttt{sorry} stubs in \texttt{Challenge.lean} are intentional statement-only interfaces for Palomar \texttt{lake comparator} (18 declarations); all 49 modules under \texttt{proofs/} and \texttt{Solution.lean} are 100\% \texttt{sorry}-free.
-\begin{enumerate}
-  \item \textbf{From-Scratch Classical Formalizations:} Gauss's Eureka theorem, Legendre's complete three-square theorem (\texttt{legendre\_sum\_three\_squares\_iff}, Ankeny~\cite{ankeny1957}), Cauchy's polygonal number theorem (\texttt{cauchy\_polygonal\_number\_theorem}, $\forall k\ge 3,\forall n\in\mathbb{N}$, Nathanson~\cite{nathanson1987}), and congruence-class representation theorems for $2X^2+5Y^2+10Z^2$ (\texttt{dickson\_2\_5\_10\_of\_mod\_40}, $M\equiv 7\pmod 8, M\equiv 2\pmod 5$, Dickson~\cite{dickson1939}) and $X^2+2Y^2+3Z^2$ (\texttt{regular\_1\_2\_3\_of\_mod\_24} and \texttt{regular\_1\_2\_3\_of\_three\_mul\_odd}). Standalone PR snapshots: \texttt{SumThreeSquares\_MathlibPR.lean} (1,564 lines) and \texttt{CauchyPolygonal\_MathlibPR.lean} (2,258 lines).
-  \item \textbf{\texttt{conjecture1} \& \texttt{conjecture4}:} \{5,13\} mod-36 split-prime same-sphere walk with killers \{7,29,37,41\} (\texttt{conjecture1\_split\_5\_13\_killers\_7\_29\_37\_41}: $37{,}452/219{,}965 > 17/100 \approx 17.0263\%$ of $\mathbb{N}$, $15/64 = 23.4375\%$ of coprime/prime $6n+1$, zero square-divisor hypothesis, zero mod-108); \{5,7,13\} walk ($36/455\approx 7.912\%$, $12.5\%$ of primes $6n+1$) plus \texttt{conjecture1\_infinitely\_many\_primes} (Dirichlet $r_0=73\bmod 2730$); 13-modulus union \texttt{L13} with Bonferroni lower bound $\approx 1.01318\% > 1/100$; unconditional \texttt{conjecture4} for all $m>2, n\le m(m+3)$ and unbounded bands.
-  \item \textbf{\texttt{conjecture2}:} \textbf{independent Lean~4 formal proof for ALL $m\ge 4$ and ALL $n\in\mathbb{N}$} (\texttt{conjecture2\_all\_m\_ge\_4}) and formal equivalence \textbf{\texttt{conjecture2\_iff\_conjecture1}} (standard axioms only; \texttt{GaussEureka.lean} imports Mathlib real analysis and measure theory).
-  \item \textbf{\texttt{conjecture3} \& \texttt{conjecture5}:} pure-kernel \texttt{conjecture3\_le\_100} ($1\le k\le 100$, $\max n=14{,}696$; \texttt{checkAllCert} for $31\le k\le 100$), pigeonhole \texttt{conjecture3\_a\_unbounded}, \texttt{conjecture5\_m3\_split\_5\_13\_\allowbreak killers\_7\_29\_37\_41} ($37{,}452/219{,}965\approx 17.0263\%$ of $\mathbb{N}$, $15/64=23.4375\%$ of coprime/prime $6n+1$ at $m=3$), \texttt{conjecture5\_m3\_split\_5\_7\_13} ($36/455$), unconditional $r=0$ positive-density APs for \textbf{all three consecutive orders} $m=3$ ($>1.013\%$), $m=4$ ($1/1309^2$), and $m=5$ ($1/299^2$), non-diagonal $m=4$ family, Pell sphere identity, and $m=7$ sphere bijection.
-\end{enumerate}
-\textbf{Not claimed / 尚未解决或已证伪的部分：} Unrestricted \texttt{conjecture1} ($m=3$), unrestricted \texttt{conjecture2} (order $m=3$), unrestricted \texttt{conjecture3} (all $k>100$), and unrestricted \texttt{conjecture4} ($n>m(m+3)$) remain \textbf{open research problems}. Unrestricted \texttt{conjecture5} was \textbf{disproved in Lean~4 at $m=33$} (polygonal orders $34,35,36$) by \texttt{lefttosolve2/open-math-agents\#15250}~\cite{oma2026} (merged Nov~28, 2026) and tracked upstream in \texttt{google-deepmind/formal-conjectures\#10965} (approved Dec~23, 2026); our $m=3,4,5$ positive-density progressions remain valid partial results.
-\end{scopebox}
-
-% =====================================================================
-\section{Algebraic Reductions, Base Cases \& \texttt{conjecture2} Reduction / 代数约简与基础情形}
-% =====================================================================
-
-\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_Target1.lean} (355 lines, byte-identical to \texttt{main})
-
-\begin{theorem}[\texttt{three\_polygonal\_decomp}, \allowbreak\texttt{completing\_the\_square\_int}, \allowbreak\texttt{weighted\_three\_squares\_int}]
-For $m \ge 1$ and $x_1, x_2, x_3 \in \mathbb{N}$,
 \[
-  p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3)
-  = (m-1)(T_{x_1}+T_{x_2}+T_{x_3}) + (T_{x_2}+2T_{x_3}) + (x_1+x_2+x_3).
+p_k(x) = (k-2)\,\frac{x(x-1)}{2} + x .
 \]
-Over $\mathbb{Z}$, completing the square gives $8(k-2)p_k(x) + (k-4)^2 = (2(k-2)x - (k-4))^2$. Writing $(a,b,c)=(m-1,m,m+1)$ and $C_m = bc(a-2)^2 + ac(b-2)^2 + ab(c-2)^2$, this yields the weighted ternary sum-of-squares identity
-\[
-  8abc\,(n - r) + C_m = bc\,u_1^2 + ac\,u_2^2 + ab\,u_3^2,
-\]
-where $u_1 = 2ax_1 - (a-2)$, $u_2 = 2bx_2 - (b-2)$, and $u_3 = 2cx_3 - (c-2)$.
-\end{theorem}
 
-\begin{theorem}[\texttt{overlap\_covers\_interval}, \allowbreak\texttt{conjecture4\_le\_two\_mul}, \allowbreak\texttt{conjecture2At\_of\_conjecture4At}]
-For all $m > 2$, \texttt{Conjecture4At m n} holds for all $n \le 2m$ (sharp for ordered triples $x_1 \ge x_2 \ge x_3$). Pure kernel-\texttt{decide} certificates prove \texttt{conjecture4\_m3\_le\_40} and \texttt{conjecture4\_m4\_le\_40} for $m \in \{3,4\}, n \le 40$ (axiom footprint: \texttt{[propext]} only). Furthermore, \texttt{Conjecture4At m n} $\implies$ \texttt{Conjecture2At m n} by setting $r$ trailing coordinates among $p_{m+4}, \dots, p_{2m}$ to $1$ (contributing $1$ each) and the remaining $m-3-r$ coordinates to $0$ (contributing $0$).
-\end{theorem}
+Thus $p_3$ gives the triangular numbers, $p_4(x) = x^2$ the squares, $p_5$ the pentagonal numbers, and $p_6$ the hexagonal numbers. Let $a(n)$ be the number of triples $(x,y,z)$ of natural numbers with $n = x^2 + p_5(y) + p_6(z)$. Sun's conjectures \cite{sunoeis,sunpaper} are stated in Lean in the \texttt{formal-conjectures} repository \cite{fc}, and we use those definitions unchanged.
 
-\textbf{简体中文。} \texttt{Target1}（355 行，相对 \texttt{main} 零改动）建立三项多边形数和的精确自然数分解、整数配方恒等式与三元加权平方和表示（含常数项 $C_m$）、余数窗口覆盖引理（\texttt{overlap\_covers\_interval} / \texttt{overlap\_covers\_all\_residues}）、锐利线性界 $n \le 2m$、仅依赖 \texttt{[propext]} 的 $m\in\{3,4\}, n\le 40$ 内核 \texttt{decide} 证书，以及由 \texttt{Conjecture4At} 推导 \texttt{Conjecture2At} 的标准尾部 $\{0,1\}$ 填充引理。
-
-% =====================================================================
-\section{From-Scratch Proof of Gauss's Eureka Theorem / 高斯尤里卡定理从零形式化}
-% =====================================================================
-
-\noindent\textbf{Source:} \texttt{proofs/GaussEureka.lean} (1,010 lines, byte-identical to \texttt{main})
-
-\textbf{English.} Neither Gauss's Eureka theorem nor Legendre's three-square theorem is present in Mathlib4~\cite{mathlib4} (\texttt{v4.36.0} or \texttt{v4.38.0-rc2}). Following Ankeny's (1957)~\cite{ankeny1957} geometry-of-numbers proof, \texttt{GaussEureka.lean} builds the full proof in five modular stages:
-\begin{enumerate}
-  \item \textbf{Binary unimodular reduction (\texttt{unimodular\_two\_exists\_orthonormal}):} strong induction on the trace reduces any positive-definite symmetric $B \in M_2(\mathbb{Z})$ with $\det B = 1$ to $I_2$.
-  \item \textbf{Minkowski lattice vector (\texttt{unimodular\_three\_exists\_unit}):} Minkowski's convex body theorem applied to the Euclidean ball $B(0,r) \subset \mathbb{R}^3$ with $\frac{4}{3}\pi r^3 > 8$ yields a nonzero integer vector of norm $1$ for any positive-definite unimodular symmetric $A \in M_3(\mathbb{Z})$.
-  \item \textbf{Ternary unimodular equivalence (\texttt{unimodular\_three\_represents\_sq}):} PID orthogonal complement splitting over $\mathbb{Z}$ combined with stage~1 reduces $A$ to $I_3$, so every diagonal entry (and every represented integer) is a sum of three integer squares.
-  \item \textbf{Squarefree $m \equiv 3 \pmod 8$ (\texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three\_squarefree}):} Chinese Remainder Theorem, Dirichlet's theorem on primes in arithmetic progressions, and Jacobi quadratic reciprocity construct a prime $q$ and a positive-definite unimodular Gram matrix $A \in M_3(\mathbb{Z})$ with $A_{00} = m$, invoking stage~3.
-  \item \textbf{General descent \& Eureka (\texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three}, \texttt{gauss\_eureka}):} odd prime square-factor extraction removes the squarefree hypothesis, and setting $N = 8Q + 3$ yields $Q = T_a + T_b + T_c$ for every $Q \in \mathbb{N}$.
-\end{enumerate}
-
-\textbf{简体中文。} 由于 Mathlib4~\cite{mathlib4} 未收录高斯尤里卡定理或勒让德三平方和定理，\texttt{GaussEureka.lean}（1,010 行，相对 \texttt{main} 零改动）依据 Ankeny（1957）~\cite{ankeny1957} 分五步从零完成形式化：（1）二维正定幺模对称阵强归纳约化至 $I_2$；（2）三维欧氏球上的闵可夫斯基凸体定理给出范数为 $1$ 的格向量；（3）主理想整环正交补分裂将其归约为 $I_3$，导出 \texttt{unimodular\_three\_represents\_sq}；（4）借助 CRT、狄利克雷素数定理与雅可比互反律构造首元为 $m$ 的幺模 Gram 矩阵，证明无平方因子 $m\equiv 3\pmod 8$ 情形；（5）奇素数平方因子下降并代换 $N=8Q+3$ 证毕 \texttt{gauss\_eureka}。
-
-% =====================================================================
-\section{Complete Quadratic Regime ($n \le m(m+1)$) / 完整二次区间的证明}
-% =====================================================================
-
-\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_Quadratic.lean} (641 lines, byte-identical to \texttt{main})
-
-\textbf{English.} Because $T_0 = T_1 = 0$, every representation $Q = T_a + T_b + T_c$ can be normalized to a \emph{canonical Eureka triple} (\texttt{gauss\_eureka\_canonical}): $a \ge b \ge c$ and $a,b,c \ne 1$. Letting $z := \mathrm{zCount}(a,b,c) = |\{i : x_i = 0\}|$ (each zero coordinate can flip $0 \mapsto 1$ without changing $T_x$, adding $+1$ to the linear sum $S = a+b+c$), each canonical triple generates six permutation windows whose span runs from
-\[
-  \mathrm{Bmin}_m(a,b,c) := (m-1)Q + (T_b + 2T_c) + S
-  \qquad\text{to}\qquad
-  \mathrm{Bmax}_m(a,b,c) := (m-1)Q + (T_b + 2T_a) + S + z.
-\]
-Phase~2 establishes: (1)~4-permutation stitching (\texttt{canonical\_covers\_of\_spread\_le}) whenever $T_a - T_c \le m-2$; (2)~the \textbf{unbounded} cross-level overlap theorem (\texttt{eureka\_step\_overlap}): $\mathrm{Bmin}_m(a',b',c') \le \mathrm{Bmax}_m(a,b,c) + (m-2)$ for \emph{all} $Q \ge 3$ and \emph{any} canonical witnesses summing to $Q$ and $Q+1$; and (3)~the base bridge $[0, 3m+3]$ (\texttt{conjecture4\_le\_three\_mul\_add\_three}). Together they prove \texttt{conjecture4\_quadratic} and \texttt{conjecture2\_quadratic} unconditionally for all $m > 2$ and all $n \le m(m+1)$.
-
-\textbf{简体中文。} 利用 $T_0=T_1=0$，任意三角数分解均可规范化为满足 $a\ge b\ge c$ 且 $a,b,c\ne 1$ 的规范尤里卡三元组（\texttt{gauss\_eureka\_canonical}）；零坐标个数 $z=\mathrm{zCount}(a,b,c)$ 允许在不改变 $Q$ 的前提下将线性项 $S$ 连续增加 $0,\dots,z$。第二阶段（641 行，相对 \texttt{main} 零改动）证明了总极差 $T_a-T_c\le m-2$ 时的 4 置换覆盖引理、对一切 $Q\ge 3$ 成立的无界跨层级重叠定理 \texttt{eureka\_step\_overlap} 与基础桥接区间 $[0,3m+3]$，从而闭合了全部 $m>2, n\le m(m+1)$ 的二次区间定理 \texttt{conjecture4\_quadratic} 与 \texttt{conjecture2\_quadratic}。
-
-% =====================================================================
-\section{Phase 3: 6-Perm Covering, Beyond-Quadratic \texttt{conjecture4}, \& Cubic \texttt{conjecture2} / 第三阶段结果}
-% =====================================================================
-
-\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_SuperQuadratic.lean} (1,115 lines, byte-identical to \texttt{main})
-
-\subsection{Exact 6-Permutation Adjacent-Spread Covering / 精确 6 置换相邻极差覆盖定理}
-
-\begin{theorem}[\texttt{canonical\_covers\_of\_six\_perm}]
-Let $m \ge 3$, $\mathrm{Canonical}(a,b,c)$, $d_1 = T_a - T_b$, and $d_2 = T_b - T_c$. If
-\[
-  2\min(d_1, d_2) \le m - 2 \qquad \text{and} \qquad |d_1 - d_2| \le m - 2,
-\]
-then all 6 permutations together with $\mathrm{zCount}$ zero-flips cover $[\mathrm{Bmin}_m(a,b,c),\, \mathrm{Bmax}_m(a,b,c) + (m - 3)]$, doubling the allowable total spread $T_a - T_c$ up to $2(m-2)$.
-\end{theorem}
-\begin{proof}[Proof sketch]
-Shifting the 6 permutation offsets by $T_b + 2T_c$ yields $\{0, d_1, d_2, 2d_1+d_2, d_1+2d_2, 2d_1+2d_2\}$. When $d_1 \le d_2$, the ordered consecutive gaps are $(d_1, d_2-d_1, 2d_1, d_2-d_1, d_1)$; when $d_2 \le d_1$, they are $(d_2, d_1-d_2, 2d_2, d_1-d_2, d_2)$. In both cases every gap is at most $\max(2\min(d_1,d_2), |d_1-d_2|) \le m-2$, which matches the remainder window width $m-2$.
-\end{proof}
-
-\textbf{简体中文。} 将规范三元组的 6 个置换偏移量平移 $T_b+2T_c$ 后，相邻间隙的最大值恰为 $\max(2\min(d_1,d_2), |d_1-d_2|)$。当该值不超过余数窗口宽度 $m-2$ 时，6 个置换与零值翻转无缝覆盖整个区间，将最大可允许总极差 $T_a-T_c$ 翻倍至 $2(m-2)$。
-
-\subsection{Mod-3 Triangular Splitting \& \texttt{conjecture4\_beyond\_quadratic} / 模 3 分裂与超二次界}
-
-\begin{theorem}[\texttt{tri\_split\_mod3}, \texttt{gauss\_eureka\_nonskew}]
-For every $a \ge 4$, $T_a$ decomposes into three strictly smaller triangular numbers forming a non-skew canonical triple with $2(T_{a'} - T_{c'}) \le T_a$:
-\[
-  T_{3k} = T_{2k} + T_{2k} + T_{k+1}, \qquad
-  T_{3k+1} = T_{2k+1} + T_{2k+1} + T_k, \qquad
-  T_{3k+2} = T_{2k+2} + T_{2k+1} + T_{k+1}.
-\]
-Consequently, every $Q \ge 4$ admits a non-skew canonical Eureka triple ($\neg(b = 0 \land c = 0)$).
-\end{theorem}
-
-\begin{theorem}[\texttt{conjecture4\_beyond\_quadratic}]
-For all $m > 2$ and all $n \le m(m+2)$, \texttt{Conjecture4At m n} holds unconditionally.
-\end{theorem}
-\begin{proof}[Proof sketch]
-For $m \in \{3,4\}$, $m(m+2) \le 24 \le 40$ is discharged by the kernel certificates from Section~2. For $m \ge 5$, induction on $Q \in [3, m+2]$ pairs \texttt{gauss\_eureka\_nonskew}, \texttt{eureka\_step\_overlap}, and \texttt{canonical\_covers\_of\_six\_perm}, closing the only residual boundary cases: $(m=7, Q=9, (4,3,0))$ via $(3,4,1)$, the 9-triple $(a,2,0)$ chain when $T_a = m+1$, and $(a,2,2)$ alone when $T_a = m$.
-\end{proof}
-
-\textbf{简体中文。} \texttt{tri\_split\_mod3} 将任意偏斜单三角数 $T_a$（$a\ge 4$）精确分裂为三个严格更小的三角数之和，确保每个 $Q\ge 4$ 都存在非偏斜规范三元组（\texttt{gauss\_eureka\_nonskew}）。结合 6 置换覆盖定理与少数边界情形的显式处理，无条件将猜想 4 从 $m(m+1)$ 推进至 $m(m+2)$。
-
-\subsection{Tightened Overlap \& Cubic $\Omega(m^3)$ Regime for \texttt{conjecture2} / 收紧重叠与三次区间}
-
-\begin{theorem}[\texttt{eureka\_step\_overlap\_tight}, \texttt{conjecture4\_tight\_interval}]
-For all $m \ge 4$, $Q \ge 3$, and any canonical triples for $Q$ and $Q+1$, $\mathrm{Bmin}_m(Q+1) \le \mathrm{Bmax}_m(Q) + (m-3)$. Consequently, for all $m \ge 5$ and all $n \in [2m+3,\, m(m-1)]$, \texttt{conjecture4} holds with the stricter remainder budget $r \le m-4$ (\texttt{Conjecture4TightAt m n}).
-\end{theorem}
-
-\begin{theorem}[\texttt{conjecture2\_cubic\_exact}, \texttt{conjecture2\_cubic}]
-For all $m > 2$ and all $n \le \max\!\bigl(m(m+1),\, p_{m+4}(m-4) + m(m-1)\bigr)$, \texttt{Conjecture2At m n} holds unconditionally. In particular,
-\[
-  \forall m \ge 12,\; \forall n \le \lfloor m^3 / 4 \rfloor,\quad \mathrm{Conjecture2At}\,m\,n.
-\]
-\end{theorem}
-\begin{proof}[Proof sketch]
-For $n > m(m+1)$ (forcing $m \ge 6$), choose $x_3 := \mathrm{findGreatest}(\lambda x.\; p_{m+4}(x) + (2m+3) \le n,\, m-4)$. Since $p_{m+4}(x_3+1)-p_{m+4}(x_3) = (m+2)x_3+1 \le m(m-1)-(2m+3)$, we obtain $2m+3 \le n - p_{m+4}(x_3) \le m(m-1)$, so \texttt{conjecture4\_tight\_interval} supplies the remaining $m-1$ summands (placing $r$ trailing $1$s and $m-4-r$ trailing $0$s). For $m \ge 12$, direct integer algebra verifies $m^3 \le 4(p_{m+4}(m-4) + m(m-1))$.
-\end{proof}
-
-\textbf{简体中文。} 通过将跨层级重叠间隙收紧 $1$（$r \le m-4$），我们释放出一个额外的滑动多边形数项 $p_{m+4}(x_3)$ 并在区间 $[2m+3, m(m-1)]$ 上用 \texttt{Nat.findGreatest} 贪心滑移，从而无条件证明猜想 2 在一切 $m\ge 12$ 时覆盖至三次界 $\lfloor m^3/4\rfloor$（这是第四阶段缓冲平方引擎的起点）。
-
-\subsection{Explicit Unbounded ($n \to \infty$) Families / 显式无界无穷族}
-
-\textbf{English.} For all $m > 2$ and $k \in \mathbb{N}$, diagonal witnesses $(k,k,k)$ cover the entire band $[3mT_k + 3k,\; 3mT_k + 3k + (m-3)]$ for both conjectures (\texttt{conjecture4\_infinite\_bands}, \texttt{conjecture2\_infinite\_bands}, yielding \texttt{conjecture4\_unbounded} and \texttt{conjecture2\_unbounded}). For $m=3$ ($r=0$), three exact quadratic families hold for all $k \in \mathbb{N}$:
-\[
-  9k^2+1 = p_4(k+1)+p_5(0)+p_6(2k), \qquad
-  3k^2-k = p_4(k)+p_5(0)+p_6(k), \qquad
-  9T_k+3k = p_4(k)+p_5(k)+p_6(k).
-\]
-(By contrast, $3k^2$ admits no linear witness family, since $a^2 + \frac{3}{2}c^2 + 2e^2 = 3$ forces $(a,c,e) = (1,0,1)$ and the linear term $2b + 4f - 1 = 0$ has no integer solution.)
-
-\textbf{简体中文。} 对一切 $m>2, k\in\mathbb{N}$，对角见证 $(k,k,k)$ 覆盖无界区间族 $[3mT_k+3k, 3mT_k+3k+(m-3)]$（含无界性定理）。对零余数 $m=3$，证明了 $9k^2+1$、$3k^2-k$ 与 $9T_k+3k$ 三个精确二次无穷族（并指出 $3k^2$ 不存在线性见证族，因一次项 $2b+4f-1=0$ 无整数解）。
-
-% =====================================================================
-\section{Phase 4: Square-Divisor Rotations, \texttt{conjecture1} Positive Density, \& Degree Tower / 第四阶段结果}
-% =====================================================================
-
-\noindent\textbf{Source:} \texttt{proofs/OeisA160324\_SquareDivisors.lean} (1,959 lines, byte-identical to \texttt{main})
-
-\subsection{\texttt{m = 3} Orthogonal Sphere Bijection \& Even-Sphere Ankeny Theorem / 正交球面双射与偶球面定理}
-
-\begin{theorem}[\texttt{m3\_orthogonal\_sphere\_int}, \texttt{m3\_of\_orthogonal\_cone}]
-For $s=2x+3y+2z-1$, $t=2x-3y+2z$, $u=2x-4z+1$ over $\mathbb{Z}$,
-\[
-  s^2 + t^2 + u^2 = 12x^2 + 6(3y^2-y) + 12(2z^2-z) + 2 = 2(6n+1).
-\]
-Its inverse cone normals $(1,-1,0), (1,1,-2), (1,1,1)$ are mutually orthogonal (an exact $1/8$-sphere octant). Any sphere point with $s-t+1 \in 6\mathbb{N}$, $s+t-2u+3 \in 12\mathbb{N}$, and $s+t+u \in 6\mathbb{N}$ yields \texttt{Conjecture4At 3 n}.
-\end{theorem}
-
-\begin{theorem}[\texttt{sum\_three\_squares\_of\_two\_mul\_odd}]
-For every odd natural number $M$, there exist $s,t,u \in \mathbb{Z}$ with $2M = s^2 + t^2 + u^2$.
-\end{theorem}
-\begin{proof}[Proof sketch]
-Handle $M=1$ directly via $2=1^2+1^2+0^2$. Because $2M \equiv 2,6 \pmod 8$, \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three} cannot be applied directly. For odd $M\ge 3$, pick a prime $q>2M$ via CRT and Dirichlet's theorem with $q\equiv -1\pmod M$ and $q\equiv 1\pmod 8$ ($M\equiv 1\pmod 4$) or $q\equiv 3\pmod 8$ ($M\equiv 3\pmod 4$). Then $2M\mid q+1$ and $(-2M/q)=1$, yielding an integer unimodular Gram matrix $A=\bigl(\begin{smallmatrix}2M&0&1\\0&q&b\\1&b&c\end{smallmatrix}\bigr)$ with $\det A=1$, to which \texttt{GaussEureka.unimodular\_three\_represents\_sq} applies directly.
-\end{proof}
-
-\textbf{简体中文。} 通过无交叉项正交变换，我们将 $m=3, r=0$ 的方程精确双射为标准球面 $s^2+t^2+u^2=2(6n+1)$ 的正交八分锥。由于 $2M\equiv 2,6\pmod 8$ 无法直接调用 $8Q+3$ 情形，\texttt{sum\_three\_squares\_of\_two\_mul\_odd} 直接构造行列式为 $1$ 的三阶 Gram 矩阵并复用 \texttt{GaussEureka.unimodular\_three\_represents\_sq} 完成证明；至此第四阶段已在 Lean~4 中从零证明勒让德三平方和定理三大同余类中的两类（剩余 $N\equiv 1,5\pmod 8$ 已在第~7 节由 \texttt{LegendreThreeSquares.lean} 补全）。
-
-\subsection{Positive-Density Progressions for \texttt{conjecture4}, \texttt{conjecture2}, \& Sun's \texttt{conjecture1} / 正密度等差数列与猜想 1 桥接}
-
-\begin{theorem}[\texttt{euler\_rot\_norm\_sq}, \allowbreak\texttt{conjecture4\_m3\_pos\_density\_49}, \allowbreak\texttt{conjecture4\_m3\_pos\_density\_35}]
-For every $k \in \mathbb{N}$, both \texttt{Conjecture4At 3} and \texttt{Conjecture2At 3} hold unconditionally on
-\[
-  n = 2401k + 400 \quad (\text{density } 1/2401) \qquad\text{and}\qquad n = 1225k + 204 \quad (\text{density } 1/1225),
-\]
-giving a combined union asymptotic density of $1/1225 + 1/2401 - 1/60025 \approx 0.1216\%$.
-\end{theorem}
-\begin{proof}[Proof sketch]
-Signed permutation sorting maps any seed $v_0$ ($\|v_0\|^2=2(6k+1)$) into the $1/48$ Weyl chamber $s_0\ge t_0\ge u_0\ge 0$. Every integer similarity $R^\top R=d^2 I_3$ mapping the corner rays into $\{n_1,n_2,n_3\ge 0\}$ maps the entire cone into the positivity octant by linear nonnegativity. Pure kernel \texttt{decide} on a mod-12 \texttt{Nat} representation verifies full $288/288$ residue coverage using 22 explicit matrices for $d=49$ (0-split Weyl chamber) and $19+17$ matrices for $d=35$ (2-way split along $s_0-t_0 \ge t_0-u_0$).
-\end{proof}
-
-\begin{corollary}[\texttt{conjecture1\_exists\_of\_conjecture4At\_three}, \allowbreak\texttt{conjecture1\_of\_conjecture4At\_three}, \allowbreak\texttt{conjecture1\_pos\_density\_49}, \allowbreak\texttt{conjecture1\_pos\_density\_35}]
-For every $n \in \mathbb{N}$, \texttt{Conjecture4At 3 n} implies both $\exists x,y,z\in\mathbb{N},\; x^2 + p_5(y) + p_6(z) = n$ and the exact upstream statement $0 < \mathrm{OeisA160324.a}(n)$ of Sun's \textbf{Conjecture~1}~\cite{fc}. Consequently, for every $k \in \mathbb{N}$,
-\[
-  0 < a(2401k + 400) \qquad\text{and}\qquad 0 < a(1225k + 204),
-\]
-establishing unconditional positive asymptotic density $\approx 0.1216\%$ for Sun's Conjecture~1 directly with zero lookup tables.
-\end{corollary}
-
-\textbf{简体中文。} 将偶球面种子排序至 $1/48$ Weyl 锥后，利用保持范数 $R^\top R=d^2 I_3$ 的整数相似旋转及其在锥角射线上的非负性，纯内核 \texttt{decide} 在 288 个合法模 12 残类上零查表验证了 $d=49$（22 矩阵）与 $d=35$（二剖分 $19+17$ 矩阵）的完备覆盖。此外，\texttt{v3.1} 新增直接桥接定理，由 $x^2 \le n, y^2 \le p_5(y) \le n, z^2 \le p_6(z) \le n$ 将见证置入 \texttt{Finset.range (n.sqrt + 2)}，直接证毕上游孙智伟猜想~1 的无条件正密度结论 $0 < a(2401k+400)$ 与 $0 < a(1225k+204)$（合并并集密度约 $0.1216\%$）。
-
-\subsection{Forced Square Divisors ($m \ge d^2 + 2$) / 强迫平方因子引理}
-
-\begin{theorem}[\texttt{exists\_remainder\_dvd\_sq}]
-For any odd $d$ coprime to $(m-1)m(m+1)$ with $m \ge d^2+2$ and every $n\in\mathbb{N}$, there exists $r\le m-3$ such that $d^2 \mid 8(m-1)m(m+1)(n-r)+C_m$, where $C_m$ is the constant term of \texttt{weighted\_three\_squares\_int}.
-\end{theorem}
-
-\begin{remark}[Diagonal ternary automorph obstruction for $m \ge 4$]
-At $m=3$, the weights $(a,b,c)=(2,3,4)$ collapse after scaling into the standard sphere $s^2+t^2+u^2=2(6n+1)$, on which integer orthogonal similarities $R^\top R = d^2 I_3$ act directly. For general $m \ge 4$, \texttt{weighted\_three\_squares\_int} yields the \emph{anisotropic} diagonal ellipsoid $D_m = \mathrm{diag}\bigl(m(m+1),(m-1)(m+1),(m-1)m\bigr)$. Lifting \texttt{exists\_remainder\_dvd\_sq} into an end-to-end $n \to \infty$ theorem for fixed $m \ge d^2+2$ therefore requires integer \emph{automorphs} $R^\top D_m R = d^2 D_m$ (via quaternion orders) plus an initial ellipsoid seed point.
-\end{remark}
-
-\textbf{简体中文。} 对任意与 $(m-1)m(m+1)$ 互素的奇数 $d$ 且 $m\ge d^2+2$，\texttt{exists\_remainder\_dvd\_sq} 通过在 $[0, m-3]$ 中选取余数 $r$ 强制 $d^2$ 整除 $8(m-1)m(m+1)(n-r)+C_m$。需坦诚指出：与 $m=3$ 可化为各向同性标准球面不同，一般 $m\ge 4$ 对应各向异性对角椭球面 $D_m = \mathrm{diag}(m(m+1),(m-1)(m+1),(m-1)m)$，将其进一步提升至 $n\to\infty$ 定理尚需该三元二次型的整数自同构（$R^\top D_m R = d^2 D_m$）与初始种子。
-
-\subsection{Polygonal Buffer-Squaring Engine: Quintic \& Super-Polynomial Tower / 多边形数缓冲平方引擎}
-
-\begin{theorem}[\texttt{conjecture2\_buffer\_extend}, \texttt{conjecture2\_quintic}, \texttt{conjecture2\_degree\_tower}]
-Let \texttt{Conjecture2WindowFree m a b n} denote a representation whose coordinates in $[a,b)$ vanish. Whenever $[L,U]$ is covered with $(m+a-1)(X-1)+1\le U-L$, greedy \texttt{Nat.findGreatest} sliding of $p_{m+a+1}$ extends \texttt{Conjecture2WindowFree m (a+1) b} to $[L, p_{m+a+1}(X)+U]$, squaring the buffer width ($U_{\mathrm{next}} \approx U^2/(2m)$). In particular:
-\begin{enumerate}
-  \item \textbf{Quintic (\texttt{conjecture2\_quintic}):} $\forall m \ge 40,\; \forall n \le \lfloor m^5/32\rfloor,\; \mathrm{Conjecture2At}\,m\,n$ (two steps $X_1=m-10$, $X_2=\lfloor(m-20)m/2\rfloor$ from \texttt{conjecture4\_slack2\_interval} on $[3m,(m-1)(m-4)]$ with $r\le m-5$).
-  \item \textbf{Super-polynomial tower (\texttt{conjecture2\_degree\_tower}):} For every $t, m, n \in \mathbb{N}$ with $m \ge \max(128, 16(4t+10)^2)$ and $n \le 32m\lfloor m/64\rfloor^{2^t}$, \texttt{Conjecture2At m n} holds unconditionally.
-\end{enumerate}
-\end{theorem}
-\begin{proof}[Proof sketch]
-For general $t$, the exact flat-case factorization $(3a'-S)(3a'+S-3)=(a-b)^2+(b-c)^2+(a-c)^2+6$ establishes cross-level overlap \texttt{eureka\_step\_overlap\_general} for all $Q \ge 3T_{4t+9}+1$. Stitching the lower interval $[0,L_t]$ directly onto \texttt{conjecture2\_cubic} eliminates all $O(t^2)$ small-$Q$ finite casework, and induction on $j\le t$ maintains the invariant $U_j - L_t \ge 32m\lfloor m/64\rfloor^{2^j}$.
-\end{proof}
-
-\begin{corollary}[Quasi-exponential height in $m$ / 关于 $m$ 的准指数覆盖高度]
-For any fixed degree $D = 2^t + 1$, \texttt{conjecture2\_degree\_tower} establishes \texttt{conjecture2} up to $\Omega_t(m^D)$ for all $m \ge m_0(t)$. Optimizing $t := \bigl\lfloor(\sqrt{m}/4 - 10)/4\bigr\rfloor \asymp \sqrt{m}/16$ as a function of $m$ yields uniform coverage up to quasi-exponential height
-\[
-  n \le \exp\!\bigl(\Omega(\sqrt{m}\log m)\bigr)
-\]
-for all sufficiently large $m$. (For any \emph{fixed} small $m$, however, $t \le m-3$ is bounded, so $n \to \infty$ at fixed $m$ remains open.)
-\end{corollary}
-
-\textbf{简体中文。} 泛型组合子 \texttt{conjecture2\_buffer\_extend} 每激活一个闲置多边形数项即将覆盖区间宽度近似平方。在 $t=2$（$r\le m-5$）时两步缓冲平方导出五次界 \texttt{conjecture2\_quintic}（$\forall m\ge 40, n\le \lfloor m^5/32\rfloor$）；在任意 $t\in\mathbb{N}$ 时，平坦情形恒等式 $(3a'-S)(3a'+S-3)=(a-b)^2+(b-c)^2+(a-c)^2+6$ 与 \texttt{conjecture2\_cubic} 的底部拼接导出超多项式倍次塔 \texttt{conjecture2\_degree\_tower}（$\Omega(m^{2^t+1})$）。若随 $m$ 最优选取 $t \asymp \sqrt{m}/16$，则覆盖高度达准指数级 $\exp(\Omega(\sqrt{m}\log m))$；但固定 $m$ 的 $n\to\infty$ 仍需新方法。
-
-% =====================================================================
-\section{Phase 5 (\texttt{v4.0}): Complete Legendre Theorem, Multi-Layer Bounds, \texttt{0.347\%} Density, \& CI / 第五阶段结果}
-% =====================================================================
-
-\noindent\textbf{Sources:} \texttt{proofs/LegendreThreeSquares.lean} (351 lines) \& \texttt{proofs/OeisA160324\_MultiLayer.lean} (1,657 lines); standalone PR snapshot \texttt{artifacts/SumThreeSquares\_MathlibPR.lean} (1,564 lines; packaged in \texttt{ClassicalNumberTheory}~\cite{cnt2026})
-
-\subsection{Complete Legendre Three-Square Theorem \& Standalone PR Snapshot / 完整勒让德三平方和定理}
-
-\begin{theorem}[\texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_one\_or\_five}, \allowbreak\texttt{legendre\_sum\_three\_squares\_iff}]
-Every $N \in \mathbb{N}$ with $N \equiv 1, 5 \pmod 8$ is a sum of three integer squares. Combined with \texttt{GaussEureka.\allowbreak sum\_three\_squares\_of\_mod\_eight\_eq\_three}, \texttt{OeisA160324.\allowbreak sum\_three\_squares\_of\_two\_mul\_odd}, and 2-adic descent (\texttt{not\_sum\_three\_squares\_of\_four\_pow\_mul\_eight\_add\_seven}),
-\[
-  (\exists x,y,z \in \mathbb{N},\; N = x^2 + y^2 + z^2) \iff \forall a,b \in \mathbb{N},\; N \ne 4^a(8b + 7).
-\]
-\end{theorem}
-\begin{proof}[Proof sketch]
-Handle $N = 1$ directly via $(1,0,0)$. For $N \ge 5$, CRT and Dirichlet's theorem select a prime $q > N$ with $q \equiv 1 \pmod 4$ (when $N \equiv 1 \pmod 8$) or $q \equiv 3 \pmod 4$ (when $N \equiv 5 \pmod 8$) and $2q \equiv -1 \pmod N$. Jacobi reciprocity yields $(-N/q) = 1$, constructing the direct symmetric unimodular Gram matrix
-\[
-  A = \begin{pmatrix} N & 0 & 1 \\ 0 & 2q & b \\ 1 & b & c \end{pmatrix}, \qquad c = \frac{Nb^2 + 2q + 1}{2qN}, \qquad \det A = 1,
-\]
-with no prime-square descent needed; \texttt{GaussEureka.unimodular\_three\_represents\_sq} concludes immediately. The standalone PR snapshot \texttt{artifacts/SumThreeSquares\_MathlibPR.lean} (1,564 lines, outside \texttt{lakefile.toml}) compiles with \texttt{-DwarningAsError=true} using standard axioms only.
-\end{proof}
-
-\textbf{简体中文。} \texttt{LegendreThreeSquares.lean}（351 行）直接构造三阶对称幺模 Gram 矩阵（无需素数平方下降）证毕 $N\equiv 1,5\pmod 8$，结合 2-进下降证毕 $4^a(8b+7)$ 必要性，完整闭合勒让德三平方和定理 \texttt{legendre\_sum\_three\_squares\_iff}。独立快照文件 \texttt{artifacts/SumThreeSquares\_MathlibPR.lean}（1,564 行）在 \texttt{-DwarningAsError=true} 下零警告通过且仅依赖标准公理。
-
-\subsection{\texttt{R\_3} Orthogonal Balancing \& Multi-Layer \texttt{conjecture4} / 正交平衡与多层推进}
-
-\begin{theorem}[\texttt{rot3\_tri\_balance}, \allowbreak\texttt{skew\_layer\_bridged\_by\_neighbors}, \allowbreak\texttt{conjecture4\_beyond\_quadratic\_v4}]
-For any canonical triple $(a,b,c)$ with $Q = T_a+T_b+T_c \not\equiv 2 \pmod 3$, there exist signs $\varepsilon_2,\varepsilon_3 \in \{\pm 1\}$ such that $R_3 = \frac{1}{3}\bigl(\begin{smallmatrix}2&2&-1\\2&-1&2\\-1&2&2\end{smallmatrix}\bigr)$ maps $(2a-1, \varepsilon_2(2b-1), \varepsilon_3(2c-1))$ to an exact odd integer triple yielding another canonical representation of $Q$. Together with neighbor bridging (\texttt{skew\_layer\_bridged\_by\_neighbors}) and the exact zero-remainder hole plug $p_{m+1}(a)+p_{m+2}(3)+p_{m+3}(0) = m^2+2m+a+3$ for $m = T_a$ ($a \ge 3$), \texttt{Conjecture4At m n} holds unconditionally for \textbf{all $m > 2$ and all $n \le m(m+3)$}.
-\end{theorem}
-
-\textbf{简体中文。} \texttt{rot3\_tri\_balance} 借由 27 情形 \texttt{Fin 3} 内核 \texttt{decide} 验证在 $Q\not\equiv 2\pmod 3$ 上生成新规范见证；\texttt{skew\_layer\_bridged\_by\_neighbors} 形式化相邻非偏斜层桥接偏斜层。利用精确零余数单点见证 $p_{m+1}(a)+p_{m+2}(3)+p_{m+3}(0)=m^2+2m+a+3$ 闭合 $m=T_a, Q=m+2$ 处的唯一内部缺口，在默认 \texttt{maxHeartbeats} 下无条件证毕 \texttt{conjecture4\_beyond\_quadratic\_v4}（$\forall m>2, n\le m(m+3)$）。
-
-\subsection{Sharpened \texttt{conjecture2} Cubic \& Tower Bounds / 锐化猜想 2 边界}
-
-\begin{theorem}[\texttt{conjecture2\_cubic\_sharpened}, \allowbreak\texttt{conjecture2\_degree\_tower\_sharpened}]
-Unconditionally:
-\begin{enumerate}
-  \item \textbf{Sharpened cubic:} $\forall m \ge 14,\; \forall n \le m^3,\; \mathrm{Conjecture2At}\,m\,n$ (\textbf{4$\times$ sharper} than \texttt{v3.1}'s $\lfloor m^3/4\rfloor$).
-  \item \textbf{Sharpened tower:} $\forall t, m, n \in \mathbb{N},\; m \ge \max(128, 16(4t+10)^2) \land n \le 4m\lfloor m/8\rfloor^{2^t} \implies \mathrm{Conjecture2At}\,m\,n$ (\textbf{$8^{2^t-1}\times$ stronger} than \texttt{v3.1}'s $32m\lfloor m/64\rfloor^{2^t}$ by tightening the step factor from $2m$ to $9m/8$).
-\end{enumerate}
-\end{theorem}
-
-\textbf{简体中文。} 两步缓冲平方将三次界无条件锐化 4 倍至 $\forall m\ge 14, n\le m^3$；将跨层步长系数由 $2m$ 压紧至 $9m/8$ 后，倍次塔底数从 $m/64$ 提升至 $m/8$，每层 $t\ge 1$ 增益达 $8^{2^t-1}$ 倍。
-
-\subsection{Generic \texttt{Mod12Mat} Cover Engine \& \texttt{0.34733\%} Density for \texttt{conjecture1} / 泛型旋转引擎与 \texttt{0.34733\%} 正密度}
-
-\begin{theorem}[\texttt{conjecture1\_of\_dvd\_union\_phase5}, \allowbreak\texttt{conjecture1\_union\_density\_gt\_quarter\_percent}]
-For every $n \in \mathbb{N}$, if $d^2 \mid 6n+1$ for any $d \in \{49, 35, 31, 43, 53, 55\}$, then $0 < \mathrm{OeisA160324.a}(n)$. The exact rational inclusion-exclusion asymptotic density satisfies
-\[
-  \mathrm{exactUnionDensityQ}\,[49,35,31,43,53,55] = \frac{65409522221}{18832103971373} \approx 0.34733\% > \frac{1}{400}\;(0.25\%),
-\]
-nearly \textbf{3$\times$} \texttt{v3.1}'s $73/60025 \approx 0.12162\%$.
-\end{theorem}
-
-\begin{table}[htbp]
-\centering
-\caption{Phase 5 unified \texttt{conjecture1} positive-density progressions (pure kernel \texttt{decide}, default \texttt{maxHeartbeats})}
-\label{tab:p5density}
-\begin{tabular}{@{}rrcrrr@{}}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\caption{The five conjectures and their status. / 五个猜想及其现状}\label{tab:status}\\
 \toprule
-$d$ & Progression $d^2 k + r$ & Split & Sub-cone mats & Single density & Lean theorem \\
-\midrule
-49 (\texttt{v3.1}) & $2401k + 400$ & 0-split & 22 & 0.04165\% & \texttt{conjecture1\_pos\_density\_49} \\
-35 (\texttt{v3.1}) & $1225k + 204$ & 2-split & $19+17$ & 0.08163\% & \texttt{conjecture1\_pos\_density\_35} \\
-31 (\texttt{v4.0}) & $961k + 160$  & 2-split & $23+23$ & 0.10406\% & \texttt{conjecture1\_pos\_density\_31} \\
-43 (\texttt{v4.0}) & $1849k + 308$ & 2-split & $23+20$ & 0.05408\% & \texttt{conjecture1\_pos\_density\_43} \\
-53 (\texttt{v4.0}) & $2809k + 468$ & 2-split & $19+17$ & 0.03560\% & \texttt{conjecture1\_pos\_density\_53} \\
-55 (\texttt{v4.0}) & $3025k + 504$ & 0-split & 22 & 0.03306\% & \texttt{conjecture1\_pos\_density\_55} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{简体中文。} 泛型 \texttt{Mod12Mat} 旋转覆盖引擎在默认 \texttt{maxHeartbeats} 下用纯内核 \texttt{decide} 证毕 $d\in\{31,43,53,55\}$ 四条新等差数列（表~\ref{tab:p5density}），联合 $\{49,35\}$ 导出 \texttt{conjecture1\_of\_dvd\_union\_phase5} 与精确有理容斥密度定理 \texttt{conjecture1\_union\_density\_gt\_quarter\_percent}（$65409522221/18832103971373 \approx 0.34733\% > 1/400$）。此外，\texttt{.github/workflows/lean\_ci.yml}（全任务 \texttt{shell: bash} 且每步启用 \texttt{set -euo pipefail}，含管道 \texttt{\#print axioms} 审计）自动化禁用词审查、全部 49 个证明库（34,436 行，\texttt{-DwarningAsError=true}）与 \texttt{Challenge}/\texttt{Solution} 构建、两份独立快照校验、精确 157 条定理公理审计与 \texttt{pytest}（12 passed）。
-
-% =====================================================================
-\section{Phase 6 (\texttt{v5.0}): Fermat--Cauchy Polygonal Number Theorem, \texttt{conjecture3}/\texttt{5}, Clifford/Cayley Engine \& $m=5$ Bijection / 第六阶段结果}
-% =====================================================================
-
-\noindent\textbf{Sources:} \texttt{proofs/CauchyPolygonal.lean} (683 lines) \& \texttt{proofs/OeisA160324\_EllipsoidAndC3.lean} (761 lines); standalone PR snapshot \texttt{artifacts/CauchyPolygonal\_MathlibPR.lean} (2,258 lines; packaged in \texttt{ClassicalNumberTheory}~\cite{cnt2026})
-
-\subsection{Full Fermat--Cauchy Polygonal Number Theorem / 完整费马--柯西多边形数定理}
-
-\begin{theorem}[\texttt{cauchy\_polygonal\_strong}, \allowbreak\texttt{cauchy\_polygonal\_number\_theorem}]
-For every integer $k \ge 3$ and every natural number $n \in \mathbb{N}$, there exists $x : \mathrm{Fin}\,k \to \mathbb{N}$ such that $n = \sum_{i=0}^{k-1} p_k(x_i)$. Moreover, for every $k \ge 5$, there exist $x_1, x_2, x_3, x_4, r \in \mathbb{N}$ with $r \le k - 4$ such that $n = p_k(x_1) + p_k(x_2) + p_k(x_3) + p_k(x_4) + r$.
-\end{theorem}
-\begin{proof}[Proof sketch]
-The cases $k=3$ and $k=4$ follow from \texttt{GaussEureka.gauss\_eureka} and \texttt{Nat.sum\_four\_squares} via the exact 0-indexed shifts $p_3(x)=T_{x+1}$ and $p_4(x)=x^2$. For $k = m + 2 \ge 5$ and $n \ge 141m$, choosing between two consecutive odd $B \in \{B_1, B_1+2\}$ avoids remainder $r = m-1$ modulo $m$, enabling a Nathanson~\cite{nathanson1987} lemma with integer bounds (\texttt{nathanson\_cauchy\_lemma}) atop \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three}. For $n \le 145m$, a universal 291-node step-$\le 2$ chain $(0,0)\to(145,36)$ is split into 6 literal chunks and verified by pure kernel \texttt{decide} under default \texttt{maxHeartbeats} (\texttt{cauchy\_strong\_small}).
-\end{proof}
-
-\textbf{简体中文。} 针对 $k=3,4$ 分别借助尤里卡定理与四平方和定理闭合；针对 $k=m+2\ge 5$，$n\ge 141m$ 时在连续两奇数 $B_1,B_1+2$ 中择优避开余数 $r=m-1$ 并调用采用整数界的 Nathanson~\cite{nathanson1987} 引理（以三平方和定理为基础），$n\le 145m$ 时利用 6 分块 291 节点通用链通过纯内核 \texttt{decide} 验证。独立快照文件 \texttt{artifacts/CauchyPolygonal\_MathlibPR.lean}（2,258 行）合并勒让德、尤里卡与完整多边形数定理，在 \texttt{-DwarningAsError=true} 下仅依赖标准公理通过。
-
-\subsection{Complete Upstream \texttt{conjecture3} \& \texttt{conjecture5} Coverage / 猜想 3 与猜想 5 全覆盖}
-
-\textbf{English.} A structurally recursive binary-search evaluator \texttt{aFast} (using \texttt{existsSqBin}, with exact general equivalence \texttt{a\_eq\_aFast} for all $n,b,\mathrm{fuel}$ with $\lfloor\sqrt{n}\rfloor+2\le b < 2^{\mathrm{fuel}}$) eliminates \texttt{Nat.sqrt} kernel blocking and proves \textbf{\texttt{conjecture3\_le\_30}} ($\forall k \in [1,30],\; \exists n,\; a(n)=k$, $\max n = 1{,}046$) by pure kernel \texttt{decide} under default \texttt{maxHeartbeats}. Pigeonhole over $[0,5M]^3 \to [0,5(5M+1)^2)$ proves \textbf{\texttt{conjecture3\_a\_unbounded}} ($\forall M,\; \exists n,\; M \le a(n)$). For \texttt{conjecture5} ($r=0$), we prove \textbf{\texttt{conjecture5\_m3\_of\_dvd\_union\_phase5}} ($0.34733\%$ positive density at $m=3$), \texttt{conjecture5\_infinite\_diagonal}, and \texttt{conjecture5\_unbounded}.
-
-\textbf{简体中文。} 结构递归二分求值器 \texttt{aFast}（\texttt{existsSqBin}）与精确等价定理 \texttt{a\_eq\_aFast} 绕开 \texttt{Nat.sqrt} 内核阻滞，在默认 \texttt{maxHeartbeats} 下用纯内核 \texttt{decide} 证毕 \textbf{\texttt{conjecture3\_le\_30}}（$1\le k\le 30,\max n=1{,}046$）；鸽巢原理导出无界定理 \textbf{\texttt{conjecture3\_a\_unbounded}}。对于零余数 \texttt{conjecture5}，同步证毕 $0.34733\%$ 正密度定理 \textbf{\texttt{conjecture5\_m3\_of\_dvd\_union\_phase5}} 及无穷对角族。
-
-\subsection{Corrected 3D Clifford/Cayley Automorph Engine ($m\ge 4$) \& $m=5$ Bijection / 三维自同构与 $m=5$ 球双射}
-
-\begin{theorem}[\texttt{cayley\_ellipsoid\_norm\_eq}, \allowbreak\texttt{conjecture5\_m4\_nondiagonal\_family}, \allowbreak\texttt{m5\_orthogonal\_sphere\_int}, \allowbreak\texttt{conjecture5\_m5\_euler\_lift}]
-For any $d_1,d_2,d_3,w,p,q,s \in \mathbb{Z}$, the sign-corrected Clifford/Cayley matrix $R = \mathrm{cayleyEllipsoidMat}(d_1,d_2,d_3,w,p,q,s)$ satisfies $R^\top \mathrm{diag}(d_1,d_2,d_3) R = \Delta^2 \mathrm{diag}(d_1,d_2,d_3)$ identically over $\mathbb{Z}$, where $\Delta = w^2 + d_2d_3p^2 + d_1d_3q^2 + d_1d_2s^2$. In particular:
-\begin{enumerate}
-  \item \textbf{$m=4$ non-diagonal $r=0$ infinite family:} lifting $(6k+1,4k+3,20k+13)$ on $5u_1^2+15v_2^2+3u_3^2=120(n-r)+47$ via $d=61$ ($w=1,p=0,q=-2,s=0$) yields $x_1'=99k+36$, $x_2'=61k+46$, $x_3'=106k+75$ with
-  \[
-    61^2 \cdot \frac{27k^2 + 33k + 10}{2} + 1457 = p_5(x_1') + p_6(x_2') + p_7(x_3') \qquad (\forall k \in \mathbb{N}).
-  \]
-  \item \textbf{$m=5$ exact orthogonal octant sphere bijection:} $S = 10x_1+5x_2-4$, $T = 4x_1-10x_2+6x_3$, $U = 2x_1-5x_2-12x_3+5$ satisfy $S^2+T^2+U^2 = 60(n-r)+41$ (every $60n+41 \equiv 1,5\pmod 8$ seeded by \texttt{LegendreThreeSquares}), with explicit $d=11$ lift \texttt{conjecture5\_m5\_euler\_lift} ($17S+46T-35U+15$, $25S-10T-U+9$, $6S+13T+20U+10$).
-\end{enumerate}
-\end{theorem}
-
-\textbf{简体中文。} 符号修正的三维 Clifford/Cayley 矩阵在 $\mathbb{Z}$ 上恒满足 $R^\top D R=\Delta^2 D$。在 $m=4$ 约化椭球 $5u_1^2+15v_2^2+3u_3^2=120(n-r)+47$ 上，Lean 内核精确验证 $d=61$ 无穷非对角 $r=0$ 族 $61^2\cdot\frac{27k^2+33k+10}{2}+1457$（$\forall k\in\mathbb{N}$）；在 $m=5$ 上得到精确正交卦限球双射 $S^2+T^2+U^2=60(n-r)+41$（由 \texttt{LegendreThreeSquares} 提供种子），并证毕 $d=11$ 欧拉旋转提升定理。
-
-% =====================================================================
-\section{Phase 7 (\texttt{v6.0}): $>1.013\%$ Density, $m=4,5$ Positive Density, Dickson Regularity, \& Complete \texttt{conjecture2} at $m=5$ / 第七阶段结果}
-% =====================================================================
-
-\noindent\textbf{Sources:} \texttt{OeisA160324\_OnePercentDensity.lean} (2,390 lines), \texttt{OeisA160324\_M5PositiveDensity.lean} (815 lines), \texttt{DicksonRegular2510.lean} (1,111 lines), \texttt{OeisA160324\_M4PositiveDensity.lean} (646 lines), and \texttt{OeisA160324\_Conjecture2M5Complete.lean} (1,422 lines).
-
-\subsection{$>1.013\%$ Positive Density for \texttt{conjecture1} (\texttt{L13}) \& \texttt{conjecture3\_le\_100} / 猜想 1 超 1\% 正密度与 \texttt{conjecture3\_le\_100}}
-
-\textbf{English.} Extending the Weyl-chamber rotation checker to \texttt{4tri}, \texttt{8tri}, and \texttt{16tri} linear sub-cones adds seven compact moduli to Phase~5's six moduli ($[31,35,43,49,53,55]$), forming the 13-modulus union $L_{13}=[23,25,29,31,35,37,41,43,47,49,53,55,59]$: \texttt{23 (16tri, 288 mats)}, \texttt{25 (8tri, 148 mats)}, \texttt{29 (8tri, 147 mats)}, \texttt{37 (4tri, 77 mats)}, \texttt{41 (4tri, 73 mats)}, \texttt{47 (2split, 43 mats)}, and \texttt{59 (4tri, 66 mats)}. We prove \texttt{conjecture1\_of\_dvd\_union\_one\_percent}, \texttt{conjecture5\_m3\_of\_dvd\_union\_one\_percent}, and the zero-recursion 2-term Bonferroni lower bound \texttt{conjecture1\_bonf2\_gt\_one\_percent}:
-\[
-  \mathrm{bonf2Q}\,L_{13} = \frac{72290141312904807192119691025506439}{7134970047771531913411136891581680625} \approx 1.01318\% > \frac{1}{100}.
-\]
-Chunked pure-kernel \texttt{decide} using the primitive \texttt{Nat.ble}/\texttt{Nat.beq} certified-root evaluator \texttt{checkAllCert} for $31\le k\le 100$ (building on \texttt{aFast} for $k\le 30$) proves \texttt{conjecture3\_le\_100} ($\forall k \in [1,100],\; \exists n,\; a(n)=k$, $\max n = 14{,}696$).
-
-\textbf{简体中文。} 将 Weyl 腔体旋转覆盖器扩展至 \texttt{4tri}、\texttt{8tri} 与 \texttt{16tri} 线性子锥后，在第五阶段 6 个模数基础上新增 7 个模数构成 13 模并集 $L_{13}$，证毕 \texttt{conjecture1\_of\_dvd\_union\_one\_percent}、\texttt{conjecture5\_m3\_of\_dvd\_union\_one\_percent} 与纯结构列表递归二阶 Bonferroni 下界 \texttt{conjecture1\_bonf2\_gt\_one\_percent}（$\approx 1.01318\% > 1/100$）；$31\le k\le 100$ 采用原始 \texttt{Nat.ble}/\texttt{Nat.beq} 认证根求值器 \texttt{checkAllCert}（承接 $k\le 30$ 的 \texttt{aFast}）将猜想 3 验证推进至 \texttt{conjecture3\_le\_100}（$\max n = 14{,}696$）。
-
-\subsection{Unconditional $r=0$ Positive Density at $m=5$ ($d=299$) / $m=5$ 零余数正密度}
-
-\textbf{English.} Building on \texttt{m5\_orthogonal\_sphere\_int} and \texttt{m5\_sphere\_exists} ($S^2+T^2+U^2=60n+41$), \texttt{OeisA160324\_M5PositiveDensity.lean} (815 lines) certifies a \texttt{4tri} Euler quaternion rotation cover at $d=299$ ($[97,98,97,96]=388$ matrices) over 20 $(S\bmod 5, S\bmod 4)$ chunks via pure-kernel \texttt{decide +kernel}, proving \texttt{conjecture5\_m5\_pos\_density\_299}: $\forall k\in\mathbb{N},\; \mathrm{Conjecture5At}\,5\,(89401k+61090)$ (density $1/299^2$), plus \texttt{conjecture4\_m5\_pos\_density\_299} and \texttt{conjecture2\_m5\_pos\_density\_299}.
-
-\textbf{简体中文。} 在 $m=5$ 正交球面双射 $S^2+T^2+U^2=60n+41$ 之上，\texttt{OeisA160324\_M5PositiveDensity.lean}（815 行）用 20 个 $(S\bmod 5, S\bmod 4)$ 分块验证 $d=299$ 的 388 矩阵 \texttt{4tri} 欧拉旋转覆盖，证毕 \texttt{conjecture5\_m5\_pos\_density\_299}（$89401k+61090$，密度 $1/299^2$）及其推论。
-
-\subsection{Congruence-Class Representation of $2X^2+5Y^2+10Z^2$ (\texttt{DicksonRegular2510}) \& $m=4$ Positive Density ($D=1309$) / $2X^2+5Y^2+10Z^2$ 同余类表示定理与 $m=4$ 正密度}
-
-\textbf{English.} \texttt{DicksonRegular2510.lean} (1,111 lines) gives a Minkowski-free, descent-free proof of \texttt{dickson\_2\_5\_10\_of\_mod\_40}: for every $M\in\mathbb{N}$ with $M\equiv 7\pmod 8$ and $M\equiv 2\pmod 5$, there exist $X,Y,Z\in\mathbb{Z}$ such that $2X^2+5Y^2+10Z^2=M$, combining an explicit $\det=100$ symmetric integer Gram matrix with genus reduction (\texttt{genus\_2\_5\_10\_represents\_diag}: elementary 3D Hermite bound $27m_1^3\le 6400\implies m_1\le 6$). The genus reduction does not use real analysis; the construction of the Gram matrix uses Mathlib's Dirichlet theorem, so the representation theorem does. Using the exact bijection $2(10x_2+5x_3-4)^2+5(6x_1-1)^2+10(2x_2-5x_3+1)^2=120(p_5(x_1)+p_6(x_2)+p_7(x_3))+47$, \texttt{OeisA160324\_M4PositiveDensity.lean} (646 lines) certifies a 140-matrix $O(2,5,10)$ \texttt{8tri} cover at $\Delta=1309=7\cdot 11\cdot 17$ ($[20,17,18,18,17,16,18,16]$) over all 384 effective $(\bmod 4 \times \bmod 3 \times \bmod 5)$ classes, proving \texttt{conjecture5\_m4\_pos\_density\_1309}: $\forall k\in\mathbb{N},\; \mathrm{Conjecture5At}\,4\,(1713481k+671113)$ (density $1/1309^2$), plus \texttt{conjecture4\_m4\_pos\_density\_1309} and \texttt{conjecture2\_m4\_pos\_density\_1309}.
-
-\textbf{简体中文。} \texttt{DicksonRegular2510.lean}（1,111 行）给出 $2X^2+5Y^2+10Z^2$（$M\equiv 7\pmod 8, M\equiv 2\pmod 5$）的无 Minkowski、无下降证明（显式 $\det=100$ 整数 Gram 矩阵与属约化）。其中属约化不使用实分析；Gram 矩阵的构造使用 Mathlib 的狄利克雷定理，故表示定理依赖实分析与复分析。借助精确椭球双射，\texttt{OeisA160324\_M4PositiveDensity.lean}（646 行）在 384 个有效同余类上验证 $\Delta=1309$ 的 140 矩阵 $O(2,5,10)$ \texttt{8tri} 覆盖，证毕 \texttt{conjecture5\_m4\_pos\_density\_1309}（$1713481k+671113$，密度 $1/1309^2$）及其推论。
-
-\subsection{Complete Resolution of \texttt{conjecture2} at $m=5$ ($\forall n\in\mathbb{N}$) \& Pell / $m=7$ Spheres / 猜想 2 的 $m=5$ 完整证明}
-
-\textbf{English.} Combining \texttt{conjecture5\_m5\_pos\_density\_299} with a 1-step quadratic Hensel lift modulo $13^2$ and $23^2$ and CRT yields \texttt{poly9\_add\_poly10\_surj\_mod\_89401}: for every residue $r$, there exist $x_3,x_4<89401$ with $(p_9(x_3)+p_{10}(x_4))\bmod 89401 = r\bmod 89401$. A 2-stage polygonal buffer bootstrap ($[7644,15000]$ 3-var $\to [0,3{,}871{,}125]$ 4-var $\to [0,59{,}942{,}269{,}390]$ 5-var) stitched with a 15-chunk pure-kernel base certificate proves \texttt{conjecture2\_m5\_all\_nat : $\forall n\in\mathbb{N}$, Conjecture2At 5 n} with zero exceptions. The same module proves \texttt{pell\_orthogonal\_sphere\_identity} ($m=2w^2+v^2$ for $2w^2-v^2=\pm 1$) and the $m=7$ bijection \texttt{m7\_orthogonal\_sphere\_int} / \texttt{m7\_sphere\_exists}.
-
-\textbf{简体中文。} 结合 \texttt{conjecture5\_m5\_pos\_density\_299} 与模 $13^2,23^2$ 的二次 Hensel 提升及中国剩余定理证毕 \texttt{poly9\_add\_poly10\_surj\_mod\_89401}；再经两级多边形数缓冲自举与 15 分块纯内核基例证书，无例外证毕 \texttt{conjecture2\_m5\_all\_nat}（$\forall n\in\mathbb{N}$），同时证毕无穷 Pell 正交球恒等式与 $m=7$ 球面双射。
-
-% =====================================================================
-\section{Phase 8 (\texttt{v7.0}): Split-Prime Same-Sphere Walk on $\{5,7,13\}$ \& Infinitely Many Primes $6n+1$ / 第八阶段结果}
-% =====================================================================
-
-\noindent\textbf{Sources:} \texttt{OeisA160324\_SplitWalkCore.lean} (1,897 lines), \texttt{OeisA160324\_SplitWalkW4\_S1..S4.lean} (276, 276, 276, 275 lines), and \texttt{OeisA160324\_SplitWalk5713.lean} (1,093 lines) --- 4,093 lines total.
-
-\subsection{2-Wall Quarter-Sphere Reduction \& Exact Tangent-Line Theorem / 两壁四分球面约简与精确切线定理}
-
-\textbf{English.} Earlier $m=3$ positive-density theorems ($d=23,\dots,59$) required a fixed square divisor $d^2 \mid 6n+1$, excluding all primes $6n+1$. To handle squarefree and prime values directly on $s^2+t^2+u^2=2(6n+1)$, \texttt{m3\_of\_two\_wall\_cone} relaxes the 3-wall octant to the 2-wall quarter-sphere cone ($s-t\ge 0$, $s+t-2u\ge 0$, using $x^2=(-x)^2$). Moreover, for any primitive Euler operator $A$ ($A^\top A=p^2 I_3$, $A\sigma\equiv 0\pmod p$, $\sigma\cdot\sigma\not\equiv 0\pmod p$), \texttt{SplitWalk5713.tangent\_line\_sound} proves that $[Av_0/p\bmod p]$ for every $v_0\equiv c\sigma\pmod p$ lies in an exact $p$-element tangent line $T_p(A,\sigma)\subset\Sigma_p$ ($5/15$ for $p=5$, $7/28$ for $p=7$, $13/91$ for $p=13$).
-
-\textbf{简体中文。} 先前 $m=3$ 的正密度定理依赖固定平方因子 $d^2\mid 6n+1$，无法覆盖素数。借由 $x^2=(-x)^2$，\texttt{m3\_of\_two\_wall\_cone} 将三壁八分锥放宽至两壁四分锥（$s-t\ge 0, s+t-2u\ge 0$）；\texttt{SplitWalk5713.tangent\_line\_sound} 证明一切满足 $v_0\equiv c\sigma\pmod p$ 的射影像 $[Av_0/p\bmod p]$ 必落入精确 $p$ 元切线 $T_p(A,\sigma)\subset\Sigma_p$（$p=5,7,13$ 分别仅含 $5/15,7/28,13/91$ 个状态）。
-
-\subsection{Phantom Obstruction, Closed-Cone Farkas \& $703.8\times$ Lazy Mod-36 Compression / 幻影障碍与惰性压缩}
-
-\textbf{English.} Coupled $\{5,7\}$ walks ($\{I,A/5,B/7,BA/35\}$ plus left $R_3/3$) cover $W_4=391/420$ states under \texttt{4tri}, and 7 hops of decoupled $\{T_5,T_7,R_3\}$ avalanche closure reach $409/420$ (18 states). A complete census for $n\le 50{,}000$ finds only 7 interior 2-wall phantoms ($\{1,4,5,9,26,35,74\}$); the single sphere $n=26$ ($M=157$, $2M=314$) blocks the stubborn $\{5,7\}$ states, and adding $p=13$ kills it via $(-314/13)=-1$. Global reachability for all 32 operators ($p\in\{3,5,7,13\}$) is certified by exact Carath\'eodory $\le 3$-term integer Farkas refutations (\texttt{farkas\_impossible}), removing all Weyl tie-breaking geometry. Lazy mod-36 compression yields \textbf{$703.8\times$ reduction}: $1{,}290/1{,}564$ $W_4$ slots ($82.5\%$) close purely mod~12 with zero $R_3$ lifts, leaving only 640 uncovered mod-12 classes lifted to mod~36 ($35{,}180$ m12 + $1{,}046$ r3 matrices across 4 parallel shards \texttt{S1..S4}). Layer~3 ($409\to 420$, 1,001 triples) closes 993 decoupled $C/13\to W^*$, 7 multi-matrix Farkas triples (13 inequalities total), and 1 self-avoiding triple $(0,14,63)$.
-
-\textbf{简体中文。} 耦合 $\{5,7\}$ 游走在 \texttt{4tri} 下覆盖 $W_4=391/420$，经 7 跳解耦雪崩增至 $409/420$。$n\le 50{,}000$ 内仅存 7 个两壁内部幻影，其中 $n=26$（$2M=314$）阻挡剩余状态，引入 $p=13$ 后由 $(-314/13)=-1$ 直接消除。全部 32 个算子由 $\le 3$ 项整数 Carath\'eodory-Farkas 证书认证；惰性模 36 压缩实现 \textbf{$703.8\times$ 缩减}（$1{,}290/1{,}564$ 纯模 12 闭合，仅 640 类提升至模 36，分为 4 个并行分片）。第三层以 993 个解耦跳、7 个多矩阵 Farkas（13 条不等式）与 1 个自避终态 $(0,14,63)$ 全部闭合。
-
-\subsection{Headline Theorems \& Infinitely Many Primes $6n+1$ / 核心定理与无穷素数推论}
-
-\begin{theorem}\label{thm:phase8}
-\emph{(\texttt{conjecture5\_m3\_split\_5\_7\_13}, \texttt{conjecture1\_split\_5\_7\_13},\\
-\texttt{conjecture1\_infinitely\_many\_primes})}
-For every $n\in\mathbb{N}$ with $(6n+1)\bmod 5\in\{2,3\}$, $(6n+1)\bmod 7\in\{3,5,6\}$, and $(6n+1)\bmod 13\in\{2,5,6,7,8,11\}$ ($36/455\approx 7.912\%$ of all $\mathbb{N}$, covering $12.5\%$ of all primes $6n+1$), both \texttt{Conjecture5At 3 n} and $0 < a(n)$ hold unconditionally. Moreover, Dirichlet's theorem (\texttt{Nat.forall\_exists\_prime\_gt\_and\_modEq} at $r_0=73\bmod 2730$) yields
-\[
-  \forall N \in \mathbb{N},\;\exists n \in \mathbb{N},\quad N \le n \land \mathrm{Nat.Prime}(6n+1) \land 0 < a(n).
-\]
-\end{theorem}
-
-\textbf{简体中文。} 联合偶球面定理、Weyl 归一化与全部 $38{,}220/38{,}220$ 认证状态，无条件证毕 \texttt{conjecture5\_m3\_split\_5\_7\_13} 与 \texttt{conjecture1\_split\_5\_7\_13}（覆盖模 455 下 36 个同余类，即自然数的 $36/455\approx 7.912\%$ 与素数 $6n+1$ 的 $12.5\%$），并由狄利克雷素数定理（$r_0=73\bmod 2730$）导出 \texttt{conjecture1\_infinitely\_many\_primes}。
-
-\subsection{Phase 8A/8B Reconnaissance Boundary Notes / 第八阶段 A/B 侦察边界说明}
-
-\textbf{English.} Two archived read-only probes map the adjacent boundaries without editing any proof module: (1)~Phase~8A.1 (\texttt{phase8a\_split\_expand\_recon.json}): $\{13,17\}$ (13,923 states) projects $\sim 53{,}687$ slots / 36 shards / $\sim 50.2\,$min CI on \texttt{4tri}; Route~A1 ($\{5,13\}$ \texttt{4tri}, $1{,}351/1{,}365$) closes $p=7$ completely ($392/392$), while $p=11$ and $p=17$ leave 11 and 7 surviving triples under pure mod-36 joint Farkas (all 7 shared triples sit on $n=11, 2M=134$, killed by $(-134/7)=-1$). (2)~Phase~8B.1 (\texttt{colab\_phase8b\_m4\_complete.json}): on $m=4$'s regular ellipsoid $2X^2+5Y^2+10Z^2=120N+47$, $O(2,5,10;1)$ has order 8 (vs.\ 48 for $m=3$) and all four universal $p=3$ operators are 2D planar rotations; empirical failures decay slowly ($\{3,13\}$: $67.80\%$, $\{3,7,13\}$: $38.00\%$, $\{3,7,11,13\}$: $7.33\%$, $\{3,7,11,13,17\}$: $0/300$ at $\sim 25\text{M}$ states), so $m=4$ Hecke walks were pivoted.
-
-\textbf{简体中文。} 两份只读侦察证书界定了相邻边界：（1）8A.1 表明 $\{13,17\}$ 在 \texttt{4tri} 下预计需约 50.2 分钟 CI；$\{5,13\}$（$1{,}351/1{,}365$）在 $p=7$ 闭合，但 $p=11,17$ 纯模 36 联合 Farkas 仍留 11 与 7 个三元组（共有 7 个对应 $n=11, 2M=134$，被 $(-134/7)=-1$ 消除）；（2）8B.1 表明 $m=4$ 的 $O(2,5,10;1)$ 仅含 8 个对角翻转且 $p=3$ 算子均为二维旋转，需约 243 个球面点（5 个分裂素数），故正式跳过 $m=4$ Hecke 游走。
-
-% =====================================================================
-\section{Phase 9 (\texttt{v8.0}): Complete Resolution of Conjecture~2 for All $m\ge 5$ / 第九阶段：一切 $m\ge 5$ 上猜想~2 的完整证明}
-% =====================================================================
-
-\noindent\textbf{Sources:} \texttt{proofs/OeisA160324\_Conjecture2AllLargeM.lean} (1,406 lines), \texttt{proofs/RegularForm123.lean} (1,203 lines), \& \texttt{proofs/OeisA160324\_Conjecture2M6M7Complete.lean} (1,780 lines) --- 4,389 lines total.
-
-\subsection{Symmetric Outside-In Pairing \& Uniform Linear Threshold ($m\ge 8$) / 对称外向内配对与一致线性阈值}
-
-\textbf{English.} Phase~9A (\texttt{OeisA160324\_Conjecture2AllLargeM.lean}, 1,406 lines, 5 audited theorems) proves the exact index-cancelling identity \texttt{symmetric\_pairing\_pair}: $p_{m+1+i}(x)+p_{2m-i}(x)=(3m-3)T_x+2x$. Pairing four outer summand pairs reduces them to a single \texttt{CauchyPolygonal.nathanson\_cauchy\_lemma} call, yielding the uniform linear threshold \texttt{conjecture2\_large\_ge\_13} ($\forall m\ge 13,\;\forall n\ge 650(3m-3),\;\mathrm{Conjecture2At}\ m\ n$). Stitching \texttt{conjecture2\_quadratic}, two-step \texttt{conjecture2\_buffer\_extend} ($20\le m\le 39$), and \texttt{conjecture2\_quintic} ($m\ge 40$) gives certificate-free \texttt{conjecture2\_all\_m\_ge\_20}; compact residue-table large-$n$ engines and prefix witness bases (with \texttt{wits\_m8} chunked into $4\times 63$ blocks) close $m\in\{8,\dots,19\}$, proving \texttt{conjecture2\_all\_m\_ge\_8} and \texttt{conjecture2\_m5\_and\_all\_ge\_8}.
-
-\textbf{简体中文。} 9A 阶段（1,406 行，5 个审计定理）利用精确指标抵消恒等式 \texttt{symmetric\_pairing\_pair}：$p_{m+1+i}(x)+p_{2m-i}(x)=(3m-3)T_x+2x$，将四对外层项约简为单次 Nathanson 引理调用，证毕一致线性阈值 \texttt{conjecture2\_large\_ge\_13}（$m\ge 13, n\ge 650(3m-3)$）。联合二次界、两步缓冲扩展与五次界导出零证书 \texttt{conjecture2\_all\_m\_ge\_20}，并结合紧凑余数表与前缀证书闭合 $m\in\{8,\dots,19\}$，证毕 \texttt{conjecture2\_all\_m\_ge\_8}。
-
-\subsection{Congruence-Class Representation by $X^2+2Y^2+3Z^2$ (\texttt{RegularForm123}) / $X^2+2Y^2+3Z^2$ 同余类表示定理}
-
-\textbf{English.} \texttt{RegularForm123.lean} (1,203 lines, 2 audited theorems) gives Minkowski-free proofs of \texttt{genus\_1\_2\_3\_represents\_diag}, which does not use real analysis, and \texttt{regular\_1\_2\_3\_of\_mod\_24}, which uses Mathlib's Dirichlet theorem: every $M$ with $M\equiv 11\pmod{24}$ is represented by $X^2+2Y^2+3Z^2$ over $\mathbb{Z}$. For any positive-definite symmetric integer Gram matrix $G$ with $\det G=6$, the 3D Hermite bound gives $27m_1^3\le 64\cdot 6=384\implies m_1\le 2$, and parity eliminates $m_1=2$. Because mod~8 fails to separate $\mathrm{diag}(1,2,3)$ from $\mathrm{diag}(1,1,6)$ ($11=2^2+1^2+6\cdot 1^2\equiv 3\pmod 8$), we use a \textbf{mod-3 isotropic-outside-radical unimodular invariant}: $\exists v,\; 3\mid v^\top Gv \land \neg(\forall i,\; 3\mid (Gv)_i)$. On the Ankeny Gram matrix $[[M,0,1],[0,q,b],[1,b,c]]$ ($M\equiv 2\pmod 3, q\equiv 1\pmod{24}$), $v=[1,1,0]^\top$ gives $v^\top Gv=M+q\equiv 0\pmod 3$ while $(Gv)_0=M\equiv 2\not\equiv 0\pmod 3$; on $\mathrm{diag}(1,1,6)$, $3\mid(x^2+y^2+6z^2)$ forces $3\mid x,y$ and hence $3\mid (Gv)_i$ for all $i$.
-
-\textbf{简体中文。} \texttt{RegularForm123.lean}（1,203 行，2 个审计定理）给出无需 Minkowski 定理的证明：\texttt{regular\_1\_2\_3\_of\_mod\_24}（一切 $M\equiv 11\pmod{24}$ 均可表为 $X^2+2Y^2+3Z^2$）。其属约化引理不使用实分析，表示定理使用 Mathlib 的狄利克雷定理。三维 Hermite 界给出 $m_1\le 2$，奇偶性排除 $m_1=2$；针对模 8 无法区分 $\mathrm{diag}(1,2,3)$ 与 $\mathrm{diag}(1,1,6)$ 的障碍，采用\textbf{模 3 根外迷向幺模不变量} $\exists v,\; 3\mid v^\top Gv \land \neg(\forall i,\; 3\mid(Gv)_i)$ 干净分离两个类。
-
-\subsection{Shared $(8,10,11)$ $D=11{,}951$ Cover, Hensel Lift \& \texttt{conjecture2\_all\_m\_ge\_5} / 共享覆盖与核心定理}
-
-\begin{theorem}\label{thm:phase9}
-\emph{(\texttt{subtriple\_8\_10\_11\_pos\_density\_11951}, \texttt{poly9\_add\_poly12\_surj\_mod\_142826401},\\
-\texttt{conjecture2\_all\_m\_ge\_5})}
-On the shared $(8,10,11)$ ellipsoid $(24y-9)^2+2(18z-7)^2+3(12x-4)^2=144(p_8(x)+p_{10}(y)+p_{11}(z))+227$, a \texttt{4tri} partition of 96 maximal-order reduced $O(1,2,3)$ similarities (24 mats/cone) at $D=11{,}951=17\times 19\times 37$ covers all $288=16\times 18$ effective CRT classes, proving
-\[
-  \forall k\in\mathbb{N},\;\exists x,y,z\in\mathbb{N},\quad p_8(x)+p_{10}(y)+p_{11}(z)=142{,}826{,}401k+82{,}323{,}549.
-\]
-Combined with 3-prime smooth Hensel lifting of $p_9+p_{12}$ modulo $142{,}826{,}401=17^2\cdot 19^2\cdot 37^2$, packed base-128 witnesses, and 3-step \texttt{poly\_step\_cover\_9b} (reaching $5.789\times 10^{17}$ for $m=6$ and $8.105\times 10^{17}$ for $m=7$), both \texttt{conjecture2\_m6\_all\_nat} and \texttt{conjecture2\_m7\_all\_nat} hold for all $n\in\mathbb{N}$. Uniting $m=5,6,7$ and $m\ge 8$ gives
-\[
-  \forall m,n\in\mathbb{N},\quad 5 \le m \implies \mathrm{Conjecture2At}\ m\ n.
-\]
-\end{theorem}
-
-\textbf{简体中文。} \texttt{OeisA160324\_Conjecture2M6M7Complete.lean}（1,780 行，5 个审计定理）利用极大序约化 $O(1,2,3)$ 矩阵在 $D=11{,}951=17\times 19\times 37$ 处以 96 矩阵（每锥 24 个）覆盖共享 $(8,10,11)$ 椭球的全部 288 个 CRT 类，并结合 $q\in\{17,19,37\}$ 上的三素数光滑 Hensel 提升与 base-128 压缩见证闭合 $m=6,7$，联合 $m=5$ 与 $m\ge 8$ 证毕 \texttt{conjecture2\_all\_m\_ge\_5}，将猜想 2 约简为仅剩 $m\in\{3,4\}$。
-
-% =====================================================================
-\section{Phase 10 (\texttt{v9.0}): Complete Resolution of Conjecture~2 for $m=4$ ($\forall m\ge 4$) and Equivalence \texttt{conjecture2} $\leftrightarrow$ \texttt{conjecture1} / 第十阶段：$m=4$ 上猜想~2（一切 $m\ge 4$）的完整证明与等价定理}
-% =====================================================================
-
-\noindent\textbf{Sources:} \texttt{proofs/RegularForm123\_ThreeMulOdd.lean} (332 lines), \texttt{proofs/OeisA160324\_\allowbreak Conjecture2M4Base\_S1.lean} (577 lines), \texttt{S2.lean} (541 lines), \texttt{S3.lean} (541 lines), \texttt{S4.lean} (521 lines), \& \texttt{proofs/OeisA160324\_\allowbreak Conjecture2M4Complete.lean} (867 lines) --- 3,379 lines total.
-
-\subsection{Unified Mod-$24m_0$ Ankeny Construction / 统一模 $24m_0$ Ankeny 构造}
-
-\textbf{English.} \texttt{RegularForm123\_ThreeMulOdd.lean} (332 lines, 1 audited theorem) proves \texttt{regular\_1\_2\_3\_of\_three\_mul\_odd}: for every odd $m_0\in\mathbb{N}$, there exist $U,W,V\in\mathbb{Z}$ with $U^2+2W^2+3V^2=3m_0$ and $\neg(3\mid U \land 3\mid W)$. A unified mod-$24m_0$ CRT construction avoids any $m_0\bmod 3$ case split and reuses \texttt{RegularForm123.genus\_1\_2\_3\_represents\_diag} verbatim.
-
-\textbf{简体中文。} \texttt{RegularForm123\_ThreeMulOdd.lean}（332 行，1 个审计定理）通过统一的模 $24m_0$ 中国剩余定理构造（无需按 $m_0\bmod 3$ 分情形），直接复用 \texttt{RegularForm123.genus\_1\_2\_3\_represents\_diag} 证毕 \texttt{regular\_1\_2\_3\_of\_three\_mul\_odd}。
-
-\subsection{Signed $(p_5,p_6,p_8)$ Ellipsoid Bijection \& $D=125$ Cover / 带符号椭球双射与 $D=125$ 覆盖}
-
-\textbf{English.} Choosing $s\in\{+1,-1\}$ so that $4\mid X-sY$ maps $(p_5(x),p_6(y),p_8(w))$ onto $U^2+2W^2+3V^2=6N+3$ with exact $D$-orthogonal cone $(U+3V\ge 0,\; s(U-V)\ge 0,\; W\ge 0)$. At $D=125$ (\texttt{16tri}, 128 reduced $O(1,2,3)$ matrices, $[8]\times 16$), every matrix satisfies $2\mid R_{01}$, $2\mid R_{21}$, and $4\mid(R_{01}-R_{21})$, keeping the mod-4 condition sound across just 96 non-radical CRT classes. Pure-kernel \texttt{decide +kernel} proves \texttt{subtriple\_5\_6\_8\_pos\_density\_125}:
-\[
-  \forall k\in\mathbb{N},\;\exists x,y,w\in\mathbb{N},\quad p_5(x)+p_6(y)+p_8(w)=15{,}625k+7{,}812.
-\]
-
-\textbf{简体中文。} 选取符号 $s\in\{+1,-1\}$ 使 $4\mid X-sY$，可将 $(p_5(x),p_6(y),p_8(w))$ 双射至 $U^2+2W^2+3V^2=6N+3$。在 $D=125$ 的 \texttt{16tri} 剖分（128 个约化 $O(1,2,3)$ 矩阵）下，所有矩阵满足 $2\mid R_{01}$、$2\mid R_{21}$ 与 $4\mid(R_{01}-R_{21})$，仅用 96 个 CRT 类即由纯内核 \texttt{decide +kernel} 证毕 \texttt{subtriple\_5\_6\_8\_pos\_density\_125}。
-
-\subsection{$p_7$ Mod $5^6$ Hensel Bijection, Shards \& Equivalence Theorem / Hensel 双射、分片与等价定理}
-
-\begin{theorem}\label{thm:phase10}
-\emph{(\texttt{poly7\_surj\_mod\_15625}, \texttt{conjecture2\_m4\_all\_nat}, \texttt{conjecture2\_all\_m\_ge\_4},\\
-\texttt{conjecture2\_iff\_conjecture1})}
-Since $p_7(z)=z(5z-3)/2$ satisfies $p_7'(z)\equiv 1\pmod 5$ everywhere, $p_7$ is a bijection modulo $5^j$ for every $j\ge 1$ (explicit Hensel step $t=q\bmod 5$), giving \texttt{poly7\_surj\_mod\_15625} and closing all $n\ge 610{,}257{,}816$. A single \texttt{Nat.findGreatest} $p_7$ step ($z\le 15{,}624$) bridges $[1{,}118,610{,}257{,}816]$ onto $[1{,}118,79{,}239]$, covered by four \texttt{Init}-only 21-bit \texttt{HexBigNat} shards (\texttt{S1..S4}, 200 witnesses/literal, 6.3--7.7\,s each) and 8 explicit $z=1$ fixes ($\{4,25,82,95,130,164,206,1117\}$). This establishes \texttt{conjecture2\_m4\_all\_nat}, uniting with \texttt{conjecture2\_all\_m\_ge\_5} to prove
-\[
-  \forall m,n\in\mathbb{N},\quad 4\le m \implies \mathrm{Conjecture2At}\ m\ n,
-\]
-and consequently the formal equivalence
-\[
-  (\forall m>2,\;\forall n\in\mathbb{N},\;\mathrm{Conjecture2At}\ m\ n) \iff (\forall n\in\mathbb{N},\; 0 < a(n)).
-\]
-\end{theorem}
-
-\textbf{简体中文。} 因 $p_7'(z)\equiv 1\pmod 5$ 恒成立，故 $p_7$ 在 $\mathbb{Z}/5^j\mathbb{Z}$ 上恒为双射，证毕 \texttt{poly7\_surj\_mod\_15625} 并闭合 $n\ge 610{,}257{,}816$。单步 \texttt{Nat.findGreatest} 桥接至 $[1{,}118,79{,}239]$ 后，由 4 个仅依赖 \texttt{Init} 的 \texttt{HexBigNat} 分片（每字面量 200 个 21 位见证）及 8 个显式 $z=1$ 修正值完整覆盖，证毕 \texttt{conjecture2\_m4\_all\_nat}、\texttt{conjecture2\_all\_m\_ge\_4} 与 \texttt{conjecture2\_iff\_conjecture1}，将孙智伟一般猜想~2 完全约简为 $m=3$ 处的猜想~1。
-
-% =====================================================================
-\section{Phase 11 (\texttt{v10.0} / \texttt{v10.1}): $\{5,13\}$ Split-Prime Same-Sphere Walk with Killers $\{7,29,37,41\}$ ($17.026\%$ of $\mathbb{N}$, $23.438\%$ of Primes $6n+1$) / 第十一阶段：$\{5,13\}$ 模 36 分裂素数同球游走与消除素数 $\{7,29,37,41\}$}
-% =====================================================================
-
-\noindent\textbf{Sources:} 20 new proof modules (7,659 exact LF lines, 1,381,518 bytes): \texttt{proofs/OeisA160324\_\allowbreak SplitWalk513Core.lean} (2,041 lines), \texttt{S1.lean}--\texttt{S9.lean} (277 lines each), \texttt{S10.lean}--\texttt{S13.lean} (276 lines each; 3,597 lines total), \texttt{WStar.lean} (364 lines), \texttt{K7.lean} (124 lines), \texttt{K29.lean} (341 lines), \texttt{K37.lean} (321 lines), \texttt{K41.lean} (344 lines), and \texttt{7\_29\_37\_41.lean} (527 lines).
-
-\subsection{$\{5,13\}$ Shared \texttt{4tri} Mod-36 Base \& 4-Hop Avalanche / 共享 \texttt{4tri} 基集与四跳雪崩}
-
-\textbf{English.} Staying strictly modulo~36 (zero mod-108 machinery, zero square-divisor hypothesis), the $\{5,13\}$ shared \texttt{4tri} base covers $W_4 = 1{,}270/1{,}365$ projective states across 5,080 slots (4,068 zero-$R_3$ pure mod-12, $80.08\%$; 110,685 mod-12 and 3,942 $R_3$ matrices across 13 parallel shards). A 4-hop tangent-line avalanche (\texttt{hops = [40,25,10,6]}, 81 states) in \texttt{SplitWalk513WStar.lean} expands $W_4$ to $W^\ast = 1{,}351/1{,}365$, leaving $B_{14}=14$ stubborn pairs.
-
-\textbf{简体中文。} 严格限定于模~36（零模~108、零平方因子假设），$\{5,13\}$ 共享 \texttt{4tri} 基集覆盖 $W_4=1{,}270/1{,}365$ 个射影状态（5,080 个槽位，4,068 个纯模~12 无需 $R_3$），分片于 13 个并行模块；经 4 跳切线雪崩（\texttt{[40,25,10,6]}）扩充至 $W^\ast=1{,}351/1{,}365$，仅余 $B_{14}=14$ 个顽固状态对。
-
-\subsection{Killer Criterion, Four Primes $\{7,29,37,41\}$ \& Bitmask Verification / 消除素数与位掩码优化}
-
-\textbf{English.} The $n=11$ ($2M=134$) boundary obstruction is killed by split primes satisfying $\left(\frac{-14}{p}\right)\le 0$ and $\left(\frac{-134}{p}\right)=-1$ (for $p\le 61$: $\{7,29,31,37,41\}$). Using operator-level escape bitmasks (\texttt{escMaskP}/\texttt{opEscapesP}) and $O(p^2)$ sorted projective completeness (\texttt{sortedCovers}), the four modules \texttt{K7} ($392/392$ decoupled), \texttt{K29} ($6{,}075/6{,}090$; \texttt{f2=4, f3=3, fr3=3, it1=5}; 30 Farkas certs), \texttt{K37} ($9{,}836/9{,}842$; \texttt{f2=2, f3=4}; 14 Farkas certs), and \texttt{K41} ($12{,}050/12{,}054$; \texttt{f2=1, f3=3}; 6 Farkas certs) close all 28,378 triples (28,353 decoupled; 25 non-decoupled = 50 Farkas certs + 5 Wave-1 \texttt{it1}; 0 surviving).
-
-\textbf{简体中文。} 针对 $n=11$（$2M=134$）边界障碍，满足 $\left(\frac{-14}{p}\right)\le 0$ 且 $\left(\frac{-134}{p}\right)=-1$ 的素数可消除之。借助算子级位掩码（\texttt{escMaskP}/\texttt{opEscapesP}）与 $O(p^2)$ 排序完备性（\texttt{sortedCovers}），\texttt{K7,K29,K37,K41} 完整闭合全部 28,378 个三元组（25 个非解耦 = 50 条 Farkas 证书 + 5 条第一波 \texttt{it1}，零剩余）。
-
-\begin{theorem}\label{thm:phase11}
-\emph{(\texttt{conjecture1\_split\_5\_13\_killers\_7\_29\_37\_41}, \texttt{conjecture1\_split\_5\_13\_nat\_density},\\
-\texttt{conjecture1\_split\_5\_13\_prime\_density})}
-Via a 6-prime CRT bijection over $Q = 5\cdot 13\cdot 7\cdot 29\cdot 37\cdot 41 = 20{,}016{,}815$ (pure \texttt{isSplit513KillersMod}, zero square-divisor hypothesis), Conjecture~1, Conjecture~5 ($m=3$), and Conjecture~2 ($m=3$) hold unconditionally over exact natural-number density
-\[
-  \frac{3{,}408{,}132}{20{,}016{,}815} = \frac{37{,}452}{219{,}965} > \frac{17}{100} \quad (\approx 17.0263\%,\; 2.15\times\text{ Phase~8})
-\]
-and exact coprime/prime density among reduced classes $6n+1$ coprime to $Q$:
-\[
-  \frac{2{,}721{,}600}{11{,}612{,}160} = \frac{15}{64} = 23.4375\% \quad (93.75\%\text{ of the }\{5,13\}\; 25\%\text{ ceiling}).
-\]
-\end{theorem}
-
-% =====================================================================
-\section{Verification Engineering \& Complete 157-Theorem Axiom Audit / 形式化验证与 157 个定理公理审计}
-% =====================================================================
-
-\textbf{English.} \texttt{scripts/verify\_lean.ps1} (\texttt{-ChangedOnly} and \texttt{-Full} modes) and root \texttt{lake build} (with per-library \texttt{moreLeanArgs = ["-DwarningAsError=true"]} on all 49 \texttt{proofs/} libraries in \texttt{lakefile.toml}) verify \textbf{49 proof modules, 34,436 exact LF/\texttt{wc -l} lines, 157 audited theorems, zero forbidden tokens, zero errors/warnings}. The \texttt{sorry} stubs in \texttt{Challenge.lean} are intentional statement-only interfaces for Palomar \texttt{lake comparator} (18 declarations); \texttt{proofs/*.lean} and \texttt{Solution.lean} are 100\% \texttt{sorry}-free. Both standalone PR snapshots pass \texttt{-DwarningAsError=true}, and \texttt{pytest} passes (\textbf{12 passed}).
-
-\textbf{AI Disclosure \& Archival Status.} This formalization was developed with assistance from \textbf{Gemini} and \textbf{Google Antigravity} (numerical reconnaissance, proof drafting, and refactoring), under human architecture, mathematical review, and strict mechanical verification by the Lean~4.36.0 kernel (matching \texttt{formalization.yaml}). \textbf{Claude Code} assisted later with text and metadata corrections and the dependency trace reported in Section~\ref{sec:related}; it did not write or change any proof in \texttt{proofs/}. The earlier \texttt{v5.0.0} Palomar submission was withdrawn and \texttt{formal-conjectures\#12029} closed; this repository is archived independently on GitHub and Zenodo (Concept DOI \texttt{10.5281/zenodo.25709353}).
-
-\textbf{简体中文。} \texttt{scripts/verify\_lean.ps1} 与根 \texttt{lake build}（全部 49 个 \texttt{proofs/} 库启用 \texttt{-DwarningAsError=true}）验证全部 \textbf{49 个证明模块（34,436 行精确 LF/\texttt{wc -l}）与 157 个审计定理}（表~\ref{tab:axioms}）均仅依赖 Lean 标准公理。注：\texttt{Challenge.lean} 中的 \texttt{sorry} 仅为 Palomar \texttt{lake comparator} 接口占位符（18 条声明）。本工作在人工架构、审查与 Lean~4.36.0 内核严格检验下，借助 \textbf{Gemini} 与 \textbf{Google Antigravity} 辅助完成（与 \texttt{formalization.yaml} 一致）。\textbf{Claude Code} 其后协助修订文字与元数据并完成第~\ref{sec:related}~节所述的依赖追踪，未编写或改动 \texttt{proofs/} 中的任何证明。早期 \texttt{v5.0.0} Palomar 提交已撤回且 \texttt{formal-conjectures\#12029} 已关闭；本仓库作为独立 GitHub/Zenodo 成果归档（Concept DOI \texttt{10.5281/zenodo.25709353}）。
-
-\begin{scriptsize}
-\renewcommand{\arraystretch}{0.92}
-\begin{longtable}{@{}lll@{}}
-\caption{Complete \texttt{\#print axioms} audit of all 157 verified theorems / 157 个审计定理公理表}\label{tab:axioms}\\
-\toprule
-Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
+\textbf{Conjecture} & \textbf{Statement} & \textbf{Status} \\
 \midrule
 \endfirsthead
 \toprule
-Module / 模块 & Theorem / Lemma & Axioms / 依赖公理 \\
+\textbf{Conjecture} & \textbf{Statement} & \textbf{Status} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-\texttt{GaussEureka} & \texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_three} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{GaussEureka} & \texttt{gauss\_eureka} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Target1} & \texttt{three\_polygonal\_decomp} & \texttt{[propext, Quot.sound]} \\
-\texttt{Target1} & \texttt{completing\_the\_square\_int} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Target1} & \texttt{weighted\_three\_squares\_int} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Target1} & \texttt{overlap\_covers\_interval} & \texttt{[propext, Quot.sound]} \\
-\texttt{Target1} & \texttt{overlap\_covers\_all\_residues} & \texttt{[propext, Quot.sound]} \\
-\texttt{Target1} & \texttt{conjecture4\_le\_two\_mul} & \texttt{[propext, Quot.sound]} \\
-\texttt{Target1} & \texttt{conjecture4\_m3\_le\_40} & \texttt{[propext]} \\
-\texttt{Target1} & \texttt{conjecture4\_m4\_le\_40} & \texttt{[propext]} \\
-\texttt{Target1} & \texttt{conjecture2At\_of\_conjecture4At} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Target1} & \texttt{conjecture2\_le\_two\_mul} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Target1} & \texttt{conjecture2\_m3\_le\_40} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Target1} & \texttt{conjecture2\_m4\_le\_40} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Quadratic} & \texttt{gauss\_eureka\_canonical} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Quadratic} & \texttt{eureka\_step\_overlap} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Quadratic} & \texttt{conjecture4\_le\_three\_mul\_add\_three} & \texttt{[propext, Quot.sound]} \\
-\texttt{Quadratic} & \texttt{conjecture4\_quadratic} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Quadratic} & \texttt{conjecture2\_quadratic} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{canonical\_covers\_of\_six\_perm} & \texttt{[propext, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{tri\_split\_mod3} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{gauss\_eureka\_nonskew} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture4\_beyond\_quadratic} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{eureka\_step\_overlap\_tight} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture4\_tight\_interval} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture2\_cubic\_exact} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture2\_cubic} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture4\_infinite\_bands} & \texttt{[propext, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture2\_infinite\_bands} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture4\_unbounded} & \texttt{[propext, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture2\_unbounded} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture4\_m3\_nine\_mul\_sq\_add\_one} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture4\_m3\_three\_mul\_sq\_sub} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SuperQuadratic} & \texttt{conjecture4\_m3\_diagonal} & \texttt{[propext, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{m3\_orthogonal\_sphere\_int} & \texttt{[propext, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{m3\_of\_orthogonal\_cone} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{sum\_three\_squares\_of\_two\_mul\_odd} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{euler\_rot\_norm\_sq} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \textbf{\texttt{conjecture4\_m3\_pos\_density\_49}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \textbf{\texttt{conjecture4\_m3\_pos\_density\_35}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture2\_m3\_pos\_density\_49} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture2\_m3\_pos\_density\_35} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{exists\_remainder\_dvd\_sq} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture2\_buffer\_extend} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture4\_slack2\_interval} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \textbf{\texttt{conjecture2\_quintic}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{eureka\_step\_overlap\_general} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \textbf{\texttt{conjecture2\_degree\_tower}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture1\_exists\_of\_conjecture4At\_three} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture1\_of\_conjecture4At\_three} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture1\_pos\_density\_49} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SquareDivisors} & \texttt{conjecture1\_pos\_density\_35} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{LegendreThreeSquares} & \textbf{\texttt{sum\_three\_squares\_of\_mod\_eight\_eq\_one\_or\_five}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{LegendreThreeSquares} & \texttt{not\_sum\_three\_squares\_of\_four\_pow\_mul\_eight\_add\_seven} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{LegendreThreeSquares} & \texttt{legendre\_sum\_three\_squares\_int\_iff} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{LegendreThreeSquares} & \textbf{\texttt{legendre\_sum\_three\_squares\_iff}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{rot3\_tri\_balance} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{skew\_layer\_bridged\_by\_neighbors} & \texttt{[propext, Quot.sound]} \\
-\texttt{MultiLayer} & \textbf{\texttt{conjecture4\_beyond\_quadratic\_v4}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \textbf{\texttt{conjecture2\_cubic\_sharpened}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \textbf{\texttt{conjecture2\_degree\_tower\_sharpened}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture4\_of\_rotation\_cover\_0split} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture4\_of\_rotation\_cover\_2split} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture1\_of\_rotation\_cover\_0split} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture1\_of\_rotation\_cover\_2split} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture4\_m3\_pos\_density\_31} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture4\_m3\_pos\_density\_43} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture4\_m3\_pos\_density\_53} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture4\_m3\_pos\_density\_55} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture2\_m3\_pos\_density\_31} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture2\_m3\_pos\_density\_43} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture2\_m3\_pos\_density\_53} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture2\_m3\_pos\_density\_55} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture1\_pos\_density\_31} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture1\_pos\_density\_43} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture1\_pos\_density\_53} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \texttt{conjecture1\_pos\_density\_55} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \textbf{\texttt{conjecture1\_of\_dvd\_union\_phase5}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{MultiLayer} & \textbf{\texttt{conjecture1\_union\_density\_gt\_quarter\_percent}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{CauchyPolygonal} & \texttt{cauchy\_triangular} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{CauchyPolygonal} & \texttt{cauchy\_square} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{CauchyPolygonal} & \texttt{nathanson\_cauchy\_lemma} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{CauchyPolygonal} & \texttt{cauchy\_strong\_large} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{CauchyPolygonal} & \texttt{cauchy\_strong\_small} & \texttt{[propext, Quot.sound]} \\
-\texttt{CauchyPolygonal} & \texttt{cauchy\_polygonal\_strong} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{CauchyPolygonal} & \textbf{\texttt{cauchy\_polygonal\_number\_theorem}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{a\_eq\_aFast} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \textbf{\texttt{conjecture3\_le\_30}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \textbf{\texttt{conjecture3\_a\_unbounded}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \textbf{\texttt{conjecture5\_m3\_of\_dvd\_union\_phase5}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{conjecture5\_infinite\_diagonal} & \texttt{[propext, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{conjecture5\_unbounded} & \texttt{[propext, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \textbf{\texttt{cayley\_ellipsoid\_norm\_eq}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{cayley\_ellipsoid\_vec\_norm\_eq} & \texttt{[propext, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{m4\_reduced\_ellipsoid\_int} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{m4\_of\_reduced\_ellipsoid} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{conjecture5\_m4\_cayley\_lift} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \textbf{\texttt{conjecture5\_m4\_nondiagonal\_family}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{conjecture5\_cayley\_lift\_general} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \textbf{\texttt{m5\_orthogonal\_sphere\_int}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{m5\_of\_orthogonal\_cone} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \texttt{m5\_sphere\_exists} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{EllipsoidAndC3} & \textbf{\texttt{conjecture5\_m5\_euler\_lift}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture1\_pos\_density\_23} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture1\_pos\_density\_25} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture1\_pos\_density\_29} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture1\_pos\_density\_37} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture1\_pos\_density\_41} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture1\_pos\_density\_47} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture1\_pos\_density\_59} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \textbf{\texttt{conjecture1\_of\_dvd\_union\_one\_percent}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \texttt{conjecture5\_m3\_of\_dvd\_union\_one\_percent} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \textbf{\texttt{conjecture1\_bonf2\_gt\_one\_percent}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{OnePercentDensity} & \textbf{\texttt{conjecture3\_le\_100}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M5PositiveDensity} & \textbf{\texttt{conjecture5\_m5\_pos\_density\_299}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M5PositiveDensity} & \texttt{conjecture4\_m5\_pos\_density\_299} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M5PositiveDensity} & \texttt{conjecture2\_m5\_pos\_density\_299} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{DicksonRegular2510} & \texttt{genus\_2\_5\_10\_represents\_diag} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{DicksonRegular2510} & \textbf{\texttt{dickson\_2\_5\_10\_of\_mod\_40}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M4PositiveDensity} & \texttt{m4\_regular\_ellipsoid\_int} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M4PositiveDensity} & \texttt{m4\_of\_regular\_cone} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M4PositiveDensity} & \textbf{\texttt{conjecture5\_m4\_pos\_density\_1309}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M4PositiveDensity} & \texttt{conjecture4\_m4\_pos\_density\_1309} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{M4PositiveDensity} & \texttt{conjecture2\_m4\_pos\_density\_1309} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M5Complete} & \texttt{poly9\_add\_poly10\_surj\_mod\_89401} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M5Complete} & \textbf{\texttt{conjecture2\_m5\_all\_nat}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M5Complete} & \textbf{\texttt{pell\_orthogonal\_sphere\_identity}} & \texttt{[propext, Quot.sound]} \\
-\texttt{Conjecture2M5Complete} & \texttt{m7\_orthogonal\_sphere\_int} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M5Complete} & \texttt{m7\_sphere\_exists} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalkCore} & \texttt{m3\_of\_two\_wall\_cone} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalkCore} & \texttt{SplitWalk5713.tangent\_line\_sound} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk5713} & \textbf{\texttt{conjecture5\_m3\_split\_5\_7\_13}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk5713} & \textbf{\texttt{conjecture1\_split\_5\_7\_13}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk5713} & \textbf{\texttt{conjecture1\_infinitely\_many\_primes}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2AllLargeM} & \texttt{symmetric\_pairing\_pair} & \texttt{[propext, Quot.sound]} \\
-\texttt{Conjecture2AllLargeM} & \texttt{conjecture2\_large\_ge\_13} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2AllLargeM} & \texttt{conjecture2\_all\_m\_ge\_20} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2AllLargeM} & \texttt{conjecture2\_all\_m\_ge\_8} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2AllLargeM} & \texttt{conjecture2\_m5\_and\_all\_ge\_8} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{RegularForm123} & \texttt{genus\_1\_2\_3\_represents\_diag} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{RegularForm123} & \textbf{\texttt{regular\_1\_2\_3\_of\_mod\_24}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M6M7Complete} & \texttt{subtriple\_8\_10\_11\_pos\_density\_11951} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M6M7Complete} & \texttt{poly9\_add\_poly12\_surj\_mod\_142826401} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M6M7Complete} & \texttt{conjecture2\_m6\_all\_nat} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M6M7Complete} & \texttt{conjecture2\_m7\_all\_nat} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M6M7Complete} & \texttt{conjecture2\_all\_m\_ge\_5} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{RegularForm123\_ThreeMulOdd} & \texttt{regular\_1\_2\_3\_of\_three\_mul\_odd} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M4Complete} & \texttt{subtriple\_5\_6\_8\_pos\_density\_125} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M4Complete} & \texttt{poly7\_surj\_mod\_15625} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M4Complete} & \texttt{conjecture2\_m4\_all\_nat} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M4Complete} & \textbf{\texttt{conjecture2\_all\_m\_ge\_4}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{Conjecture2M4Complete} & \textbf{\texttt{conjecture2\_iff\_conjecture1}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk513\_7\_29\_37\_41} & \texttt{conjecture5\_m3\_split\_5\_13\_killers\_7\_29\_37\_41} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk513\_7\_29\_37\_41} & \textbf{\texttt{conjecture1\_split\_5\_13\_killers\_7\_29\_37\_41}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk513\_7\_29\_37\_41} & \texttt{conjecture2\_m3\_split\_5\_13\_killers\_7\_29\_37\_41} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk513\_7\_29\_37\_41} & \textbf{\texttt{conjecture1\_split\_5\_13\_nat\_density}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{SplitWalk513\_7\_29\_37\_41} & \textbf{\texttt{conjecture1\_split\_5\_13\_prime\_density}} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\end{longtable}
-\end{scriptsize}
+1 & $a(n) > 0$ for every $n$ & Open \\[0.35em]
+2 & For every $m > 2$, every $n$ is a sum $p_{m+1}(x_1) + \dots + p_{2m}(x_m)$ & Proved for $m \ge 4$; open for $m = 3$ \\[0.35em]
+3 & Every $k \ge 1$ occurs as a value $a(n)$ & Open \\[0.35em]
+4 & For every $m > 2$, every $n$ is $p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3) + r$ with $0 \le r \le m-3$ & Open \\[0.35em]
+5 & For every $m > 2$, every large $n$ is $p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3)$ & False at $m = 33$ \cite{omasun} \\[0.35em]
+\end{longtable}}
 
-% =====================================================================
-\section{Computational Verification (Python \& Google Colab) / 计算验证}
-% =====================================================================
+Three links between them matter below. For $m = 3$, Conjectures 1, 2, and 4 are the same statement. Conjecture 4 at $(m,n)$ implies Conjecture 2 at $(m,n)$: since $p_k(0) = 0$ and $p_k(1) = 1$, the remainder $r \le m-3$ can be written as $r$ ones among the other $m-3$ summands. And Conjecture 5 asks for the remainder $r = 0$.
 
-\textbf{English.} All empirical certificates are reproduced independently by exact arbitrary-precision Python verification (\texttt{scripts/verify\_witnesses.py}, \texttt{pytest}: \textbf{12 passed}, spanning Phases~1--11 across 18 JSON certificates). Phase~11 certificate \texttt{phase11\_split\_walk\_513.json} (30,712\,B, 37.03\,s) records the $\{5,13\}$ \texttt{4tri} mod-36 base ($W_4=1{,}270/1{,}365$, 5,080 slots / 4,068 zero-$R_3$, 110,685 mod-12 + 3,942 $R_3$ mats across 13 shards), 4-hop avalanche ($W^\ast=1{,}351/1{,}365$, \texttt{hops=[40,25,10,6]}, $B_{14}=14$), killer primes $\{7,29,37,41\}$ (28,378 triples, 25 non-decoupled = 50 Farkas certs + 5 Wave-1 \texttt{it1}, 0 surviving), exact densities $37{,}452/219{,}965\approx 17.0263\%$ and $15/64=23.4375\%$, and $10{,}000/10{,}000$ qualifying primes ($\max n=182{,}401$, $\max p=1{,}094{,}407$, 0 failures). Phase~10 certificate \texttt{phase10\_m4\_c2\_recon.json} (46,236\,B, 2.559\,s) records subtriple $(5,6,8)$ with free variable $p_7$ mapped to $U^2+2W^2+3V^2=6N+3$, the $D=125$ \texttt{16tri} cover (128 matrices, $[8]\times 16$, 96 CRT classes, \texttt{primitive\_rep\_counts} $\{6,30,150\}$), $5{,}001/5{,}001$ real-seed checks (0 failures), $499/499$ unified Ankeny $3m_0$ checks (0 failures), $p_7$ bijections mod $5^2,5^4,5^6$, and base-witness bounds $[1{,}118,79{,}239]$ (78,122 entries, $\max x=230,\max y=199,\max w=29$, 8 small exceptions). Phase~9B certificate \texttt{phase9b\_m67\_recon.json} (24,633\,B, 3.937\,s) records Candidate~B ($(8,10,11)$ ellipsoid $X^2+2Y^2+3Z^2=144n+227$, $288=16\times 18$ CRT classes, chosen over Candidate~A's 258,048 classes and 768 mat/cone lower bound), the $D=11{,}951=17\times 19\times 37$ \texttt{4tri} cover (96 matrices, $0/10{,}000$ empirical failures), $500/500$ Ankeny $\det=6$ + mod-3 invariant checks, and smooth Hensel lifting for $p_9+p_{12}$ at $q\in\{17,19,37\}$. Phase~8 certificates record \texttt{phase8\_split\_walk\_5713.json} (377,652\,B: $\{5,7,13\}$ $38{,}220/38{,}220$ closure and $10{,}000/10{,}000$ qualifying primes $6n+1$ with 0 failures), \texttt{phase8a\_split\_expand\_recon.json} (15,497\,B, 167.14\,s), and \texttt{colab\_phase8b\_m4\_complete.json} (32,229\,B, 21.99\,s). Phase~7 certificates record \texttt{colab\_phase7\_recon.json} (10.89\,s), \texttt{colab\_phase7b\_m5\_probe.json} (4.01\,s), \texttt{colab\_phase7c\_m4\_probe.json} (16.38\,s), and \texttt{colab\_phase8\_mysteries.json} (single-modulus congruence scan only for $m,q\in[2,120]$, finding 0 obstructed $m$ — caveat: this correctly finds none at $m=33$, whereas the Lean~4 disproof at $m=33$~\cite{oma2026} relies on an inert-prime odd-multiplicity obstruction on $v^2+2u^2$ norms). Across Phases~1--2, Google Colab deep sieves verified \textbf{27,000,017} $(m,n)$ pairs across $m \in [3,100]$ (0 counterexamples, 4.16\,s) and confirmed $N_{\mathrm{tri}}(m) = 2m+1$ for every $m \in [3,50]$ (1.63\,s).
+\textbf{简体中文。} 对 $k \ge 3$ 与自然数 $x$，第 $x$ 个 $k$ 边形数为 $p_k(x) = (k-2)x(x-1)/2 + x$。记 $a(n)$ 为满足 $n = x^2 + p_5(y) + p_6(z)$ 的自然数三元组个数。五个猜想及其现状见表 \ref{tab:status}；Lean 定义逐字采用 \texttt{formal-conjectures} 仓库 \cite{fc}。三点联系需要注意：$m = 3$ 时猜想 1、2、4 是同一命题；由 $p_k(0) = 0$、$p_k(1) = 1$，猜想 4 在 $(m,n)$ 处成立即推出猜想 2 在 $(m,n)$ 处成立；猜想 5 要求余项 $r = 0$。
 
-\textbf{简体中文。} 全部计算证书均通过精确大整数 Python 套件验证（\texttt{pytest}：\textbf{12 passed}，覆盖第一至第十一阶段全部 18 份证书）。第十一阶段证书 \texttt{phase11\_split\_walk\_513.json}（30,712\,B, 37.03\,s）记录 $\{5,13\}$ 模 36 基集、四跳雪崩、四个消除素数（28,378 个三元组零剩余）以及 $10{,}000/10{,}000$ 个素数检验（零失败）。第十阶段证书 \texttt{phase10\_m4\_c2\_recon.json}（46,236\,B, 2.559\,s）记录 $(5,6,8)$ 椭球在 $D=125$ 上的 128 矩阵 \texttt{16tri} 覆盖（96 个 CRT 类）、$5{,}001/5{,}001$ 实种子检验、$499/499$ 统一模 $24m_0$ Ankeny 检验、$p_7$ 模 $5^2,5^4,5^6$ 双射检验以及 78,122 项基础见证边界。第 9B 阶段证书 \texttt{phase9b\_m67\_recon.json}（24,633\,B, 3.937\,s）记录候选方案 B 在 $D=11{,}951$ 上的 96 矩阵 \texttt{4tri} 覆盖（$0/10{,}000$ 失败）与三素数光滑 Hensel 检验。第一、二阶段 Google Colab 深度筛法验证 \textbf{27,000,017} 对 $(m,n)$（零反例，4.16\,s）；表~\ref{tab:recon}--\ref{tab:p6probe} 汇总第三至第六阶段侦察结果。
+\subsection{Main results / 主要结果}\label{sec:results}
 
-\begin{table}[htbp]
-\centering
-\caption{Phase 3 Colab reconnaissance (\texttt{colab\_superquadratic\_recon.json}, 1.693\,s, 7,140 triples / 0 violations)}
-\label{tab:recon}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}rrrrrrrrrr@{}}
+Each theorem below is proved in Lean. The name of its formal statement is given in brackets.
+
+\begin{quote}
+\textbf{Theorem A} (\texttt{conjecture2\_\allowbreak all\_\allowbreak m\_\allowbreak ge\_\allowbreak 4}). For every $m \ge 4$ and every $n \in \mathbb{N}$ there are $x_1, \dots, x_m \in \mathbb{N}$ with $n = p_{m+1}(x_1) + p_{m+2}(x_2) + \dots + p_{2m}(x_m)$.
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem B} (\texttt{conjecture2\_\allowbreak iff\_\allowbreak conjecture1}). Conjecture 2 holds for all $m > 2$ if and only if $a(n) > 0$ for all $n$.
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem C} (\texttt{conjecture4\_\allowbreak beyond\_\allowbreak quadratic\_\allowbreak v4}). Conjecture 4 holds for all $m > 2$ and all $n \le m(m+3)$.
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem D} (\texttt{conjecture5\_\allowbreak m4\_\allowbreak pos\_\allowbreak density\_\allowbreak 1309}, \texttt{conjecture5\_\allowbreak m5\_\allowbreak pos\_\allowbreak density\_\allowbreak 299}). For every $k \in \mathbb{N}$, the number $1309^2 k + 671113$ is a sum $p_5(x) + p_6(y) + p_7(z)$, and the number $299^2 k + 61090$ is a sum $p_6(x) + p_7(y) + p_8(z)$.
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem E} (\texttt{conjecture3\_\allowbreak le\_\allowbreak 100}, \texttt{conjecture3\_\allowbreak a\_\allowbreak unbounded}). Every $k$ with $1 \le k \le 100$ is a value of $a$, and $a$ is unbounded.
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem F} (\texttt{conjecture1\_\allowbreak split\_\allowbreak 5\_\allowbreak 13\_\allowbreak killers\_\allowbreak 7\_\allowbreak 29\_\allowbreak 37\_\allowbreak 41}, \texttt{conjecture1\_\allowbreak of\_\allowbreak dvd\_\allowbreak union\_\allowbreak one\_\allowbreak percent}). We have $a(n) > 0$ in each of these cases: (i) $-2(6n+1)$ is a nonzero square modulo 5, modulo 13, and modulo at least one of 7, 29, 37, 41; (ii) $d^2$ divides $6n+1$ for some $d$ in $\{23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59\}$.
+\end{quote}
+
+Case (i) of Theorem F describes $37452/219965 \approx 17.03\%$ of all $n$. The classical theorems on which these results rest are listed in Section~\ref{sec:classical}.
+
+\textbf{简体中文。} 定理 A：对一切 $m \ge 4$ 与一切 $n$，猜想 2 成立。定理 B：完整的猜想 2 等价于猜想 1。定理 C：对一切 $m > 2$ 与 $n \le m(m+3)$，猜想 4 成立。定理 D：$1309^2 k + 671113$ 均可写成 $p_5 + p_6 + p_7$，$299^2 k + 61090$ 均可写成 $p_6 + p_7 + p_8$。定理 E：$1 \le k \le 100$ 均为 $a$ 的取值，且 $a$ 无界。定理 F：在以下两种情形下 $a(n) > 0$：（一）$-2(6n+1)$ 模 5、模 13 以及模 7、29、37、41 中至少一个为非零平方剩余；（二）$6n+1$ 被所列 13 个 $d$ 之一的平方整除。情形（一）约占全体自然数的 17.03\%。
+
+\subsection{What was known before / 与先行工作的比较}\label{sec:compare}
+
+Much of this ground had been covered by others before our version 10.1 of December 31, 2026. Table~\ref{tab:compare} states how each result compares. The descriptions of other work come from its published statements; we did not rebuild those proofs.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\caption{Our results and earlier work. / 本文结果与先行工作}\label{tab:compare}\\
 \toprule
-$m$ & $Q_{\mathrm{4perm}}$ & $Q_{\mathrm{6perm}}$ & $Q_{\mathrm{6perm}}/m$ & \texttt{gap\_bal} & \texttt{gap\_bal}/$m^2$ & \texttt{gap\_adv\_mod3} & \texttt{gap\_adv\_mod3}/$m^2$ & Union Limit & Full \\
+\textbf{Our result} & \textbf{Earlier work} & \textbf{Comparison} \\
 \midrule
-4   & 3   & 5   & 1.25 & 31     & 1.94 & 56     & 3.50  & 450    & YES \\
-5   & 7   & 7   & 1.40 & 48     & 1.92 & 145    & 5.80  & 600    & YES \\
-6   & 7   & 7   & 1.17 & 59     & 1.64 & 110    & 3.06  & 750    & YES \\
-7   & 10  & 10  & 1.43 & 89     & 1.82 & 641    & 13.08 & 900    & YES \\
-8   & 10  & 10  & 1.25 & 140    & 2.19 & 524    & 8.19  & 1,050  & YES \\
-10  & 10  & 19  & 1.90 & 217    & 2.17 & 460    & 4.60  & 1,350  & YES \\
-12  & 23  & 28  & 2.33 & 406    & 2.82 & 1,442  & 10.01 & 1,650  & YES \\
-15  & 24  & 28  & 1.87 & 675    & 3.00 & 1,826  & 8.12  & 2,100  & YES \\
-20  & 28  & 28  & 1.40 & 1,546  & 3.87 & 4,533  & 11.33 & 2,850  & YES \\
-25  & 28  & 28  & 1.12 & 2,101  & 3.36 & 6,242  & 9.99  & 3,600  & YES \\
-30  & 46  & 59  & 1.97 & 3,208  & 3.56 & 8,464  & 9.40  & 4,350  & YES \\
-40  & 67  & 88  & 2.20 & 4,579  & 2.86 & 9,838  & 6.15  & 7,800  & YES \\
-50  & 67  & 94  & 1.88 & 8,736  & 3.49 & 8,841  & 3.54  & 12,250 & YES \\
-60  & 94  & 140 & 2.33 & 12,454 & 3.46 & 16,614 & 4.62  & 17,700 & YES \\
-80  & 136 & 193 & 2.41 & 25,083 & 3.92 & 58,413 & 9.13  & 31,600 & YES \\
-100 & 172 & 193 & 1.93 & 37,558 & 3.76 & 69,276 & 6.93  & 49,500 & YES \\
-120 & 172 & 277 & 2.31 & 56,437 & 3.92 & 48,991 & 3.40  & 71,400 & YES \\
+\endfirsthead
+\toprule
+\textbf{Our result} & \textbf{Earlier work} & \textbf{Comparison} \\
+\midrule
+\endhead
 \bottomrule
-\end{tabular}%
-}
-\end{table}
+\endfoot
+Theorems A and B & \texttt{open-math-agents}, several pull requests completed by Dec 10, 2026 \cite{omasun}. Yu: written proof for $m \ge 22$, Dec 3, 2026, not formalized \cite{yua} & Same theorem. Ours is an independent proof \\[0.35em]
+Theorem C & Yu: written proof for $n \le \max(m(m+1), c\,m^{2+\eta})$ with unspecified constants $c, \eta > 0$ \cite{yub}. PR \texttt{\#292832}, merged Dec 31, 2026: $2n + 6 \le 3m^2 + 2m$ when $n \ge 30000(m-1)$ \cite{omasun} & Overlaps. Ours holds for every $m > 2$ with an explicit bound. For large $m$ the other two reach further \\[0.35em]
+Theorem D & None in the works cited here & We have not searched exhaustively \\[0.35em]
+Theorem E & None in the works cited here & We have not searched exhaustively \\[0.35em]
+Theorem F (i) & PR \texttt{\#288559}, Dec 15, 2026: all $n$ with $6n+1$ a nonsquare modulo 35. PR \texttt{\#409735}, Dec 30, 2026: also modulo 13, in total 371 of 455 classes \cite{omasun} & \textbf{Contained in the earlier results} \\[0.35em]
+Theorem F (ii) & \texttt{a160324-square-divisors}: every $d > 1$ \cite{ranbaixin} & \textbf{Contained in the earlier result} \\[0.35em]
+Classical theorems & Several formalizations in Isabelle/HOL and Lean 4 (Section~\ref{sec:related}) & Known theorems, proved again here \\[0.35em]
+\end{longtable}}
 
-\textbf{Isolated gap diagnostics / 孤立缺口诊断：} For $(m=4, Q=33)$, canonical triples \texttt{[[6,6,3],[7,4,4]]} leave internal gaps (e.g.\ $134,137,138,139,140$) absorbed immediately by neighboring-$Q$ witnesses such as \texttt{[4,134,3,6,5,1]} and \texttt{[4,138,0,8,3,0]}. For $(m=6, Q=8)$, the unique canonical triple \texttt{[[4,2,2]]} misses only $\{55,60\}$, absorbed by \texttt{[6,55,0,2,4,1]} ($Q=7$) and \texttt{[6,60,3,4,0,2]} ($Q=9$).
+The containment in Theorem F (i) is easy to see. Modulo 5, the condition says that $6n+1$ is congruent to 2 or 3, so $6n+1$ is a nonsquare modulo 5 and therefore modulo 35. Theorem F is thus of interest for its method (Section~\ref{sec:walk}), not for its range.
 
-\textbf{Refreshed Phase 4 Colab run (\texttt{colab\_phase4\_sqdiv\_recon.json}, total \texttt{41.198\,s}):}
+\textbf{简体中文。} 在本项目 v10.1（2026 年 12 月 31 日）之前，他人已完成其中相当一部分工作，比较见表 \ref{tab:compare}。定理 A 与 B 此前已由 \texttt{open-math-agents} 形式化，本文给出独立证明。定理 C 与已有结果有重叠：本文的界对一切 $m > 2$ 成立且完全显式，但当 $m$ 很大时，另外两项工作的范围更大。定理 F 的两种情形均已包含于更早的结果：情形（一）中 $6n+1$ 模 5 余 2 或 3，故为模 5 非平方剩余，从而也是模 35 非平方剩余。因此定理 F 的意义在于方法，而不在于范围。对他人工作的描述依据其公开说明，我们没有重新编译其证明。
+
+\subsection{How to read this paper / 阅读指引}\label{sec:guide}
+
+Section~\ref{sec:method} explains the one method behind most of the results and works through an example that can be checked by hand. Section~\ref{sec:c2} applies it to prove Theorem A, which is the best place to start after that. Sections~\ref{sec:c4} to~\ref{sec:c35} treat the other conjectures. Section~\ref{sec:kernel} describes how large computations were made small enough for the kernel, and Section~\ref{sec:trust} says what has and has not been verified. Module sizes, certificate data, and the full list of audited theorems are in the appendices.
+
+\textbf{简体中文。} 第 \ref{sec:method} 节说明贯穿全文的方法，并给出可手工核对的例子；第 \ref{sec:c2} 节用它证明定理 A；第 \ref{sec:c4} 至 \ref{sec:c35} 节讨论其余猜想；第 \ref{sec:kernel} 节说明如何使大规模计算适合内核检验；第 \ref{sec:trust} 节说明哪些内容已验证、哪些没有。模块规模、证书数据与全部受审计定理见附录。
+
+\section{Notation and terms / 记号与术语}\label{sec:terms}
+
+We write $T_x = x(x-1)/2$, so that $p_k(x) = (k-2)T_x + x$. An integer quadratic form $q$ \textbf{represents} $M$ if $q(v) = M$ for some integer vector $v$. The names in the Lean files use some project vocabulary, explained in Table~\ref{tab:terms}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\caption{Terms used in the Lean files. / Lean 文件中的术语}\label{tab:terms}\\
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+positive-density progression (\texttt{pos\_\allowbreak density}) & A theorem about all numbers $D^2 k + c$ with $k \in \mathbb{N}$. Its density is $1/D^2$. 正密度等差数列 \\[0.35em]
+similarity of ratio $D$ & An integer matrix $R$ with $q(Rv) = D^2 q(v)$ for all $v$. 相似比为 $D$ 的整数相似变换 \\[0.35em]
+cone & The set of vectors with nonnegative coordinates along three given edges. 由三条棱生成的锥 \\[0.35em]
+rotation cover & A finite list of similarities such that every starting vector is sent by one of them to a vector with the right signs and residues. 旋转覆盖 \\[0.35em]
+\texttt{2split}, \texttt{4tri}, \texttt{8tri}, \texttt{16tri} & The cone of starting vectors is cut into 2, 4, 8, or 16 smaller cones, each with its own list. 起始锥的细分方式 \\[0.35em]
+split-prime walk & A sequence of rotations with denominators $p$ that stays on one sphere (Section~\ref{sec:walk}). 分裂素数游走 \\[0.35em]
+killer prime & An auxiliary prime used to settle the last few cases of a walk. 消除素数 \\[0.35em]
+Farkas certificate & Nonnegative integer weights showing that a system of linear inequalities has no solution. Farkas 证书 \\[0.35em]
+\texttt{\_\allowbreak S1}, \texttt{\_\allowbreak S2}, \ldots{} & Parts of one large check, placed in separate modules. 同一计算的分片模块 \\[0.35em]
+\end{longtable}}
+
+\textbf{简体中文。} 记 $T_x = x(x-1)/2$，于是 $p_k(x) = (k-2)T_x + x$。若整数向量 $v$ 满足 $q(v) = M$，则称二次型 $q$ 表示 $M$。表 \ref{tab:terms} 解释 Lean 文件中的项目术语。
+
+\section{Classical input / 经典定理}\label{sec:classical}
+
+The method needs to know which numbers certain ternary quadratic forms represent. We prove the following in Lean. Mathlib \cite{mathlib} supplies Dirichlet's theorem on primes in arithmetic progressions and Minkowski's convex body theorem; the rest is part of this project.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.59\linewidth}@{}}
+\caption{Classical theorems proved in this project. / 本项目证明的经典定理}\label{tab:classical}\\
+\toprule
+\textbf{Lean name} & \textbf{Statement} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lean name} & \textbf{Statement} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{gauss\_\allowbreak eureka} & Every natural number is a sum of three triangular numbers (Gauss) \\[0.35em]
+\texttt{legendre\_\allowbreak sum\_\allowbreak three\_\allowbreak squares\_\allowbreak iff} & $N$ is a sum of three squares if and only if $N \ne 4^a(8b+7)$ for all $a, b$ (Legendre) \\[0.35em]
+\texttt{cauchy\_\allowbreak polygonal\_\allowbreak number\_\allowbreak theorem} & For $k \ge 3$, every natural number is a sum of $k$ $k$-gonal numbers (Fermat, Cauchy) \\[0.35em]
+\texttt{dickson\_\allowbreak 2\_\allowbreak 5\_\allowbreak 10\_\allowbreak of\_\allowbreak mod\_\allowbreak 40} & $2X^2 + 5Y^2 + 10Z^2$ represents every $M$ with $M \equiv 7 \pmod 8$ and $M \equiv 2 \pmod 5$ \\[0.35em]
+\texttt{regular\_\allowbreak 1\_\allowbreak 2\_\allowbreak 3\_\allowbreak of\_\allowbreak mod\_\allowbreak 24} & $X^2 + 2Y^2 + 3Z^2$ represents every $M \equiv 11 \pmod{24}$ \\[0.35em]
+\texttt{regular\_\allowbreak 1\_\allowbreak 2\_\allowbreak 3\_\allowbreak of\_\allowbreak three\_\allowbreak mul\_\allowbreak odd} & $X^2 + 2Y^2 + 3Z^2$ represents $3m_0$ for every odd $m_0$, with $X$ and $Y$ not both divisible by 3 \\[0.35em]
+\end{longtable}}
+
+\subsection{Ankeny's construction / Ankeny 构造}\label{sec:ankeny}
+
+All the representation theorems follow a plan due to Ankeny \cite{ankeny}. To show that a form $q$ of determinant $\delta$ represents $M$, one builds a positive definite integer symmetric matrix $A$ of determinant $\delta$ with $M$ in its top left corner. The form with matrix $A$ represents $M$ at $(1,0,0)$. If $A$ is equivalent to the matrix of $q$, then $q$ represents $M$ too. For $N \equiv 1$ or $5 \pmod 8$ and $\delta = 1$, for example, one takes
+
+\[
+A = \begin{pmatrix} N & 0 & 1 \\ 0 & 2s & b \\ 1 & b & c \end{pmatrix}, \qquad c = \frac{Nb^2 + 2s + 1}{2sN}, \qquad \det A = 1 .
+\]
+
+Here $s$ is a prime chosen by Dirichlet's theorem so that $c$ is an integer, which quadratic reciprocity allows. A positive definite integer matrix of determinant 1 in dimension 3 is equivalent to the identity. We prove this with Minkowski's theorem, which gives a vector of length 1. This yields sums of three squares. Similar matrices treat $N \equiv 3 \pmod 8$ and $N$ twice an odd number. Removing factors of 4 then completes Legendre's theorem. Gauss's theorem is the case $N = 8Q + 3$.
+
+\textbf{简体中文。} 各表示定理均沿用 Ankeny 的思路 \cite{ankeny}：为证明行列式为 $\delta$ 的型 $q$ 表示 $M$，构造行列式同为 $\delta$、左上角元素为 $M$ 的正定整数对称矩阵 $A$；若 $A$ 与 $q$ 的矩阵等价，则 $q$ 表示 $M$。构造所需的素数由 Dirichlet 定理给出，整除条件由二次互反律保证。$\delta = 1$ 时用 Minkowski 定理证明 $A$ 等价于单位矩阵，由此得到三平方和定理；取 $N = 8Q + 3$ 即得高斯定理。
+
+\subsection{Telling two forms apart / 区分两个型}\label{sec:genus}
+
+For determinants larger than 1, several forms share the same determinant, and one must show that $A$ is equivalent to the right one. Take $X^2 + 2Y^2 + 3Z^2$, of determinant 6. An elementary bound of Hermite gives a nonzero vector on which the form takes a value $m_1$ with $27 m_1^3 \le 64 \cdot 6$, so $m_1 \le 2$. If $m_1 = 2$, the form takes only even values, which is impossible because $M$ is odd. That leaves two candidates, $\mathrm{diag}(1,2,3)$ and $\mathrm{diag}(1,1,6)$.
+
+The natural idea is to separate them modulo 8, but this fails: $11 = 2^2 + 1^2 + 6 \cdot 1^2$, so the wrong form represents numbers in the same class as $M$. What works is a property modulo 3. Say that a symmetric matrix $G$ has property $P$ if there is a vector $v$ with
+
+\[
+v^{\mathsf T} G v \equiv 0 \pmod 3 \qquad \text{and} \qquad Gv \not\equiv 0 \pmod 3 .
+\]
+
+This does not change when $G$ is replaced by an equivalent matrix. The matrix $\mathrm{diag}(1,1,6)$ does not have property $P$: if $3$ divides $x^2 + y^2 + 6z^2$, then $3$ divides both $x$ and $y$, and hence every coordinate of $Gv = (x, y, 6z)$. But the matrix built by Ankeny's construction has it. Its corner entries are $M \equiv 2 \pmod 3$ and a prime $s \equiv 1 \pmod{24}$, and $v = (1,1,0)$ gives $v^{\mathsf T} A v = M + s \equiv 0 \pmod 3$ while the first coordinate of $Av$ is $M \not\equiv 0$. So $A$ must be equivalent to $\mathrm{diag}(1,2,3)$.
+
+The form $2X^2 + 5Y^2 + 10Z^2$, of determinant 100, is handled in the same way. The bound is $27 m_1^3 \le 6400$, so $m_1 \le 6$, and conditions modulo 5 and 8 leave only $\mathrm{diag}(2,5,10)$. These two proofs do not use Minkowski's theorem.
+
+\textbf{简体中文。} 行列式大于 1 时，同一行列式可对应多个型。以行列式为 6 的 $X^2 + 2Y^2 + 3Z^2$ 为例：Hermite 界给出 $27 m_1^3 \le 384$，故 $m_1 \le 2$；由奇偶性排除 $m_1 = 2$ 后，只剩 $\mathrm{diag}(1,2,3)$ 与 $\mathrm{diag}(1,1,6)$。模 8 无法区分二者，因为 $11 = 2^2 + 1^2 + 6 \cdot 1^2$。我们改用模 3 性质 $P$：存在 $v$ 使 $v^{\mathsf T} G v \equiv 0$ 而 $Gv \not\equiv 0 \pmod 3$。该性质在等价变换下不变；$\mathrm{diag}(1,1,6)$ 不具有它，而 Ankeny 矩阵取 $v = (1,1,0)$ 即具有它，故后者必等价于 $\mathrm{diag}(1,2,3)$。行列式为 100 的 $2X^2 + 5Y^2 + 10Z^2$ 可类似处理。这两个证明不使用 Minkowski 定理。
+
+\subsection{Cauchy's theorem / 柯西定理}\label{sec:cauchy}
+
+Following Nathanson \cite{nathanson}, let $b$ be odd with $b^2 < 8a + 4b$ and $6a < b^2 - b + 4$. Then there are natural numbers $x_1, \dots, x_4$ with
+
+\[
+T_{x_1} + T_{x_2} + T_{x_3} + T_{x_4} = a, \qquad x_1 + x_2 + x_3 + x_4 = b .
+\]
+
+This is \texttt{nathanson\_\allowbreak cauchy\_\allowbreak lemma}; it rests on the three-square theorem. Since $p_k(x) = (k-2)T_x + x$, the sum of four $k$-gonal numbers is then $(k-2)a + b$. The other $k - 4$ summands take the values 0 and 1, and a suitable choice of $a$ and $b$ settles all $n \ge 141(k-2)$. The range $n \le 145(k-2)$ is covered by a chain of 291 explicit steps that the kernel checks.
+
+\textbf{简体中文。} 依 Nathanson 的方法 \cite{nathanson}，当奇数 $b$ 满足 $b^2 < 8a + 4b$ 与 $6a < b^2 - b + 4$ 时，存在四个自然数，其 $T_{x_i}$ 之和为 $a$、自身之和为 $b$。由 $p_k(x) = (k-2)T_x + x$，四个 $k$ 边形数之和为 $(k-2)a + b$，适当选取 $a$、$b$ 即可处理 $n \ge 141(k-2)$；$n \le 145(k-2)$ 的部分由内核检验的 291 步显式链覆盖。
+
+\section{The method / 方法}\label{sec:method}
+
+\subsection{From polygonal numbers to quadratic forms / 从多边形数到二次型}\label{sec:square}
+
+Completing the square gives
+
+\[
+8(k-2)\,p_k(x) + (k-4)^2 = \bigl(2(k-2)x - (k-4)\bigr)^2 .
+\]
+
+So a sum of three polygonal numbers becomes a sum of three squares with weights. Conversely, a representation by the quadratic form gives back natural numbers $x_i$ provided that the coordinates satisfy certain congruences and are not negative. For example, put
+
+\[
+U + 3V = 6x - 1, \qquad \pm(U - V) = 4y - 1, \qquad W = 3w - 1 .
+\]
+
+Then
+
+\[
+U^2 + 2W^2 + 3V^2 = 6\bigl(p_5(x) + p_6(y) + p_8(w)\bigr) + 3 .
+\]
+
+To write $N$ as $p_5(x) + p_6(y) + p_8(w)$, we therefore need a representation of $6N + 3$ by $U^2 + 2W^2 + 3V^2$ whose coordinates satisfy three congruences and three inequalities.
+
+\subsection{Scaling by a similarity / 相似变换}\label{sec:scaling}
+
+A representation theorem gives some vector, but not one with the right signs and residues. The remedy is to have many vectors to choose from. Suppose $6N + 3 = D^2 M$, and let $v_0$ be any representation of $M$. If $R$ is an integer matrix with $q(Rv) = D^2 q(v)$, then $Rv_0$ represents $D^2 M$. There are many such matrices when $D$ has suitable prime factors, and one of them has to work.
+
+Whether $Rv_0$ works depends on little information about $v_0$:
+
 \begin{itemize}
-  \item \textbf{Probe 1 ($m=3$, \texttt{40.856\,s}):} 9,667,737 sphere bijection checks (0 failures, 0 missing $n\in[0,10^5]$); $d=49$ cover (22 matrices, $288/288$, 0 fails on $k\le 10^4$); $d=35$ 2-way split ($19+17$ matrices, $288/288$ each, 0 fails on $k\le 10^4$); combined density $0.00121616$.
-  \item \textbf{Probe 2 ($m\ge 4$, \texttt{0.18\,s}):} 59 $(m,d)$ pairs / 295,059 forced square-divisor triples (0 failures).
-  \item \textbf{Probe 3 (\texttt{conjecture2}, \texttt{0.162\,s}):} $t=2$ fails only $Q\in\{1,2\}$; quintic $U_2(m)\ge m^5/32$ holds for all $m\ge 30$; tower invariants $t\in[1..4]$ (degrees $3,5,9,17$) all pass.
+\item the congruences depend only on $v_0$ modulo a small number, here 12;
+\item the inequalities are linear, so they hold on a whole cone once they hold on its three edges.
 \end{itemize}
 
-\begin{table}[H]
-\centering
-\caption{Phase 4 buffer-squaring quintic/nonic bounds ($L=3m$, $U_0=(m-1)(m-4)$) / 第四阶段缓冲平方数值边界}
-\label{tab:quintic}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}rrrrrrrr@{}}
+By changing signs, and for the sphere also permuting coordinates, we may assume that $v_0$ lies in one fixed cone. We cut that cone into smaller ones, and for each small cone give a list of matrices that satisfy the inequalities on its edges. It remains to check that for every residue class some matrix in the list gives the right congruences. This is a finite computation, and it proves a statement about infinitely many $N$.
+
+\subsection{An example / 例子}\label{sec:example}
+
+Take $N = 7812$. Then $6N + 3 = 46875 = 125^2 \cdot 3$, so $D = 125$ and $M = 3$. The vector $(U,W,V) = (1,1,0)$ represents $3 = 1^2 + 2 \cdot 1^2$. One matrix in the Lean certificate is
+
+\[
+R = \begin{pmatrix} -55 & 156 & 36 \\ 30 & -1 & 144 \\ 60 & 48 & -37 \end{pmatrix}, \qquad R \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 101 \\ 29 \\ 108 \end{pmatrix} .
+\]
+
+Indeed $101^2 + 2 \cdot 29^2 + 3 \cdot 108^2 = 46875$. Now $U + 3V = 425 = 6 \cdot 71 - 1$, $V - U = 7 = 4 \cdot 2 - 1$, and $W = 29 = 3 \cdot 10 - 1$, so $x = 71$, $y = 2$, $w = 10$, and
+
+\[
+p_5(71) + p_6(2) + p_8(10) = 7526 + 6 + 280 = 7812 .
+\]
+
+The full certificate has 128 matrices, 8 for each of 16 cones, and covers 96 residue classes. It proves that every number $15625k + 7812$ is a sum $p_5(x) + p_6(y) + p_8(w)$. The representation needed for each $k$ is that of $M = 3(2k+1)$, which the last theorem in Table~\ref{tab:classical} provides.
+
+\subsection{The instances / 五个实例}\label{sec:instances}
+
+Table~\ref{tab:instances} lists the progressions proved in this way. In each row, substituting $N = D^2 k + c$ into the third column gives $D^2 M$.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\caption{Progressions $D^2 k + c$ proved by rotation covers. / 由旋转覆盖证明的等差数列}\label{tab:instances}\\
 \toprule
-$m$ & $L$ & $U_0$ & $U_1$ & $U_2$ & $m^5/32$ & $U_2/m^5$ & $U_3$ \\
+\textbf{Summands} & \textbf{Form} & \textbf{Value} & \textbf{$D$} & \textbf{$c$} & \textbf{$M$} \\
 \midrule
-30  & 90  & 754    & 7,495     & 788,262        & 759,375        & 0.0324 & $8.62 \times 10^{9}$ \\
-40  & 120 & 1,404  & 19,704    & 4,287,255      & 3,200,000      & 0.0419 & $2.00 \times 10^{11}$ \\
-50  & 150 & 2,254  & 42,854    & 16,603,230     & 9,765,625      & 0.0531 & $2.46 \times 10^{12}$ \\
-100 & 300 & 9,504  & 418,104   & 831,647,881    & 312,500,000    & 0.0832 & $3.26 \times 10^{15}$ \\
-200 & 600 & 39,004 & 3,666,104 & 32,774,683,761 & 10,000,000,000 & 0.1024 & $2.61 \times 10^{18}$ \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\textbf{Phase 5 Colab run (\texttt{colab\_phase5\_multilayer\_recon.json}, total \texttt{10.184\,s}):}
-\begin{itemize}
-  \item \textbf{Probe 1 (\texttt{4.406\,s}, $m\in[3,120]$):} 1,470 $R_3$ triples ($Q\in[3,360], Q\not\equiv 2\pmod 3$, 0 strict failures, max spread ratio $1.0$, $\min Q_{R_3}/m \ge 1.8378$ for $m\ge 12$); 70 skew layers in $2m$ and 5 consecutive skew pairs (naive neighbor bridge fails 29 balanced / 13 max-spread); full multi-layer canonical union has 0 gaps under $1.5m^2$ and $2.0m^2$ (min ratio $2.0001$); tight union clears $2.0259m^2$; sharpened tower $4m\lfloor m/8\rfloor^{2^t}$ passes $t\in[0..5]$.
-  \item \textbf{Probe 2 (\texttt{5.773\,s}):} scanned $\{25,29,31,37,41,43,53\}$ and $\{55,65,77,85,91,95,115,119\}$ (0/2/4-way Weyl splits). All 8 composites + $\{49,35\}$ reached $0.24195\%$; selecting $\{31,43,53,55\}$ (0 failures across $k\in[0,10^4]$) pushed exact union density to $65409522221/18832103971373 \approx 0.34733\%$.
-\end{itemize}
-
-\begin{table}[H]
-\centering
-\caption{Phase 5 Probe 1 multi-layer union \& tight-union coverage ($m\in[12,120]$) / 第五阶段多层并集覆盖表}
-\label{tab:p5probe}
-\begin{tabular}{@{}rrrrr@{}}
+\endfirsthead
 \toprule
-$m$ & Union First Gap & Ratio $/m^2$ & Tight Cov. ($r\le m-4$) & Tight $/m^2$ \\
+\textbf{Summands} & \textbf{Form} & \textbf{Value} & \textbf{$D$} & \textbf{$c$} & \textbf{$M$} \\
 \midrule
-12  & 309    & 2.1458 & 328    & 2.2778 \\
-20  & 837    & 2.0925 & 865    & 2.1625 \\
-40  & 3,277  & 2.0481 & 3,330  & 2.0812 \\
-80  & 12,957 & 2.0245 & 13,052 & 2.0394 \\
-120 & 29,037 & 2.0165 & 29,173 & 2.0259 \\
+\endhead
 \bottomrule
-\end{tabular}
-\end{table}
+\endfoot
+$p_5, p_6, p_8$ & $U^2 + 2W^2 + 3V^2$ & $6N + 3$ & $125 = 5^3$ & 7812 & $3(2k+1)$ \\[0.35em]
+$p_8, p_{10}, p_{11}$ & $X^2 + 2Y^2 + 3Z^2$ & $144N + 227$ & $11951 = 17 \cdot 19 \cdot 37$ & 82323549 & $144k + 83$ \\[0.35em]
+$p_6, p_7, p_8$ & $S^2 + T^2 + U^2$ & $60N + 41$ & $299 = 13 \cdot 23$ & 61090 & $60k + 41$ \\[0.35em]
+$p_5, p_6, p_7$ & $2X^2 + 5Y^2 + 10Z^2$ & $120N + 47$ & $1309 = 7 \cdot 11 \cdot 17$ & 671113 & $120k + 47$ \\[0.35em]
+$p_4, p_5, p_6$ & $S^2 + T^2 + U^2$ & $2(6N + 1)$ & 13 values of $d$ & $(d^2-1)/6$ & $2(6k + 1)$ \\[0.35em]
+\end{longtable}}
 
-\begin{table}[H]
-\centering
-\caption{Phase 6 Colab reconnaissance (\texttt{colab\_phase6\_recon.json}, 5.947\,s) / 第六阶段 Colab 侦察摘要}
-\label{tab:p6probe}
-\begin{tabular}{@{}llr@{}}
-\toprule
-Probe & Metric / Key Check & Verified Result \\
-\midrule
-Probe 1 (1.011\,s) & Universal Cauchy chain $(0,0)\to(145,36)$ & 291 nodes, 0 fails ($m\in[3,50]$) \\
-Probe 1 (1.011\,s) & Large-$n$ check ($m\in[3,60]$, $141m\le n\le 300m$) & 0 / 290,551 failures \\
-Probe 2 (4.550\,s) & $m=4$ Clifford/Cayley universal lift & $d=61$ ($w=1,p=0,q=-2,s=0$) \\
-Probe 2 (4.550\,s) & $m=5$ sphere bijection ($n\le 50{,}000$) & 0 / 1,550,036 failures \\
-Probe 2 (4.550\,s) & $m=5$ mod-60 cover peak ($d=49$ / $d=109$) & 4,374 / 7,020 of 8,640 states \\
-Probe 3 (0.380\,s) & \texttt{conjecture3} witnesses ($k\in[1,30]$ / $[1,50]$) & $\max n = 1{,}046$ / $3{,}557$ \\
-Probe 3 (0.380\,s) & \texttt{conjecture5} max exception $\le 20{,}000$ ($m=3,4,5$) & $-1$ / $186$ / $7{,}643$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+The third and fourth rows are Theorem D. The last row is Theorem F (ii).
 
-% =====================================================================
-\section{Related Work, Limitations \& Open Problems / 相关工作、局限性与未解问题}\label{sec:related}
-% =====================================================================
+\textbf{简体中文。} 配方把三个多边形数之和化为带权的三平方和；反之，只要坐标满足若干同余条件且非负，就能还原出自然数 $x_i$。表示定理给出的向量未必满足这些条件，因此我们利用相似变换获得更多候选：若 $6N + 3 = D^2 M$，$v_0$ 表示 $M$，且 $R$ 满足 $q(Rv) = D^2 q(v)$，则 $Rv_0$ 表示 $D^2 M$。同余条件只依赖于 $v_0$ 模一个小整数的剩余；不等式是线性的，在锥的三条棱上成立即在整个锥上成立。因此，对每个小锥与每个剩余类检验有限个矩阵，就能证明关于无穷多个 $N$ 的命题。上文的例子取 $N = 7812$、$D = 125$、$M = 3$，可手工核对 $p_5(71) + p_6(2) + p_8(10) = 7812$。完整证书含 128 个矩阵、16 个锥与 96 个剩余类。表 \ref{tab:instances} 汇总由此证明的各等差数列，其中第三、四行即定理 D，末行即定理 F（二）。
 
-\textbf{English.} Zhi-Wei Sun~\cite{sun2009,sun2009paper} posed Conjectures~1--5 in OEIS~A160324, tracked in Google DeepMind's \texttt{formal-conjectures}~\cite{fc}; notably, Sun's 2009 paper \texttt{arXiv:0905.0635}~\cite{sun2009paper} already proved the $m=3$ case when negative/generalized indices are allowed. Prior merged Lean~4 formalizations in \texttt{lefttosolve2/open-math-agents}~\cite{oma2026} cover: the \textbf{disproof of Conjecture~5 at $m=33$} (polygonal orders $34,35,36$; PR~\texttt{\#15250}, merged Nov~28, 2026; upstream \texttt{formal-conjectures\#10965}, approved Dec~23, 2026); \textbf{Conjecture~2 for $m\ge 4$ and reduction to $m=3$} (PRs~\texttt{\#95512} Nov~30, \texttt{\#110705}, \texttt{\#239245}, \texttt{\#110140}, \texttt{\#16279}, and \texttt{\#27384} through Dec~10, 2026); \textbf{Conjecture~1} positive-density walks (\texttt{\#288559} $23/35$ on Dec~15, \texttt{\#409735} $371/455$ on Dec~30, 2026); and an open Conjecture~4 PR (\texttt{\#292832}). Additional prior work includes Yi Yu's symmetric-pairing preprint (\texttt{Zenodo 24769126}, Dec~3, 2026, covering $m\ge 22$ and $m^2+m$ for Conjecture~4)~\cite{yu2026} and the $m=3$ square-divisor repository~\cite{ranbaixin} (all square divisors $d>1$, $\approx 8.8\%$ of $\mathbb{N}$).
+\section{Conjecture 2 for all \texorpdfstring{$m \ge 4$}{m ≥ 4} / 一切 \texorpdfstring{$m \ge 4$}{m ≥ 4} 的猜想 2}\label{sec:c2}
 
-All 157 audited theorems in our repository~\cite{repo2026} are kernel-checked in Lean~4 using standard axioms only, built atop Mathlib4~\cite{mathlib4}, Ankeny~\cite{ankeny1957}, Nathanson~\cite{nathanson1987}, and Dickson~\cite{dickson1939}. Our \texttt{conjecture2\_all\_m\_ge\_4} and \texttt{conjecture2\_iff\_conjecture1} constitute an \textbf{independent Lean~4 formal proof} (the dependence on real and complex analysis is described below). Conjecture~1 holds here on $37{,}452/219{,}965\approx 17.0263\%$ of $\mathbb{N}$ ($15/64=23.4375\%$ of coprime/prime classes $6n+1$, plus infinitely many primes). Unrestricted Conjectures~1, 2 (order $m=3$), 3, and 4 remain open; unrestricted Conjecture~5 is disproved at $m=33$, while our $m=3,4,5$ positive-density progressions remain valid partial results. The earlier \texttt{v5.0.0} Palomar submission was withdrawn and \texttt{formal-conjectures\#12029} closed; this repository is archived independently on GitHub and Zenodo (Concept DOI \texttt{10.5281/zenodo.25709353}). Remaining directions: (1)~maintaining the standalone classical package \texttt{ClassicalNumberTheory}~\cite{cnt2026} (\texttt{v0.2.1}, 4,280 LF lines, 7 modules, Concept DOI \url{https://doi.org/10.5281/zenodo.25778091}); (2)~studying the remaining order $m=3$ of Conjecture~2 (equivalently Conjecture~1); and (3)~extending verified partial bounds for Conjecture~4 (Table~\ref{tab:p5probe}).
+A rotation cover handles one residue class modulo $D^2$. In Conjecture 2 there are summands left over, and these move an arbitrary $n$ into that class.
 
-\textbf{Classical foundation theorems.} The classical theorems bundled here have earlier formalizations, separate from the work on the A160324 conjectures cited above. The three-square and polygonal number theorems were formalized in Isabelle/HOL~\cite{afp} and in Lean~4~\cite{gon,traverso}; \texttt{open-math-agents} PR~\texttt{\#211303}~\cite{omaforms} proves the sufficiency direction of the three-square theorem. Full characterizations of $X^2+2Y^2+3Z^2$ were given in Lean~4 by Kitamura~\cite{kitamura} and by Kominers~\cite{kominers}; PRs~\texttt{\#342411} and \texttt{\#334339}~\cite{omaforms} prove regularity of 95 diagonal forms of Jones and Pall, including $X^2+2Y^2+3Z^2$ and $2X^2+5Y^2+10Z^2$ (the final statement of \texttt{\#342411} uses 90 of them); and \texttt{atlas-lean} PR~\texttt{\#32145}~\cite{atlas} treats the related forms $X^2+Y^2+2Z^2$ and $X^2+2Y^2+2Z^2$. For the two forms studied here we prove only the congruence classes stated above.
+\subsection{The case \texorpdfstring{$m = 4$}{m = 4} / 情形 \texorpdfstring{$m = 4$}{m = 4}}\label{sec:m4}
 
-\textbf{Analytic dependencies.} A trace of the compiled proof terms shows that the 3D Hermite and genus-reduction lemmas (\texttt{genus\_2\_5\_10\_represents\_diag}, \texttt{genus\_1\_2\_3\_represents\_diag}) do not use real analysis. The representation theorems for the two forms (in \texttt{DicksonRegular2510}, \texttt{RegularForm123}, and \texttt{RegularForm123\_ThreeMulOdd}) use Mathlib's Dirichlet theorem and through it real and complex analysis. The three-square, Eureka, and polygonal number theorems also use Minkowski's theorem, and \texttt{conjecture2\_all\_m\_ge\_4}, \texttt{conjecture2\_iff\_conjecture1}, and the Conjecture~1 walk theorems inherit both. The soundness lemmas of the walk itself reach the real numbers only through Mathlib's norm on $\mathbb{Z}$.
+We need $n = p_5(x) + p_6(y) + p_7(z) + p_8(w)$. The proof has three steps.
 
-\textbf{简体中文。} 孙智伟~\cite{sun2009,sun2009paper} 在 OEIS~A160324 中提出猜想~1--5，由 \texttt{formal-conjectures}~\cite{fc} 收录；其 2009 年论文 \texttt{arXiv:0905.0635}~\cite{sun2009paper} 已证毕允许负指标/广义指标时的 $m=3$ 情形。\texttt{lefttosolve2/open-math-agents}~\cite{oma2026} 中已合并的 Lean~4 先行结果包括：\textbf{猜想~5 在 $m=33$ 处的证伪}（PR~\texttt{\#15250}，2026 年 11 月 28 日；上游 \texttt{formal-conjectures\#10965}，12 月 23 日批准）、\textbf{猜想~2（$m\ge 4$ 与约简至 $m=3$）}（PR~\texttt{\#95512}、\texttt{\#110705}、\texttt{\#239245}、\texttt{\#110140}、\texttt{\#16279}、\texttt{\#27384}）、\textbf{猜想~1} 正密度结果（\texttt{\#288559} $23/35$ 与 \texttt{\#409735} $371/455$）以及开放的猜想~4 PR~\texttt{\#292832}。其他相关工作包括 Yi Yu 的对称配对预印本（\texttt{Zenodo 24769126}，2026 年 12 月 3 日）~\cite{yu2026} 与 \texttt{Ranbaixin/a160324-square-divisors}~\cite{ranbaixin}（约 $8.8\%$）。本仓库~\cite{repo2026} 全部 157 个审计定理均通过 Lean~4 内核检验；我们的 \texttt{conjecture2\_all\_m\_ge\_4} 与 \texttt{conjecture2\_iff\_conjecture1} 构成\textbf{独立 Lean~4 形式化证明}（对实分析与复分析的依赖见下文）。一般情形的猜想~1、2（仅剩 $m=3$）、3 与 4 仍为开放问题；猜想~5 已于 $m=33$ 处证伪，本文 $m=3,4,5$ 正密度结果依然有效。早期 \texttt{v5.0.0} Palomar 提交已撤回且 \texttt{formal-conjectures\#12029} 已关闭。去重后的经典定理已发布为独立库 \texttt{ClassicalNumberTheory}~\cite{cnt2026}（\texttt{v0.2.1}，4,280 行，7 个模块，Concept DOI \url{https://doi.org/10.5281/zenodo.25778091}）。
+\textbf{Large $n$.} The function $p_7(z) = z(5z-3)/2$ is a bijection modulo every power of 5, because its derivative $5z - 3/2$ is congruent to 1 modulo 5. So there is $z < 5^6 = 15625$ with $p_7(z) \equiv n - 7812 \pmod{15625}$. If $n \ge p_7(15624) + 7812 = 610257816$, then $n - p_7(z)$ is a number $15625k + 7812$ with $k \ge 0$, and Section~\ref{sec:example} writes it as $p_5(x) + p_6(y) + p_8(w)$.
 
-\textbf{经典基础定理的先行工作。} 本仓库所含经典定理此前已有形式化，与上文所引 A160324 猜想方面的工作分属不同内容。三平方和定理与多边形数定理已有 Isabelle/HOL~\cite{afp} 与 Lean~4~\cite{gon,traverso} 形式化；\texttt{open-math-agents} PR~\texttt{\#211303}~\cite{omaforms} 证明了三平方和定理的充分性方向。$X^2+2Y^2+3Z^2$ 的完整刻画已由 Kitamura~\cite{kitamura} 与 Kominers~\cite{kominers} 在 Lean~4 中给出；PR~\texttt{\#342411} 与 \texttt{\#334339}~\cite{omaforms} 证明了 Jones 与 Pall 的 95 个对角型的正则性，包括 $X^2+2Y^2+3Z^2$ 与 $2X^2+5Y^2+10Z^2$（\texttt{\#342411} 的最终命题使用其中 90 个）；\texttt{atlas-lean} PR~\texttt{\#32145}~\cite{atlas} 处理相关的 $X^2+Y^2+2Z^2$ 与 $X^2+2Y^2+2Z^2$。对本文研究的两个型，我们仅证明上述同余类情形。
+\textbf{Middle range.} For $1118 \le n \le 610257816$, subtract the largest $p_7(z)$ that leaves at least 1118. Consecutive values of $p_7$ in this range differ by at most 78121, so the rest is at most 79239. It is then enough that every number from 1118 to 79239 is a sum $p_5(x) + p_6(y) + p_8(w)$. The kernel checks this from a table.
 
-\textbf{分析依赖。} 对已编译证明项的追踪表明，三维 Hermite 与属约化引理不使用实分析；两个型的表示定理使用 Mathlib 的狄利克雷定理，因而依赖实分析与复分析。三平方和、尤里卡与多边形数定理还使用 Minkowski 定理；\texttt{conjecture2\_all\_m\_ge\_4}、\texttt{conjecture2\_iff\_conjecture1} 及猜想~1 的游走定理同时继承二者。游走本身的可靠性引理仅通过 Mathlib 在 $\mathbb{Z}$ 上的范数涉及实数。
+\textbf{Small $n$.} The same table covers every $n \le 1117$ except 4, 25, 82, 95, 130, 164, 206, and 1117. For these eight numbers we give four summands with $z = 1$ directly.
 
-% =====================================================================
-\begin{thebibliography}{19}\raggedright
-\bibitem{ankeny1957} N. C. Ankeny, \emph{Sums of three squares}, Proc. Amer. Math. Soc. \textbf{8} (1957), 316--319.
-\bibitem{sun2009} Z.-W. Sun, \emph{OEIS A160324}, On-Line Encyclopedia of Integer Sequences (2009), \url{https://oeis.org/A160324}.
-\bibitem{fc} Google DeepMind, \emph{formal-conjectures} (\texttt{FormalConjectures/OEIS/160324.lean}, commit \texttt{685248b9d6c7d694d8f07fa39723ebd7d4c32768}; pull request \texttt{\#10965} on Conjecture~5 disproof, approved Dec~23, 2026, not yet merged; closed issue \texttt{\#12029}), \url{https://github.com/google-deepmind/formal-conjectures}.
-\bibitem{mathlib4} The mathlib Community, \emph{Mathlib4} (\texttt{v4.36.0} / \texttt{v4.38.0-rc2}), \url{https://github.com/leanprover-community/mathlib4}.
-\bibitem{yu2026} Y. Yu, \emph{Symmetric pairing and bounds for OEIS A160324}, Zenodo (Dec 3, 2026), \url{https://doi.org/10.5281/zenodo.24769126} (see also \url{https://doi.org/10.5281/zenodo.24803509}, AI-assisted, unformalized).
-\bibitem{ranbaixin} \texttt{Ranbaixin/a160324-square-divisors}, \emph{Partial results on $m=3$ when $6n+1$ has a non-trivial square divisor} ($\approx 8.8\%$ of $\mathbb{N}$), \url{https://github.com/Ranbaixin/a160324-square-divisors}.
-\bibitem{repo2026} J. Yong Kah Fai (\texttt{yongkahfai}), \emph{Conjecture-A160324: Lean 4 formalization and verification artifacts} (\texttt{v10.1}, 2026), \url{https://github.com/yongkahfai/Conjecture-A160324} (Concept DOI: \url{https://doi.org/10.5281/zenodo.25709353}).
-\bibitem{dickson1939} L. E. Dickson, \emph{Modern Elementary Theory of Numbers}, University of Chicago Press (1939).
-\bibitem{cnt2026} J. Yong Kah Fai (\texttt{yongkahfai}), \emph{ClassicalNumberTheory: Lean 4 Formalizations of Gauss's Eureka, Legendre's Three-Square, Cauchy's Polygonal Number, and Ternary Quadratic Form Congruence-Class Representation Theorems} (\texttt{v0.2.1}, 2026), \url{https://github.com/yongkahfai/lean-classical-number-theory} (Concept DOI: \url{https://doi.org/10.5281/zenodo.25778091}).
-\bibitem{nathanson1987} M. B. Nathanson, \emph{A short proof of Cauchy's polygonal number theorem}, Proc. Amer. Math. Soc. \textbf{99} (1987), 22--24.
-\bibitem{sun2009paper} Z.-W. Sun, \emph{On universal sums of polygonal numbers}, Sci. China Math. 58 (2015), 1367--1396; \texttt{arXiv:0905.0635} (2009), \url{https://arxiv.org/abs/0905.0635}.
-\bibitem{oma2026} \texttt{lefttosolve2/open-math-agents}, \emph{Lean 4 formalizations for OEIS A160324}: PR \texttt{\#15250} (Conjecture~5 disproof at $m=33$, Nov 28, 2026); PRs \texttt{\#95512} (Nov 30), \texttt{\#110705}, \texttt{\#239245}, \texttt{\#110140}, \texttt{\#16279}, \texttt{\#27384} (Conjecture~2 $m\ge 4$ and reduction, through Dec 10, 2026); PRs \texttt{\#288559} ($23/35$, Dec 15, 2026) and \texttt{\#409735} ($371/455$, Dec 30, 2026) (Conjecture~1); open PR \texttt{\#292832} (Conjecture~4), \url{https://github.com/lefttosolve2/open-math-agents}.
-\bibitem{afp} Archive of Formal Proofs (Isabelle/HOL), entries \texttt{Three\_Squares} and \texttt{Polygonal\_Number\_Theorem}, \url{https://www.isa-afp.org/entries/Three_Squares.html}, \url{https://www.isa-afp.org/entries/Polygonal_Number_Theorem.html}.
-\bibitem{gon} \texttt{arclabs561/geometry-of-numbers}, Lean~4 proofs of three-square and polygonal number results, \url{https://github.com/arclabs561/geometry-of-numbers}.
-\bibitem{traverso} J. P. Traverso Gianini, Lean~4 proof of the three-square theorem, Palomar Registry entry \texttt{PALOMAR-2026-11-07-000011}, \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-07-000011&version=1}.
-\bibitem{omaforms} \texttt{lefttosolve2/open-math-agents}, Lean~4 proofs on classical ternary forms: PR \texttt{\#211303} (three squares, sufficiency; Dec 6, 2026); PR \texttt{\#342411} (Dec 23, 2026) and PR \texttt{\#334339} (Dec 30, 2026) (regularity of 95 Jones--Pall forms), \url{https://github.com/lefttosolve2/open-math-agents}.
-\bibitem{kitamura} K. Kitamura, \texttt{lean-eval-conway-schneeberger-fifteen} (Aug 2, 2026), \url{https://github.com/KitaKen1/lean-eval-conway-schneeberger-fifteen}.
-\bibitem{atlas} \texttt{facebookresearch/atlas-lean}, PR \texttt{\#32145} (Dec 11, 2026), \url{https://github.com/facebookresearch/atlas-lean/pull/32145}.
-\bibitem{kominers} S. D. Kominers, \emph{A Fibonacci Analogue of the Fifteen Theorem}, Hexagon 2611.00357 (Nov 2026), \url{https://hexagonmath.org/2611.00357v1} (Lean~4 code: \url{https://github.com/scduko/Fibonacci-Universality-Criterion}).
+\textbf{简体中文。} 需证 $n = p_5(x) + p_6(y) + p_7(z) + p_8(w)$。（一）$n$ 较大时：$p_7$ 模 5 的任意次幂为双射，故可取 $z < 15625$ 使 $n - p_7(z) \equiv 7812 \pmod{15625}$；当 $n \ge 610257816$ 时，差为 $15625k + 7812$，由上一节可写成 $p_5 + p_6 + p_8$。（二）中间范围：减去使余数不小于 1118 的最大 $p_7(z)$，余数至多为 79239，而 1118 至 79239 的每个数均由内核查表验证。（三）$n \le 1117$ 时同一张表仍适用，仅有 8 个例外，逐一给出 $z = 1$ 的表示。
+
+\subsection{The cases \texorpdfstring{$m = 5, 6, 7$}{m = 5, 6, 7} / 情形 \texorpdfstring{$m = 5, 6, 7$}{m = 5, 6, 7}}\label{sec:m567}
+
+The same three steps work, with more free summands.
+
+For $m = 5$ the summands are $p_6, \dots, p_{10}$. The progression $299^2 k + 61090$ is covered by $p_6 + p_7 + p_8$, and the values of $p_9(x) + p_{10}(y)$ reach every residue class modulo $299^2$.
+
+For $m = 6$ and $m = 7$ the summands are $p_7, \dots, p_{12}$ and $p_8, \dots, p_{14}$. Both lists contain 8, 10, and 11, and also 9 and 12. One progression therefore serves both cases: $11951^2 k + 82323549$ is covered by $p_8 + p_{10} + p_{11}$, and $p_9(x) + p_{12}(y)$ reaches every residue class modulo $11951^2$. This settles all $n$ above about $1.73 \times 10^{17}$. Below that, we start from a table of small cases and add one summand at a time. Each new summand raises the covered range roughly to its square, so three steps reach $5.8 \times 10^{17}$ for $m = 6$ and $8.1 \times 10^{17}$ for $m = 7$.
+
+\textbf{简体中文。} $m = 5, 6, 7$ 仍用同样三步，只是自由项更多。$m = 5$ 时，$p_6 + p_7 + p_8$ 覆盖 $299^2 k + 61090$，而 $p_9 + p_{10}$ 遍历模 $299^2$ 的全部剩余类。$m = 6$ 与 $m = 7$ 共用一个等差数列：$p_8 + p_{10} + p_{11}$ 覆盖 $11951^2 k + 82323549$，$p_9 + p_{12}$ 遍历模 $11951^2$ 的全部剩余类，由此处理约 $1.73 \times 10^{17}$ 以上的一切 $n$。以下的部分从小范围的表出发逐次添加一个加项，每次大致把覆盖范围平方，三步即可越过该界。
+
+\subsection{The cases \texorpdfstring{$m \ge 8$}{m ≥ 8} / 情形 \texorpdfstring{$m \ge 8$}{m ≥ 8}}\label{sec:m8}
+
+For $m \ge 8$ no rotation cover is needed. Pair the summands from the outside inwards. For $0 \le i < m$,
+
+\[
+p_{m+1+i}(x) + p_{2m-i}(x) = (3m-3)\,T_x + 2x .
+\]
+
+The right side does not depend on $i$. Four such pairs use eight summands, which is why the argument starts at $m = 8$. With inputs $x_1, \dots, x_4$ they add up to
+
+\[
+(3m-3)(T_{x_1} + T_{x_2} + T_{x_3} + T_{x_4}) + 2(x_1 + x_2 + x_3 + x_4) ,
+\]
+
+and the lemma in Section~\ref{sec:cauchy} lets us prescribe both sums within its limits. Two of the remaining $m - 8$ summands take the input 0 or 2, the others take 0 or 1, and together they fill the gaps. This proves Conjecture 2 for $m \ge 13$ and $n \ge 650(3m-3)$. Smaller $n$ are covered by the bounds in Section~\ref{sec:bounds} when $m \ge 20$, and by tables for $8 \le m \le 19$. For $m \ge 20$ no table is needed.
+
+\textbf{简体中文。} $m \ge 8$ 时无需旋转覆盖。将加项由外向内配对，有 $p_{m+1+i}(x) + p_{2m-i}(x) = (3m-3)T_x + 2x$，右端与 $i$ 无关。四对共用八个加项，这正是论证从 $m = 8$ 开始的原因；第 \ref{sec:cauchy} 节的引理可同时指定 $\sum T_{x_i}$ 与 $\sum x_i$，其余加项取很小的值以填补空隙。由此得到 $m \ge 13$、$n \ge 650(3m-3)$ 的情形；较小的 $n$ 在 $m \ge 20$ 时由第 \ref{sec:bounds} 节的界处理，在 $8 \le m \le 19$ 时由表处理。
+
+\subsection{The equivalence / 等价定理}\label{sec:equiv}
+
+Theorem A leaves only $m = 3$, where Conjecture 2 asks for $n = p_4(x) + p_5(y) + p_6(z)$. Since $p_4(x) = x^2$, this is Conjecture 1, and Theorem B follows.
+
+\textbf{简体中文。} 定理 A 之后只剩 $m = 3$，此时猜想 2 要求 $n = x^2 + p_5(y) + p_6(z)$，即猜想 1，由此得到定理 B。
+
+\subsection{Bounds used along the way / 中间界}\label{sec:bounds}
+
+Before Theorem A was complete, the project proved Conjecture 2 for ranges of $n$ depending on $m$. Some of these are still used in the proof: $n \le m(m+1)$ for all $m > 2$, and $n \le \lfloor m^5/32 \rfloor$ for $m \ge 40$. Others are superseded and remain in the files as separate theorems: $n \le m^3$ for $m \ge 14$, and, for every $t \in \mathbb{N}$,
+
+\[
+n \le 4m \lfloor m/8 \rfloor^{2^t} \qquad \text{whenever } m \ge \max\bigl(128,\, 16(4t+10)^2\bigr) .
+\]
+
+The last bound improves an earlier one, $32m \lfloor m/64 \rfloor^{2^t}$, by a factor of about $8^{2^t - 1}$, which is 8, 512, and 2097152 for $t = 1, 2, 3$. All of them come from one idea. If three summands with a small remainder cover an interval, adding one more summand covers a much longer interval, because consecutive values of $p_k$ are close together compared with their size.
+
+\textbf{简体中文。} 在定理 A 完成之前，项目已对依赖于 $m$ 的范围证明了猜想 2。其中 $n \le m(m+1)$（$m > 2$）与 $n \le \lfloor m^5/32 \rfloor$（$m \ge 40$）仍用于最终证明；$n \le m^3$（$m \ge 14$）与上式的塔形界已被定理 A 取代，仅作为独立定理保留。后者比旧界 $32m \lfloor m/64 \rfloor^{2^t}$ 约大 $8^{2^t-1}$ 倍，即 $t = 1, 2, 3$ 时分别为 8、512 与 2097152 倍。
+
+\section{Conjecture 4 for \texorpdfstring{$n \le m(m+3)$}{n ≤ m(m+3)} / \texorpdfstring{$n \le m(m+3)$}{n ≤ m(m+3)} 的猜想 4}\label{sec:c4}
+
+Put $Q = T_{x_1} + T_{x_2} + T_{x_3}$. Since $p_{m+i}(x) = (m+i-2)T_x + x$,
+
+\[
+p_{m+1}(x_1) + p_{m+2}(x_2) + p_{m+3}(x_3) = (m-1)Q + (T_{x_2} + 2T_{x_3}) + (x_1 + x_2 + x_3) .
+\]
+
+Gauss's theorem provides a triple for every $Q$. The remainder $r$ may take $m - 2$ consecutive values, so each triple covers an interval of $m - 2$ numbers. Permuting the triple changes only the middle term. And since $T_0 = T_1 = 0$, replacing an input 0 by 1 raises the sum by exactly 1 without changing $Q$. Each level $Q$ therefore gives several overlapping intervals, and the task is to show that the intervals for $Q$ and $Q + 1$ meet.
+
+They fail to meet when the triple is badly unbalanced. An argument modulo 3 replaces such a triple by another one with the same $Q$, and shows that a sufficiently balanced triple exists for every $Q \ge 4$. This proves the range $n \le m(m+2)$. The remaining levels, up to $m(m+3)$, are treated one by one, with separate checks for small $m$. One number is still missed when $m = T_a$, and it is represented directly:
+
+\[
+p_{m+1}(a) + p_{m+2}(3) = m^2 + 2m + a + 3 .
+\]
+
+The files also contain infinite families for Conjecture 4 beyond this range, such as the intervals from $3mT_k + 3k$ to $3mT_k + 3k + m - 3$ for every $k$.
+
+\textbf{简体中文。} 记 $Q = T_{x_1} + T_{x_2} + T_{x_3}$，则三项之和为 $(m-1)Q + (T_{x_2} + 2T_{x_3}) + (x_1 + x_2 + x_3)$。高斯定理对每个 $Q$ 给出三元组；余项 $r$ 可取 $m - 2$ 个相邻值，故每个三元组覆盖一段区间。置换三元组只改变中间项；又因 $T_0 = T_1 = 0$，把输入 0 换成 1 恰使和增加 1 而不改变 $Q$。关键在于证明相邻层 $Q$ 与 $Q + 1$ 的区间相接。三元组极不平衡时区间可能不相接；模 3 的论证表明，对每个 $Q \ge 4$ 都存在足够平衡的三元组，由此得到 $n \le m(m+2)$。直至 $m(m+3)$ 的其余各层逐一处理，较小的 $m$ 另行检验；$m = T_a$ 时仍漏掉一个数，由上式直接表示。
+
+\section{Conjecture 1 / 猜想 1}\label{sec:c1}
+
+Writing $n = x^2 + p_5(y) + p_6(z)$ amounts to finding a point on the sphere
+
+\[
+s^2 + t^2 + u^2 = 2(6n+1)
+\]
+
+that satisfies certain congruences and lies in a certain cone. Because $x^2 = (-x)^2$, one of the three sign conditions can be dropped. The three-square theorem always supplies some point on the sphere.
+
+\subsection{Square divisors / 平方因子}\label{sec:squarediv}
+
+If $d^2$ divides $6n+1$, Section~\ref{sec:method} applies with $D = d$. We give rotation covers for 13 values of $d$, which proves Theorem F (ii). The set of such $n$ has density above 1\%. The formal statement is an exact lower bound from the first two terms of inclusion and exclusion, about 1.01318\%.
+
+\textbf{简体中文。} 写出 $n = x^2 + p_5(y) + p_6(z)$ 等价于在球面 $s^2 + t^2 + u^2 = 2(6n+1)$ 上找到满足若干同余条件并位于某个锥内的点。若 $d^2 \mid 6n+1$，可直接应用第 \ref{sec:method} 节的方法；我们对 13 个 $d$ 给出旋转覆盖，所得 $n$ 的密度超过 1\%。
+
+\subsection{Walking on one sphere / 同一球面上的游走}\label{sec:walk}
+
+When $6n+1$ has no square divisor greater than 1, for instance when it is prime, there is no smaller sphere to start from. Instead we move between points of the same sphere. Let $A$ be an integer matrix with $A^{\mathsf T} A = p^2 I$. Then $A/p$ is a rotation with rational entries. It sends an integer point $v$ to an integer point when $v$ lies in the right residue classes modulo $p$, and such classes can occur only when $-2(6n+1)$ is a square modulo $p$. This is the source of the conditions in Theorem F (i).
+
+To each point we attach a \textbf{state}: its class modulo 36 and its direction modulo 5 and modulo 13. There are $15 \cdot 91 = 1365$ possible pairs of directions. For each state we list rotations whose image lies in the target cone. Most states are settled at once; others need several moves. Linear inequalities describe the points that escape every listed move, and a Farkas certificate shows that there are none. This works for 1270 pairs directly and for 1351 after at most four further rounds.
+
+The last 14 pairs cannot be settled in this way. The sphere for $n = 11$, with $2(6n+1) = 134$, is an obstruction. Here a third prime helps. For $p \in \{7, 29, 37, 41\}$ the same test succeeds on the remaining pairs combined with the directions modulo $p$, 28378 cases in total. One such prime is enough, hence the words ``at least one of'' in Theorem F (i).
+
+An earlier and simpler walk uses the primes 5, 7, and 13 together and covers $36/455 \approx 7.9\%$ of all $n$. Combined with Dirichlet's theorem, it gives infinitely many primes of the form $6n+1$ with $a(n) > 0$ (\texttt{conjecture1\_\allowbreak infinitely\_\allowbreak many\_\allowbreak primes}).
+
+\textbf{简体中文。} 当 $6n+1$ 无平方因子（例如为素数）时，没有更小的球面可作起点，于是改在同一球面上移动。若整数矩阵 $A$ 满足 $A^{\mathsf T} A = p^2 I$，则 $A/p$ 是有理旋转；当 $v$ 位于适当的模 $p$ 剩余类时，它把整点变为整点，而这样的剩余类仅当 $-2(6n+1)$ 为模 $p$ 平方剩余时才可能出现，这就是定理 F（一）中条件的来源。每个点的状态由其模 36 的类以及模 5、模 13 的方向组成，方向对共 $15 \cdot 91 = 1365$ 个。其中 1270 个可直接处理，再经至多四轮可达 1351 个。余下 14 个受 $n = 11$ 的球面阻碍，需借助第三个素数 $p \in \{7, 29, 37, 41\}$，共检验 28378 种情形。另有使用素数 5、7、13 的较简单游走，覆盖约 7.9\% 的 $n$；结合 Dirichlet 定理可得，存在无穷多个形如 $6n+1$ 的素数使 $a(n) > 0$。
+
+\subsection{What the densities mean / 密度的含义}\label{sec:density}
+
+The condition in Theorem F (i) depends only on $n$ modulo $20016815 = 5 \cdot 7 \cdot 13 \cdot 29 \cdot 37 \cdot 41$. Lean counts the residue classes exactly and finds 3408132 of them, a proportion of $37452/219965 \approx 17.03\%$. Among the classes in which $6n+1$ is coprime to the modulus, the proportion is exactly $15/64$. By the prime number theorem for arithmetic progressions, the same proportion, about 23.4\%, holds among the primes of the form $6n+1$. That last step is standard, but it is not formalized here: the Lean theorem counts residue classes, not primes.
+
+\textbf{简体中文。} 定理 F（一）的条件只依赖于 $n$ 模 20016815 的剩余。Lean 精确计数得 3408132 个剩余类，比例为 $37452/219965 \approx 17.03\%$；在 $6n+1$ 与模互素的剩余类中，比例恰为 $15/64$。由等差数列的素数定理，该比例（约 23.4\%）同样适用于形如 $6n+1$ 的素数；这一步是标准结论，但本项目没有将其形式化，Lean 定理计数的是剩余类而非素数。
+
+\section{Conjectures 3 and 5 / 猜想 3 与猜想 5}\label{sec:c35}
+
+\textbf{Conjecture 3.} For $1 \le k \le 100$ we give an explicit $n$ with $a(n) = k$; the largest is $n = 14696$. The definition of $a$ is a triple sum and is far too slow to evaluate directly. For $k \ge 31$ we supply, for each pair $(y, z)$, the integer square root of $n - p_5(y) - p_6(z)$, and the kernel checks it by comparing squares. That $a$ is unbounded follows from the pigeonhole principle: the number of triples with a bounded sum grows faster than the bound.
+
+\textbf{Conjecture 5.} The conjecture is false at $m = 33$, as shown in PR \texttt{\#15250} \cite{omasun}. This does not affect Theorem D, which concerns $m = 4$ and $m = 5$ on single progressions. For $m = 3$, Conjecture 5 for a given $n$ is the same as Conjecture 1, so Theorem F applies to it. The files also contain further identities of the kind in Table~\ref{tab:instances}, for $m = 7$ and for the values $m = 2w^2 + v^2$ with $2w^2 - v^2 = \pm 1$. They are not used in the main results.
+
+\textbf{简体中文。} 猜想 3：对 $1 \le k \le 100$ 给出使 $a(n) = k$ 的显式 $n$，最大为 14696；为避免直接计算三重和，我们为每对 $(y, z)$ 提供经检验的平方根。$a$ 的无界性由鸽巢原理得出。猜想 5：该猜想在 $m = 33$ 时不成立（PR \texttt{\#15250} \cite{omasun}），但不影响定理 D，后者只涉及 $m = 4$、$m = 5$ 的单个等差数列。$m = 3$ 时，对给定的 $n$，猜想 5 与猜想 1 相同，故定理 F 适用。
+
+\section{Making computations small enough for the kernel / 适合内核的计算}\label{sec:kernel}
+
+The development does not use \texttt{native\_\allowbreak decide}, which would add the Lean compiler to the trusted code. Every finite check is carried out by the kernel, and this shaped the design. Five practices mattered most.
+
+\begin{enumerate}
+\item \textbf{Check, do not search.} Python finds the matrices, witnesses, and weights. Lean contains only the data and a proof that the checking function is correct. An error in the search can make a proof fail, but it cannot make a false statement pass.
+\item \textbf{Use plain recursion.} Checking functions recurse directly on lists. Functions defined by well-founded recursion, with \texttt{termination\_\allowbreak by}, unfold badly in the kernel and were avoided.
+\item \textbf{Pack the data.} The kernel handles large numerals quickly and long lists slowly. In the base table for $m = 4$, each numeral holds 200 witnesses of 21 bits.
+\item \textbf{Split the work.} Large checks are divided into modules that build in parallel, for memory as much as for time. The walk in Section~\ref{sec:walk} uses 13 such parts.
+\item \textbf{Work in the smallest modulus first.} In the walk for 5, 7, and 13, most slots close modulo 12, and only the rest are refined to modulus 36. By the project's count this reduced the cases to check by a factor of about 700.
+\end{enumerate}
+
+\textbf{简体中文。} 本项目不使用 \texttt{native\_\allowbreak decide}，以免把 Lean 编译器纳入可信代码；所有有限检验均由内核完成。最重要的五点经验是：（一）只检验、不搜索：矩阵、见证与权重由 Python 求得，Lean 只含数据与检验函数的正确性证明，搜索出错只会使证明失败，不会使假命题通过；（二）检验函数使用结构递归，避免 \texttt{termination\_\allowbreak by}；（三）把数据压缩进大整数，例如 $m = 4$ 的基表中每个数字含 200 个 21 位见证；（四）把大型检验拆分为可并行编译的模块；（五）先用最小的模处理，仅对剩余情形细化。
+
+\section{What has been verified / 验证范围}\label{sec:trust}
+
+\subsection{Checks / 检验}\label{sec:checks}
+
+The development has 49 proof modules with 34436 lines. Continuous integration on GitHub builds all of them with warnings treated as errors, rejects \texttt{sorry} and \texttt{native\_\allowbreak decide}, and prints the axioms of 157 named theorems. Each depends on at most \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}. The file \texttt{Challenge.\allowbreak lean} restates 18 main theorems without proofs, so that an independent tool can compare them with the proved versions in \texttt{Solution.\allowbreak lean}. Its \texttt{sorry} placeholders are intended, and no proof depends on them.
+
+Python scripts test the certificate files separately (12 tests). They are a cross-check and not part of any proof.
+
+\subsection{Dependence on analysis / 对分析的依赖}\label{sec:analysis}
+
+We traced which parts of Mathlib each theorem uses. The proofs that separate the forms in Section~\ref{sec:genus} do not use real numbers. Every representation theorem in Table~\ref{tab:classical} uses Dirichlet's theorem, whose proof in Mathlib uses real and complex analysis. The theorems on three squares, on three triangular numbers, and on polygonal numbers also use Minkowski's theorem. Theorems A and B and both walks in Section~\ref{sec:walk} inherit both. The \texttt{README} has a table by theorem.
+
+\subsection{AI assistance and review / AI 协助与审阅}\label{sec:ai}
+
+The proofs were developed with assistance from \textbf{Gemini} and \textbf{Google Antigravity}, which were used for numerical searches, drafting, and refactoring, under human direction. \textbf{Claude Code} later assisted with the text of this paper, the metadata, and the dependency trace; it did not write or change any proof in \texttt{proofs/\allowbreak}. No independent human expert has reviewed the formalization. The Lean kernel guarantees that the theorems follow from the axioms. It does not guarantee that the statements express the intended mathematics, so readers should check the definitions, which are short.
+
+\textbf{简体中文。} 本项目含 49 个证明模块，共 34436 行。GitHub 持续集成以警告即错误的方式编译全部模块，拒绝 \texttt{sorry} 与 \texttt{native\_\allowbreak decide}，并列出 157 个定理所依赖的公理，均不超出 \texttt{propext}、\texttt{Classical.\allowbreak choice} 与 \texttt{Quot.\allowbreak sound}。\texttt{Challenge.\allowbreak lean} 仅陈述 18 个主要定理供独立工具比对，其中的 \texttt{sorry} 为有意占位，任何证明都不依赖它们。依赖追踪表明：第 \ref{sec:genus} 节区分二次型的证明不使用实数；表 \ref{tab:classical} 中的各表示定理均使用 Dirichlet 定理，从而依赖实分析与复分析；三平方和、三个三角形数与多边形数定理还使用 Minkowski 定理；定理 A、B 与两种游走同时继承二者。证明在人工指导下借助 \textbf{Gemini} 与 \textbf{Google Antigravity} 完成；\textbf{Claude Code} 其后协助修订本文文字、元数据与依赖追踪，未编写或改动 \texttt{proofs/\allowbreak} 中的任何证明。尚无独立专家审阅本形式化。内核保证定理由公理推出，但不保证命题表述符合原意，读者应自行核对简短的定义。
+
+\section{Related work and open problems / 相关工作与未解问题}\label{sec:related}
+
+\textbf{Sun's conjectures.} Sun \cite{sunpaper} proved that every natural number is $x^2 + p_5(y) + p_6(z)$ when $y$ and $z$ may be negative integers; Conjecture 1 asks for natural numbers. The \texttt{open-math-agents} project \cite{omasun} has formal proofs in Lean 4 of Conjecture 2 for $m \ge 4$ (PRs \texttt{\#16279}, \texttt{\#27384}, \texttt{\#95512}, \texttt{\#110140}, \texttt{\#110705}, \texttt{\#239245}), the counterexample to Conjecture 5, partial results on Conjecture 1 (Table~\ref{tab:compare}), and a quadratic range for Conjecture 4 (PR \texttt{\#292832}). Its description of PR \texttt{\#16279} shows that the earlier proof of Conjecture 2 also uses the form $X^2 + 2Y^2 + 3Z^2$, for $m = 8, 9, 10$. According to PR \texttt{\#288559}, Conjecture 1 has also been checked for all $n \le 10^9$.
+
+\textbf{Classical theorems.} The three-square and polygonal number theorems were formalized earlier in Isabelle/HOL \cite{afp} and in Lean 4 \cite{gon,traverso}; PR \texttt{\#211303} \cite{omaforms} proves the harder direction of the three-square theorem. Full characterizations of $X^2 + 2Y^2 + 3Z^2$ were given in Lean 4 by Kitamura \cite{kitamura} and by Kominers \cite{kominers}. PRs \texttt{\#342411} and \texttt{\#334339} \cite{omaforms} prove regularity of 95 diagonal forms of Jones and Pall, including both forms in Table~\ref{tab:classical}, and \texttt{atlas-lean} PR \texttt{\#32145} \cite{atlas} treats related forms. Our theorems on these two forms cover only the congruence classes stated, which are the ones needed here. They are also available in a separate package \cite{cnt}. For the theory of such forms see Dickson \cite{dickson}.
+
+\textbf{Open problems.} Conjecture 1 remains open when $6n+1$ is a square modulo 35 and modulo 13 and has no square divisor greater than 1. By Theorem B, it is all that is left of Conjecture 2. Conjecture 4 is open above the ranges in Table~\ref{tab:compare}. For Conjecture 5, the question is now for which $m$ it holds.
+
+\textbf{简体中文。} 孙智伟 \cite{sunpaper} 证明了允许 $y$、$z$ 取负整数时的表示定理，猜想 1 则要求自然数。\texttt{open-math-agents} 项目 \cite{omasun} 已在 Lean 4 中形式化 $m \ge 4$ 的猜想 2、猜想 5 的反例、猜想 1 的部分结果以及猜想 4 的一个二次范围；据其说明，猜想 1 已对一切 $n \le 10^9$ 得到验证。三平方和定理与多边形数定理此前已在 Isabelle/HOL \cite{afp} 与 Lean 4 \cite{gon,traverso} 中形式化；$X^2 + 2Y^2 + 3Z^2$ 的完整刻画见 Kitamura \cite{kitamura} 与 Kominers \cite{kominers}；PR \texttt{\#342411} 与 \texttt{\#334339} \cite{omaforms} 证明了包括本文两个型在内的 95 个对角型的正则性。本文关于这两个型的定理仅覆盖所需的同余类。未解问题：$6n+1$ 模 35 与模 13 均为平方且无平方因子时的猜想 1（由定理 B，这也是猜想 2 仅剩的部分）；超出表 \ref{tab:compare} 所列范围的猜想 4；以及猜想 5 究竟对哪些 $m$ 成立。
+
+\section{Status of this version / 版本状态}\label{sec:status}
+
+This is the archival description of version 10.1. The text was reorganized on January 1, 2027, by topic instead of by project phase; the proofs are those of December 31, 2026. The project history is in \texttt{docs/\allowbreak Chronological Research.\allowbreak md}. The earlier Palomar Registry submission of version 5.0.0 was withdrawn, and issue \texttt{\#12029} of \texttt{formal-conjectures} is closed.
+
+\textbf{简体中文。} 本文是 v10.1 的存档说明。文字于 2027 年 1 月 1 日由按阶段编排改为按主题编排，证明仍为 2026 年 12 月 31 日版本。项目历程见 \texttt{docs/\allowbreak Chronological Research.\allowbreak md}。早期 v5.0.0 的 Palomar 提交已撤回，\texttt{formal-conjectures} 的 \texttt{\#12029} 已关闭。
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{sunoeis} Z.-W. Sun, \emph{OEIS A160324}, On-Line Encyclopedia of Integer Sequences (2009). \url{https://oeis.org/A160324}
+\bibitem{sunpaper} Z.-W. Sun, \emph{On universal sums of polygonal numbers}, Sci. China Math. \textbf{58} (2015), 1367--1396; arXiv:0905.0635 (2009). \url{https://arxiv.org/abs/0905.0635}
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures}, file \texttt{FormalConjectures/\allowbreak OEIS/\allowbreak 160324.\allowbreak lean}, commit \texttt{685248b9d6c7d694d8f07fa39723ebd7d4c32768}. Pull request \texttt{\#10965} on Conjecture 5 was approved on Dec 23, 2026, and had not been merged on Jan 1, 2027. \url{https://github.com/google-deepmind/formal-conjectures}
+\bibitem{omasun} \texttt{lefttosolve2/\allowbreak open-math-agents}, Lean 4 proofs for OEIS A160324. Conjecture 2: PRs \texttt{\#16279}, \texttt{\#27384} (Nov 28, 2026), \texttt{\#95512} (Nov 30), \texttt{\#110140}, \texttt{\#110705}, \texttt{\#239245} (Dec 10). Conjecture 5: PR \texttt{\#15250} (Nov 28). Conjecture 1: PRs \texttt{\#288559} (Dec 15) and \texttt{\#409735} (Dec 30). Conjecture 4: PR \texttt{\#292832} (Dec 31). \url{https://github.com/lefttosolve2/open-math-agents}
+\bibitem{yua} Y. Yu, \emph{Sun's Polygonal Number Conjecture Holds for All $m \ge 22$}, Zenodo (Dec 3, 2026). \url{https://doi.org/10.5281/zenodo.24769126}
+\bibitem{yub} Y. Yu, \emph{Sun's Polygonal Number Conjecture Holds for $m \ge 3$ and $0 \le n \le \max\lbrace m(m+1), cm^{2+\eta}\rbrace$}, Zenodo (Dec 3, 2026). \url{https://doi.org/10.5281/zenodo.24803509}
+\bibitem{ranbaixin} \texttt{Ranbaixin/\allowbreak a160324-square-divisors}, Lean proofs for square divisors (Dec 2026). \url{https://github.com/Ranbaixin/a160324-square-divisors}
+\bibitem{mathlib} The mathlib Community, \emph{Mathlib4} (\texttt{v4.\allowbreak 36.\allowbreak 0}). \url{https://github.com/leanprover-community/mathlib4}
+\bibitem{ankeny} N. C. Ankeny, \emph{Sums of three squares}, Proc. Amer. Math. Soc. \textbf{8} (1957), 316--319.
+\bibitem{nathanson} M. B. Nathanson, \emph{A short proof of Cauchy's polygonal number theorem}, Proc. Amer. Math. Soc. \textbf{99} (1987), 22--24.
+\bibitem{dickson} L. E. Dickson, \emph{Modern Elementary Theory of Numbers}, University of Chicago Press (1939).
+\bibitem{afp} Archive of Formal Proofs (Isabelle/HOL), entries \texttt{Three\_\allowbreak Squares} and \texttt{Polygonal\_\allowbreak Number\_\allowbreak Theorem}. \url{https://www.isa-afp.org/entries/Three_Squares.html}, \url{https://www.isa-afp.org/entries/Polygonal_Number_Theorem.html}
+\bibitem{gon} \texttt{arclabs561/\allowbreak geometry-of-numbers}, Lean 4 proofs of three-square and polygonal number results. \url{https://github.com/arclabs561/geometry-of-numbers}
+\bibitem{traverso} J. P. Traverso Gianini, Lean 4 proof of the three-square theorem, Palomar Registry entry \texttt{PALOMAR-2026-11-07-000011}. \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-07-000011&version=1}
+\bibitem{omaforms} \texttt{lefttosolve2/\allowbreak open-math-agents}, Lean 4 proofs on classical ternary forms: PR \texttt{\#211303} (three squares, sufficiency; Dec 6, 2026); PRs \texttt{\#342411} (Dec 23) and \texttt{\#334339} (Dec 30) (regularity of 95 Jones--Pall forms; the final statement of \texttt{\#342411} uses 90 of them). \url{https://github.com/lefttosolve2/open-math-agents}
+\bibitem{kitamura} K. Kitamura, \texttt{lean-eval-conway-schneeberger-fifteen} (Aug 2, 2026). \url{https://github.com/KitaKen1/lean-eval-conway-schneeberger-fifteen}
+\bibitem{kominers} S. D. Kominers, \emph{A Fibonacci Analogue of the Fifteen Theorem}, Hexagon 2611.00357 (Nov 2026). \url{https://hexagonmath.org/2611.00357v1}. Lean 4 code: \url{https://github.com/scduko/Fibonacci-Universality-Criterion}
+\bibitem{atlas} \texttt{facebookresearch/\allowbreak atlas-lean}, PR \texttt{\#32145} (Dec 11, 2026). \url{https://github.com/facebookresearch/atlas-lean/pull/32145}
+\bibitem{cnt} J. Yong Kah Fai (\texttt{yongkahfai}), \emph{ClassicalNumberTheory} (\texttt{v0.\allowbreak 2.\allowbreak 1}, 2026). \url{https://github.com/yongkahfai/lean-classical-number-theory}, Concept DOI \url{https://doi.org/10.5281/zenodo.25778091}
 \end{thebibliography}
+
+\appendix
+
+\section{Proof modules / 证明模块}\label{app:modules}
+
+The 49 modules are in \texttt{proofs/\allowbreak}. Names omit the common prefix \texttt{OeisA160324\_\allowbreak}.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}@{}}
+\caption{Proof modules by topic. / 按主题列出的证明模块}\label{tab:modules}\\
+\toprule
+\textbf{Topic} & \textbf{Section} & \textbf{Modules} & \textbf{Count} & \textbf{Lines} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Topic} & \textbf{Section} & \textbf{Modules} & \textbf{Count} & \textbf{Lines} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Classical theorems & \ref{sec:classical} & \texttt{CauchyPolygonal}, \texttt{DicksonRegular2510}, \texttt{GaussEureka}, \texttt{LegendreThreeSquares}, \texttt{RegularForm123}, \texttt{RegularForm123\_\allowbreak ThreeMulOdd} & 6 & 4690 \\[0.35em]
+Conjecture 2 for $m \ge 4$ & \ref{sec:c2} & \texttt{Conjecture2AllLargeM}, \texttt{Conjecture2M4Complete}, \texttt{Conjecture2M5Complete}, \texttt{Conjecture2M6M7Complete}, \texttt{Conjecture2M4Base\_\allowbreak S1} to \texttt{Conjecture2M4Base\_\allowbreak S4} & 8 & 7655 \\[0.35em]
+Conjecture 4 and early bounds & \ref{sec:c4} & \texttt{MultiLayer}, \texttt{Quadratic}, \texttt{SuperQuadratic}, \texttt{Target1} & 4 & 3768 \\[0.35em]
+Conjecture 1: square divisors & \ref{sec:squarediv} & \texttt{OnePercentDensity}, \texttt{SquareDivisors} & 2 & 4349 \\[0.35em]
+Conjecture 1: walk for 5, 7, 13 & \ref{sec:walk} & \texttt{SplitWalk5713}, \texttt{SplitWalkCore}, \texttt{SplitWalkW4\_\allowbreak S1} to \texttt{SplitWalkW4\_\allowbreak S4} & 6 & 4093 \\[0.35em]
+Conjecture 1: walk for 5, 13 & \ref{sec:walk} & \texttt{SplitWalk513Core}, \texttt{SplitWalk513WStar}, \texttt{SplitWalk513\_\allowbreak 7\_\allowbreak 29\_\allowbreak 37\_\allowbreak 41}, \texttt{SplitWalk513\_\allowbreak K29}, \texttt{SplitWalk513\_\allowbreak K37}, \texttt{SplitWalk513\_\allowbreak K41}, \texttt{SplitWalk513\_\allowbreak K7}, \texttt{SplitWalk513W4\_\allowbreak S1} to \texttt{SplitWalk513W4\_\allowbreak S13} & 20 & 7659 \\[0.35em]
+Conjectures 3 and 5 & \ref{sec:c35} & \texttt{EllipsoidAndC3}, \texttt{M4PositiveDensity}, \texttt{M5PositiveDensity} & 3 & 2222 \\[0.35em]
+\textbf{Total} &  &  & 49 & 34436 \\[0.35em]
+\end{longtable}}
+
+\section{Certificate files / 证书文件}\label{app:certs}
+
+These JSON files in \texttt{certificates/\allowbreak} record the numerical searches. The proofs do not read them; the data that the proofs need is inside the Lean files.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}@{}}
+\caption{Main certificate files. / 主要证书文件}\label{tab:certs}\\
+\toprule
+\textbf{File} & \textbf{Content} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{File} & \textbf{Content} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{phase11\_\allowbreak split\_\allowbreak walk\_\allowbreak 513.\allowbreak json} & Walk for 5 and 13 with 7, 29, 37, 41: 1365 pairs of directions, 110685 matrices modulo 12 and 3942 modulo 36, 28378 triples, 50 Farkas certificates \\[0.35em]
+\texttt{phase10\_\allowbreak m4\_\allowbreak c2\_\allowbreak recon.\allowbreak json} & $m = 4$: cover for $D = 125$ and the base table up to 79239 \\[0.35em]
+\texttt{phase9b\_\allowbreak m67\_\allowbreak recon.\allowbreak json} & $m = 6, 7$: cover for $D = 11951$ with 96 matrices and 288 residue classes \\[0.35em]
+\texttt{phase8\_\allowbreak split\_\allowbreak walk\_\allowbreak 5713.\allowbreak json} & Walk for 5, 7, and 13: 38220 states \\[0.35em]
+\texttt{colab\_\allowbreak phase7\_\allowbreak recon.\allowbreak json} & Covers for 13 square divisors (1047 matrices) and witnesses for Conjecture 3 \\[0.35em]
+\texttt{colab\_\allowbreak phase7b\_\allowbreak m5\_\allowbreak probe.\allowbreak json} & $m = 5$: cover for $D = 299$ with 388 matrices \\[0.35em]
+\texttt{colab\_\allowbreak phase7c\_\allowbreak m4\_\allowbreak probe.\allowbreak json} & $m = 4$, Conjecture 5: cover for $D = 1309$ with 140 matrices and 384 residue classes \\[0.35em]
+\texttt{colab\_\allowbreak phase6\_\allowbreak recon.\allowbreak json} & The chain of 291 steps for Cauchy's theorem \\[0.35em]
+\texttt{colab\_\allowbreak phase5\_\allowbreak multilayer\_\allowbreak recon.\allowbreak json} & Range tests for Conjecture 4 and densities for six square divisors \\[0.35em]
+\texttt{colab\_\allowbreak phase8\_\allowbreak mysteries.\allowbreak json} & A scan for congruence obstructions to Conjecture 5. It tests single moduli only and does not detect the failure at $m = 33$ \\[0.35em]
+\end{longtable}}
+
+\section{Audited theorems / 受审计定理}\label{app:axioms}
+
+The table lists the 157 theorems whose axioms are printed in continuous integration. Names without a mark depend on \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}. A dagger marks those that do not use \texttt{Classical.\allowbreak choice}.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.71\linewidth}@{}}
+\caption{The 157 audited theorems. / 157 个受审计定理}\label{tab:axioms}\\
+\toprule
+\textbf{Module} & \textbf{Theorems} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Module} & \textbf{Theorems} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{GaussEureka} & \texttt{sum\_\allowbreak three\_\allowbreak squares\_\allowbreak of\_\allowbreak mod\_\allowbreak eight\_\allowbreak eq\_\allowbreak three}, \texttt{gauss\_\allowbreak eureka} \\[0.35em]
+\texttt{Target1} & \texttt{three\_\allowbreak polygonal\_\allowbreak decomp}\textsuperscript{\textdagger}, \texttt{completing\_\allowbreak the\_\allowbreak square\_\allowbreak int}, \texttt{weighted\_\allowbreak three\_\allowbreak squares\_\allowbreak int}, \texttt{overlap\_\allowbreak covers\_\allowbreak interval}\textsuperscript{\textdagger}, \texttt{overlap\_\allowbreak covers\_\allowbreak all\_\allowbreak residues}\textsuperscript{\textdagger}, \texttt{conjecture4\_\allowbreak le\_\allowbreak two\_\allowbreak mul}\textsuperscript{\textdagger}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak le\_\allowbreak 40}\textsuperscript{\textdagger}, \texttt{conjecture4\_\allowbreak m4\_\allowbreak le\_\allowbreak 40}\textsuperscript{\textdagger}, \texttt{conjecture2At\_\allowbreak of\_\allowbreak conjecture4At}, \texttt{conjecture2\_\allowbreak le\_\allowbreak two\_\allowbreak mul}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak le\_\allowbreak 40}, \texttt{conjecture2\_\allowbreak m4\_\allowbreak le\_\allowbreak 40} \\[0.35em]
+\texttt{Quadratic} & \texttt{gauss\_\allowbreak eureka\_\allowbreak canonical}, \texttt{eureka\_\allowbreak step\_\allowbreak overlap}, \texttt{conjecture4\_\allowbreak le\_\allowbreak three\_\allowbreak mul\_\allowbreak add\_\allowbreak three}\textsuperscript{\textdagger}, \texttt{conjecture4\_\allowbreak quadratic}, \texttt{conjecture2\_\allowbreak quadratic} \\[0.35em]
+\texttt{SuperQuadratic} & \texttt{canonical\_\allowbreak covers\_\allowbreak of\_\allowbreak six\_\allowbreak perm}\textsuperscript{\textdagger}, \texttt{tri\_\allowbreak split\_\allowbreak mod3}, \texttt{gauss\_\allowbreak eureka\_\allowbreak nonskew}, \texttt{conjecture4\_\allowbreak beyond\_\allowbreak quadratic}, \texttt{eureka\_\allowbreak step\_\allowbreak overlap\_\allowbreak tight}, \texttt{conjecture4\_\allowbreak tight\_\allowbreak interval}, \texttt{conjecture2\_\allowbreak cubic\_\allowbreak exact}, \texttt{conjecture2\_\allowbreak cubic}, \texttt{conjecture4\_\allowbreak infinite\_\allowbreak bands}\textsuperscript{\textdagger}, \texttt{conjecture2\_\allowbreak infinite\_\allowbreak bands}, \texttt{conjecture4\_\allowbreak unbounded}\textsuperscript{\textdagger}, \texttt{conjecture2\_\allowbreak unbounded}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak nine\_\allowbreak mul\_\allowbreak sq\_\allowbreak add\_\allowbreak one}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak three\_\allowbreak mul\_\allowbreak sq\_\allowbreak sub}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak diagonal}\textsuperscript{\textdagger} \\[0.35em]
+\texttt{SquareDivisors} & \texttt{m3\_\allowbreak orthogonal\_\allowbreak sphere\_\allowbreak int}\textsuperscript{\textdagger}, \texttt{m3\_\allowbreak of\_\allowbreak orthogonal\_\allowbreak cone}, \texttt{sum\_\allowbreak three\_\allowbreak squares\_\allowbreak of\_\allowbreak two\_\allowbreak mul\_\allowbreak odd}, \texttt{euler\_\allowbreak rot\_\allowbreak norm\_\allowbreak sq}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 49}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 35}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 49}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 35}, \texttt{exists\_\allowbreak remainder\_\allowbreak dvd\_\allowbreak sq}, \texttt{conjecture2\_\allowbreak buffer\_\allowbreak extend}, \texttt{conjecture4\_\allowbreak slack2\_\allowbreak interval}, \texttt{conjecture2\_\allowbreak quintic}, \texttt{eureka\_\allowbreak step\_\allowbreak overlap\_\allowbreak general}, \texttt{conjecture2\_\allowbreak degree\_\allowbreak tower}, \texttt{conjecture1\_\allowbreak exists\_\allowbreak of\_\allowbreak conjecture4At\_\allowbreak three}, \texttt{conjecture1\_\allowbreak of\_\allowbreak conjecture4At\_\allowbreak three}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 49}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 35} \\[0.35em]
+\texttt{LegendreThreeSquares} & \texttt{sum\_\allowbreak three\_\allowbreak squares\_\allowbreak of\_\allowbreak mod\_\allowbreak eight\_\allowbreak eq\_\allowbreak one\_\allowbreak or\_\allowbreak five}, \texttt{not\_\allowbreak sum\_\allowbreak three\_\allowbreak squares\_\allowbreak of\_\allowbreak four\_\allowbreak pow\_\allowbreak mul\_\allowbreak eight\_\allowbreak add\_\allowbreak seven}, \texttt{legendre\_\allowbreak sum\_\allowbreak three\_\allowbreak squares\_\allowbreak int\_\allowbreak iff}, \texttt{legendre\_\allowbreak sum\_\allowbreak three\_\allowbreak squares\_\allowbreak iff} \\[0.35em]
+\texttt{MultiLayer} & \texttt{rot3\_\allowbreak tri\_\allowbreak balance}, \texttt{skew\_\allowbreak layer\_\allowbreak bridged\_\allowbreak by\_\allowbreak neighbors}\textsuperscript{\textdagger}, \texttt{conjecture4\_\allowbreak beyond\_\allowbreak quadratic\_\allowbreak v4}, \texttt{conjecture2\_\allowbreak cubic\_\allowbreak sharpened}, \texttt{conjecture2\_\allowbreak degree\_\allowbreak tower\_\allowbreak sharpened}, \texttt{conjecture4\_\allowbreak of\_\allowbreak rotation\_\allowbreak cover\_\allowbreak 0split}, \texttt{conjecture4\_\allowbreak of\_\allowbreak rotation\_\allowbreak cover\_\allowbreak 2split}, \texttt{conjecture1\_\allowbreak of\_\allowbreak rotation\_\allowbreak cover\_\allowbreak 0split}, \texttt{conjecture1\_\allowbreak of\_\allowbreak rotation\_\allowbreak cover\_\allowbreak 2split}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 31}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 43}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 53}, \texttt{conjecture4\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 55}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 31}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 43}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 53}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak pos\_\allowbreak density\_\allowbreak 55}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 31}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 43}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 53}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 55}, \texttt{conjecture1\_\allowbreak of\_\allowbreak dvd\_\allowbreak union\_\allowbreak phase5}, \texttt{conjecture1\_\allowbreak union\_\allowbreak density\_\allowbreak gt\_\allowbreak quarter\_\allowbreak percent} \\[0.35em]
+\texttt{CauchyPolygonal} & \texttt{cauchy\_\allowbreak triangular}, \texttt{cauchy\_\allowbreak square}, \texttt{nathanson\_\allowbreak cauchy\_\allowbreak lemma}, \texttt{cauchy\_\allowbreak strong\_\allowbreak large}, \texttt{cauchy\_\allowbreak strong\_\allowbreak small}\textsuperscript{\textdagger}, \texttt{cauchy\_\allowbreak polygonal\_\allowbreak strong}, \texttt{cauchy\_\allowbreak polygonal\_\allowbreak number\_\allowbreak theorem} \\[0.35em]
+\texttt{EllipsoidAndC3} & \texttt{a\_\allowbreak eq\_\allowbreak aFast}, \texttt{conjecture3\_\allowbreak le\_\allowbreak 30}, \texttt{conjecture3\_\allowbreak a\_\allowbreak unbounded}, \texttt{conjecture5\_\allowbreak m3\_\allowbreak of\_\allowbreak dvd\_\allowbreak union\_\allowbreak phase5}, \texttt{conjecture5\_\allowbreak infinite\_\allowbreak diagonal}\textsuperscript{\textdagger}, \texttt{conjecture5\_\allowbreak unbounded}\textsuperscript{\textdagger}, \texttt{cayley\_\allowbreak ellipsoid\_\allowbreak norm\_\allowbreak eq}, \texttt{cayley\_\allowbreak ellipsoid\_\allowbreak vec\_\allowbreak norm\_\allowbreak eq}\textsuperscript{\textdagger}, \texttt{m4\_\allowbreak reduced\_\allowbreak ellipsoid\_\allowbreak int}, \texttt{m4\_\allowbreak of\_\allowbreak reduced\_\allowbreak ellipsoid}, \texttt{conjecture5\_\allowbreak m4\_\allowbreak cayley\_\allowbreak lift}, \texttt{conjecture5\_\allowbreak m4\_\allowbreak nondiagonal\_\allowbreak family}, \texttt{conjecture5\_\allowbreak cayley\_\allowbreak lift\_\allowbreak general}, \texttt{m5\_\allowbreak orthogonal\_\allowbreak sphere\_\allowbreak int}, \texttt{m5\_\allowbreak of\_\allowbreak orthogonal\_\allowbreak cone}, \texttt{m5\_\allowbreak sphere\_\allowbreak exists}, \texttt{conjecture5\_\allowbreak m5\_\allowbreak euler\_\allowbreak lift} \\[0.35em]
+\texttt{OnePercentDensity} & \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 23}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 25}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 29}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 37}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 41}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 47}, \texttt{conjecture1\_\allowbreak pos\_\allowbreak density\_\allowbreak 59}, \texttt{conjecture1\_\allowbreak of\_\allowbreak dvd\_\allowbreak union\_\allowbreak one\_\allowbreak percent}, \texttt{conjecture5\_\allowbreak m3\_\allowbreak of\_\allowbreak dvd\_\allowbreak union\_\allowbreak one\_\allowbreak percent}, \texttt{conjecture1\_\allowbreak bonf2\_\allowbreak gt\_\allowbreak one\_\allowbreak percent}, \texttt{conjecture3\_\allowbreak le\_\allowbreak 100} \\[0.35em]
+\texttt{M5PositiveDensity} & \texttt{conjecture5\_\allowbreak m5\_\allowbreak pos\_\allowbreak density\_\allowbreak 299}, \texttt{conjecture4\_\allowbreak m5\_\allowbreak pos\_\allowbreak density\_\allowbreak 299}, \texttt{conjecture2\_\allowbreak m5\_\allowbreak pos\_\allowbreak density\_\allowbreak 299} \\[0.35em]
+\texttt{DicksonRegular2510} & \texttt{genus\_\allowbreak 2\_\allowbreak 5\_\allowbreak 10\_\allowbreak represents\_\allowbreak diag}, \texttt{dickson\_\allowbreak 2\_\allowbreak 5\_\allowbreak 10\_\allowbreak of\_\allowbreak mod\_\allowbreak 40} \\[0.35em]
+\texttt{M4PositiveDensity} & \texttt{m4\_\allowbreak regular\_\allowbreak ellipsoid\_\allowbreak int}, \texttt{m4\_\allowbreak of\_\allowbreak regular\_\allowbreak cone}, \texttt{conjecture5\_\allowbreak m4\_\allowbreak pos\_\allowbreak density\_\allowbreak 1309}, \texttt{conjecture4\_\allowbreak m4\_\allowbreak pos\_\allowbreak density\_\allowbreak 1309}, \texttt{conjecture2\_\allowbreak m4\_\allowbreak pos\_\allowbreak density\_\allowbreak 1309} \\[0.35em]
+\texttt{Conjecture2M5Complete} & \texttt{poly9\_\allowbreak add\_\allowbreak poly10\_\allowbreak surj\_\allowbreak mod\_\allowbreak 89401}, \texttt{conjecture2\_\allowbreak m5\_\allowbreak all\_\allowbreak nat}, \texttt{pell\_\allowbreak orthogonal\_\allowbreak sphere\_\allowbreak identity}\textsuperscript{\textdagger}, \texttt{m7\_\allowbreak orthogonal\_\allowbreak sphere\_\allowbreak int}, \texttt{m7\_\allowbreak sphere\_\allowbreak exists} \\[0.35em]
+\texttt{SplitWalkCore} & \texttt{m3\_\allowbreak of\_\allowbreak two\_\allowbreak wall\_\allowbreak cone}, \texttt{SplitWalk5713.\allowbreak tangent\_\allowbreak line\_\allowbreak sound} \\[0.35em]
+\texttt{SplitWalk5713} & \texttt{conjecture5\_\allowbreak m3\_\allowbreak split\_\allowbreak 5\_\allowbreak 7\_\allowbreak 13}, \texttt{conjecture1\_\allowbreak split\_\allowbreak 5\_\allowbreak 7\_\allowbreak 13}, \texttt{conjecture1\_\allowbreak infinitely\_\allowbreak many\_\allowbreak primes} \\[0.35em]
+\texttt{Conjecture2AllLargeM} & \texttt{symmetric\_\allowbreak pairing\_\allowbreak pair}\textsuperscript{\textdagger}, \texttt{conjecture2\_\allowbreak large\_\allowbreak ge\_\allowbreak 13}, \texttt{conjecture2\_\allowbreak all\_\allowbreak m\_\allowbreak ge\_\allowbreak 20}, \texttt{conjecture2\_\allowbreak all\_\allowbreak m\_\allowbreak ge\_\allowbreak 8}, \texttt{conjecture2\_\allowbreak m5\_\allowbreak and\_\allowbreak all\_\allowbreak ge\_\allowbreak 8} \\[0.35em]
+\texttt{RegularForm123} & \texttt{genus\_\allowbreak 1\_\allowbreak 2\_\allowbreak 3\_\allowbreak represents\_\allowbreak diag}, \texttt{regular\_\allowbreak 1\_\allowbreak 2\_\allowbreak 3\_\allowbreak of\_\allowbreak mod\_\allowbreak 24} \\[0.35em]
+\texttt{Conjecture2M6M7Complete} & \texttt{subtriple\_\allowbreak 8\_\allowbreak 10\_\allowbreak 11\_\allowbreak pos\_\allowbreak density\_\allowbreak 11951}, \texttt{poly9\_\allowbreak add\_\allowbreak poly12\_\allowbreak surj\_\allowbreak mod\_\allowbreak 142826401}, \texttt{conjecture2\_\allowbreak m6\_\allowbreak all\_\allowbreak nat}, \texttt{conjecture2\_\allowbreak m7\_\allowbreak all\_\allowbreak nat}, \texttt{conjecture2\_\allowbreak all\_\allowbreak m\_\allowbreak ge\_\allowbreak 5} \\[0.35em]
+\texttt{RegularForm123\_\allowbreak ThreeMulOdd} & \texttt{regular\_\allowbreak 1\_\allowbreak 2\_\allowbreak 3\_\allowbreak of\_\allowbreak three\_\allowbreak mul\_\allowbreak odd} \\[0.35em]
+\texttt{Conjecture2M4Complete} & \texttt{subtriple\_\allowbreak 5\_\allowbreak 6\_\allowbreak 8\_\allowbreak pos\_\allowbreak density\_\allowbreak 125}, \texttt{poly7\_\allowbreak surj\_\allowbreak mod\_\allowbreak 15625}, \texttt{conjecture2\_\allowbreak m4\_\allowbreak all\_\allowbreak nat}, \texttt{conjecture2\_\allowbreak all\_\allowbreak m\_\allowbreak ge\_\allowbreak 4}, \texttt{conjecture2\_\allowbreak iff\_\allowbreak conjecture1} \\[0.35em]
+\texttt{SplitWalk513\_\allowbreak 7\_\allowbreak 29\_\allowbreak 37\_\allowbreak 41} & \texttt{conjecture5\_\allowbreak m3\_\allowbreak split\_\allowbreak 5\_\allowbreak 13\_\allowbreak killers\_\allowbreak 7\_\allowbreak 29\_\allowbreak 37\_\allowbreak 41}, \texttt{conjecture1\_\allowbreak split\_\allowbreak 5\_\allowbreak 13\_\allowbreak killers\_\allowbreak 7\_\allowbreak 29\_\allowbreak 37\_\allowbreak 41}, \texttt{conjecture2\_\allowbreak m3\_\allowbreak split\_\allowbreak 5\_\allowbreak 13\_\allowbreak killers\_\allowbreak 7\_\allowbreak 29\_\allowbreak 37\_\allowbreak 41}, \texttt{conjecture1\_\allowbreak split\_\allowbreak 5\_\allowbreak 13\_\allowbreak nat\_\allowbreak density}, \texttt{conjecture1\_\allowbreak split\_\allowbreak 5\_\allowbreak 13\_\allowbreak prime\_\allowbreak density} \\[0.35em]
+\end{longtable}}
 
 \end{document}

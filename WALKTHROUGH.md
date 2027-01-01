@@ -4,7 +4,7 @@
 **Repository:** <https://github.com/yongkahfai/Conjecture-A160324>  
 **Zenodo Concept DOI:** <https://doi.org/10.5281/zenodo.25709353>
 
-For the bilingual (English / 简体中文) monograph (`v10.1`), research chronicle, standalone Reservoir-ready classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.2.1`, Concept DOI [`10.5281/zenodo.25778091`](https://doi.org/10.5281/zenodo.25778091)), and classical packaging reference plan, see:
+For the bilingual (English / 简体中文) whitepaper (`v10.1`), research chronicle, standalone Reservoir-ready classical package ([`lean-classical-number-theory`](https://github.com/yongkahfai/lean-classical-number-theory), `v0.2.1`, Concept DOI [`10.5281/zenodo.25778091`](https://doi.org/10.5281/zenodo.25778091)), and classical packaging reference plan, see:
 - [docs/WHITEPAPER_A160324_BILINGUAL.md](docs/WHITEPAPER_A160324_BILINGUAL.md) (`v10.1`)
 - [docs/WHITEPAPER_A160324_BILINGUAL.tex](docs/WHITEPAPER_A160324_BILINGUAL.tex) (`v10.1`)
 - [docs/WHITEPAPER_A160324_BILINGUAL.pdf](docs/WHITEPAPER_A160324_BILINGUAL.pdf) (`v10.1`)
