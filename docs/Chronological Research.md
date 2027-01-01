@@ -446,7 +446,7 @@ Zero `.lean` files were edited; both scripts are archived under `colab_jobs/` wi
 - `gauss_eureka`, `legendre_sum_three_squares_iff`, `nathanson_cauchy_lemma`, and `cauchy_polygonal_number_theorem` use both Dirichlet's and Minkowski's theorems. The soundness lemmas of the split-prime walk reach `Real` only through Mathlib's norm on `ℤ`.
 - For the split-prime and Conjecture 2 headline theorems, whose modules were not compiled on the tracing machine, the dependencies were read from the lemmas their source calls.
 - Added earlier formalizations of the classical foundation theorems to `README.md`, `formalization.yaml`, and the whitepaper, separate from the prior work on the A160324 conjectures.
-- The whitepaper `.md` and `.tex` were updated. No XeLaTeX installation was available, so `docs/WHITEPAPER_A160324_BILINGUAL.pdf` still shows the text of 2026-12-31 until it is rebuilt.
+- The whitepaper `.md` and `.tex` were updated, and `docs/WHITEPAPER_A160324_BILINGUAL.pdf` (23 pages) was rebuilt from the `.tex` with three XeLaTeX passes on Colab (`OVERFULL_COUNT=0`, `UNDEFINED_WARNINGS=0`).
 
 ---
 
