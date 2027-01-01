@@ -42,7 +42,7 @@ Thus $p_3$ gives the triangular numbers, $p_4(x) = x^2$ the squares, $p_5$ the p
 
 Three links between them matter below. For $m = 3$, Conjectures 1, 2, and 4 are the same statement. Conjecture 4 at $(m,n)$ implies Conjecture 2 at $(m,n)$: since $p_k(0) = 0$ and $p_k(1) = 1$, the remainder $r \le m-3$ can be written as $r$ ones among the other $m-3$ summands. And Conjecture 5 asks for the remainder $r = 0$.
 
-**简体中文。** 对 $k \ge 3$ 与自然数 $x$，第 $x$ 个 $k$ 边形数为 $p_k(x) = (k-2)x(x-1)/2 + x$。记 $a(n)$ 为满足 $n = x^2 + p_5(y) + p_6(z)$ 的自然数三元组个数。五个猜想及其现状见表 1；Lean 定义逐字采用 `formal-conjectures` 仓库 [3]。三点联系需要注意：$m = 3$ 时猜想 1、2、4 是同一命题；由 $p_k(0) = 0$、$p_k(1) = 1$，猜想 4 在 $(m,n)$ 处成立即推出猜想 2 在 $(m,n)$ 处成立；猜想 5 要求余项 $r = 0$。
+**简体中文。** 对 $k \ge 3$ 与自然数 $x$，第 $x$ 个 $k$ 边形数为 $p_k(x) = (k-2)x(x-1)/2 + x$。记 $a(n)$ 为满足 $n = x^2 + p_5(y) + p_6(z)$ 的自然数三元组个数。五个猜想及其现状见表 1；Lean 定义逐字采用 `formal-conjectures` 仓库 [3]。三点联系需要注意： $m = 3$ 时猜想 1、2、4 是同一命题；由 $p_k(0) = 0$、 $p_k(1) = 1$，猜想 4 在 $(m,n)$ 处成立即推出猜想 2 在 $(m,n)$ 处成立；猜想 5 要求余项 $r = 0$。
 
 ### 1.2 Main results / 主要结果
 
@@ -62,7 +62,7 @@ Each theorem below is proved in Lean. The name of its formal statement is given 
 
 Case (i) of Theorem F describes $37452/219965 \approx 17.03$% of all $n$. The classical theorems on which these results rest are listed in Section 3.
 
-**简体中文。** 定理 A：对一切 $m \ge 4$ 与一切 $n$，猜想 2 成立。定理 B：完整的猜想 2 等价于猜想 1。定理 C：对一切 $m > 2$ 与 $n \le m(m+3)$，猜想 4 成立。定理 D：$1309^2 k + 671113$ 均可写成 $p_5 + p_6 + p_7$，$299^2 k + 61090$ 均可写成 $p_6 + p_7 + p_8$。定理 E：$1 \le k \le 100$ 均为 $a$ 的取值，且 $a$ 无界。定理 F：在以下两种情形下 $a(n) > 0$：（一）$-2(6n+1)$ 模 5、模 13 以及模 7、29、37、41 中至少一个为非零平方剩余；（二）$6n+1$ 被所列 13 个 $d$ 之一的平方整除。情形（一）约占全体自然数的 17.03%。
+**简体中文。** 定理 A：对一切 $m \ge 4$ 与一切 $n$，猜想 2 成立。定理 B：完整的猜想 2 等价于猜想 1。定理 C：对一切 $m > 2$ 与 $n \le m(m+3)$，猜想 4 成立。定理 D： $1309^2 k + 671113$ 均可写成 $p_5 + p_6 + p_7$， $299^2 k + 61090$ 均可写成 $p_6 + p_7 + p_8$。定理 E： $1 \le k \le 100$ 均为 $a$ 的取值，且 $a$ 无界。定理 F：在以下两种情形下 $a(n) > 0$：（一） $-2(6n+1)$ 模 5、模 13 以及模 7、29、37、41 中至少一个为非零平方剩余；（二） $6n+1$ 被所列 13 个 $d$ 之一的平方整除。情形（一）约占全体自然数的 17.03%。
 
 ### 1.3 What was known before / 与先行工作的比较
 
@@ -135,7 +135,7 @@ A = \begin{pmatrix} N & 0 & 1 \\ 0 & 2s & b \\ 1 & b & c \end{pmatrix}, \qquad c
 
 Here $s$ is a prime chosen by Dirichlet's theorem so that $c$ is an integer, which quadratic reciprocity allows. A positive definite integer matrix of determinant 1 in dimension 3 is equivalent to the identity. We prove this with Minkowski's theorem, which gives a vector of length 1. This yields sums of three squares. Similar matrices treat $N \equiv 3 \pmod 8$ and $N$ twice an odd number. Removing factors of 4 then completes Legendre's theorem. Gauss's theorem is the case $N = 8Q + 3$.
 
-**简体中文。** 各表示定理均沿用 Ankeny 的思路 [9]：为证明行列式为 $\delta$ 的型 $q$ 表示 $M$，构造行列式同为 $\delta$、左上角元素为 $M$ 的正定整数对称矩阵 $A$；若 $A$ 与 $q$ 的矩阵等价，则 $q$ 表示 $M$。构造所需的素数由 Dirichlet 定理给出，整除条件由二次互反律保证。$\delta = 1$ 时用 Minkowski 定理证明 $A$ 等价于单位矩阵，由此得到三平方和定理；取 $N = 8Q + 3$ 即得高斯定理。
+**简体中文。** 各表示定理均沿用 Ankeny 的思路 [9]：为证明行列式为 $\delta$ 的型 $q$ 表示 $M$，构造行列式同为 $\delta$、左上角元素为 $M$ 的正定整数对称矩阵 $A$；若 $A$ 与 $q$ 的矩阵等价，则 $q$ 表示 $M$。构造所需的素数由 Dirichlet 定理给出，整除条件由二次互反律保证。 $\delta = 1$ 时用 Minkowski 定理证明 $A$ 等价于单位矩阵，由此得到三平方和定理；取 $N = 8Q + 3$ 即得高斯定理。
 
 ### 3.2 Telling two forms apart / 区分两个型
 
@@ -151,7 +151,7 @@ This does not change when $G$ is replaced by an equivalent matrix. The matrix $\
 
 The form $2X^2 + 5Y^2 + 10Z^2$, of determinant 100, is handled in the same way. The bound is $27 m_1^3 \le 6400$, so $m_1 \le 6$, and conditions modulo 5 and 8 leave only $\mathrm{diag}(2,5,10)$. These two proofs do not use Minkowski's theorem.
 
-**简体中文。** 行列式大于 1 时，同一行列式可对应多个型。以行列式为 6 的 $X^2 + 2Y^2 + 3Z^2$ 为例：Hermite 界给出 $27 m_1^3 \le 384$，故 $m_1 \le 2$；由奇偶性排除 $m_1 = 2$ 后，只剩 $\mathrm{diag}(1,2,3)$ 与 $\mathrm{diag}(1,1,6)$。模 8 无法区分二者，因为 $11 = 2^2 + 1^2 + 6 \cdot 1^2$。我们改用模 3 性质 $P$：存在 $v$ 使 $v^{\mathsf T} G v \equiv 0$ 而 $Gv \not\equiv 0 \pmod 3$。该性质在等价变换下不变；$\mathrm{diag}(1,1,6)$ 不具有它，而 Ankeny 矩阵取 $v = (1,1,0)$ 即具有它，故后者必等价于 $\mathrm{diag}(1,2,3)$。行列式为 100 的 $2X^2 + 5Y^2 + 10Z^2$ 可类似处理。这两个证明不使用 Minkowski 定理。
+**简体中文。** 行列式大于 1 时，同一行列式可对应多个型。以行列式为 6 的 $X^2 + 2Y^2 + 3Z^2$ 为例：Hermite 界给出 $27 m_1^3 \le 384$，故 $m_1 \le 2$；由奇偶性排除 $m_1 = 2$ 后，只剩 $\mathrm{diag}(1,2,3)$ 与 $\mathrm{diag}(1,1,6)$。模 8 无法区分二者，因为 $11 = 2^2 + 1^2 + 6 \cdot 1^2$。我们改用模 3 性质 $P$：存在 $v$ 使 $v^{\mathsf T} G v \equiv 0$ 而 $Gv \not\equiv 0 \pmod 3$。该性质在等价变换下不变； $\mathrm{diag}(1,1,6)$ 不具有它，而 Ankeny 矩阵取 $v = (1,1,0)$ 即具有它，故后者必等价于 $\mathrm{diag}(1,2,3)$。行列式为 100 的 $2X^2 + 5Y^2 + 10Z^2$ 可类似处理。这两个证明不使用 Minkowski 定理。
 
 ### 3.3 Cauchy's theorem / 柯西定理
 
@@ -163,7 +163,7 @@ T_{x_1} + T_{x_2} + T_{x_3} + T_{x_4} = a, \qquad x_1 + x_2 + x_3 + x_4 = b .
 
 This is `nathanson_cauchy_lemma`; it rests on the three-square theorem. Since $p_k(x) = (k-2)T_x + x$, the sum of four $k$-gonal numbers is then $(k-2)a + b$. The other $k - 4$ summands take the values 0 and 1, and a suitable choice of $a$ and $b$ settles all $n \ge 141(k-2)$. The range $n \le 145(k-2)$ is covered by a chain of 291 explicit steps that the kernel checks.
 
-**简体中文。** 依 Nathanson 的方法 [10]，当奇数 $b$ 满足 $b^2 < 8a + 4b$ 与 $6a < b^2 - b + 4$ 时，存在四个自然数，其 $T_{x_i}$ 之和为 $a$、自身之和为 $b$。由 $p_k(x) = (k-2)T_x + x$，四个 $k$ 边形数之和为 $(k-2)a + b$，适当选取 $a$、$b$ 即可处理 $n \ge 141(k-2)$；$n \le 145(k-2)$ 的部分由内核检验的 291 步显式链覆盖。
+**简体中文。** 依 Nathanson 的方法 [10]，当奇数 $b$ 满足 $b^2 < 8a + 4b$ 与 $6a < b^2 - b + 4$ 时，存在四个自然数，其 $T_{x_i}$ 之和为 $a$、自身之和为 $b$。由 $p_k(x) = (k-2)T_x + x$，四个 $k$ 边形数之和为 $(k-2)a + b$，适当选取 $a$、 $b$ 即可处理 $n \ge 141(k-2)$； $n \le 145(k-2)$ 的部分由内核检验的 291 步显式链覆盖。
 
 ## 4. The method / 方法
 
@@ -232,7 +232,7 @@ Table 5 lists the progressions proved in this way. In each row, substituting $N 
 
 The third and fourth rows are Theorem D. The last row is Theorem F (ii).
 
-**简体中文。** 配方把三个多边形数之和化为带权的三平方和；反之，只要坐标满足若干同余条件且非负，就能还原出自然数 $x_i$。表示定理给出的向量未必满足这些条件，因此我们利用相似变换获得更多候选：若 $6N + 3 = D^2 M$，$v_0$ 表示 $M$，且 $R$ 满足 $q(Rv) = D^2 q(v)$，则 $Rv_0$ 表示 $D^2 M$。同余条件只依赖于 $v_0$ 模一个小整数的剩余；不等式是线性的，在锥的三条棱上成立即在整个锥上成立。因此，对每个小锥与每个剩余类检验有限个矩阵，就能证明关于无穷多个 $N$ 的命题。上文的例子取 $N = 7812$、$D = 125$、$M = 3$，可手工核对 $p_5(71) + p_6(2) + p_8(10) = 7812$。完整证书含 128 个矩阵、16 个锥与 96 个剩余类。表 5 汇总由此证明的各等差数列，其中第三、四行即定理 D，末行即定理 F（二）。
+**简体中文。** 配方把三个多边形数之和化为带权的三平方和；反之，只要坐标满足若干同余条件且非负，就能还原出自然数 $x_i$。表示定理给出的向量未必满足这些条件，因此我们利用相似变换获得更多候选：若 $6N + 3 = D^2 M$， $v_0$ 表示 $M$，且 $R$ 满足 $q(Rv) = D^2 q(v)$，则 $Rv_0$ 表示 $D^2 M$。同余条件只依赖于 $v_0$ 模一个小整数的剩余；不等式是线性的，在锥的三条棱上成立即在整个锥上成立。因此，对每个小锥与每个剩余类检验有限个矩阵，就能证明关于无穷多个 $N$ 的命题。上文的例子取 $N = 7812$、 $D = 125$、 $M = 3$，可手工核对 $p_5(71) + p_6(2) + p_8(10) = 7812$。完整证书含 128 个矩阵、16 个锥与 96 个剩余类。表 5 汇总由此证明的各等差数列，其中第三、四行即定理 D，末行即定理 F（二）。
 
 ## 5. Conjecture 2 for all $m \ge 4$ / 一切 $m \ge 4$ 的猜想 2
 
@@ -248,7 +248,7 @@ We need $n = p_5(x) + p_6(y) + p_7(z) + p_8(w)$. The proof has three steps.
 
 **Small $n$.** The same table covers every $n \le 1117$ except 4, 25, 82, 95, 130, 164, 206, and 1117. For these eight numbers we give four summands with $z = 1$ directly.
 
-**简体中文。** 需证 $n = p_5(x) + p_6(y) + p_7(z) + p_8(w)$。（一）$n$ 较大时：$p_7$ 模 5 的任意次幂为双射，故可取 $z < 15625$ 使 $n - p_7(z) \equiv 7812 \pmod{15625}$；当 $n \ge 610257816$ 时，差为 $15625k + 7812$，由上一节可写成 $p_5 + p_6 + p_8$。（二）中间范围：减去使余数不小于 1118 的最大 $p_7(z)$，余数至多为 79239，而 1118 至 79239 的每个数均由内核查表验证。（三）$n \le 1117$ 时同一张表仍适用，仅有 8 个例外，逐一给出 $z = 1$ 的表示。
+**简体中文。** 需证 $n = p_5(x) + p_6(y) + p_7(z) + p_8(w)$。（一） $n$ 较大时： $p_7$ 模 5 的任意次幂为双射，故可取 $z < 15625$ 使 $n - p_7(z) \equiv 7812 \pmod{15625}$；当 $n \ge 610257816$ 时，差为 $15625k + 7812$，由上一节可写成 $p_5 + p_6 + p_8$。（二）中间范围：减去使余数不小于 1118 的最大 $p_7(z)$，余数至多为 79239，而 1118 至 79239 的每个数均由内核查表验证。（三） $n \le 1117$ 时同一张表仍适用，仅有 8 个例外，逐一给出 $z = 1$ 的表示。
 
 ### 5.2 The cases $m = 5, 6, 7$ / 情形 $m = 5, 6, 7$
 
@@ -258,7 +258,7 @@ For $m = 5$ the summands are $p_6, \dots, p_{10}$. The progression $299^2 k + 61
 
 For $m = 6$ and $m = 7$ the summands are $p_7, \dots, p_{12}$ and $p_8, \dots, p_{14}$. Both lists contain 8, 10, and 11, and also 9 and 12. One progression therefore serves both cases: $11951^2 k + 82323549$ is covered by $p_8 + p_{10} + p_{11}$, and $p_9(x) + p_{12}(y)$ reaches every residue class modulo $11951^2$. This settles all $n$ above about $1.73 \times 10^{17}$. Below that, we start from a table of small cases and add one summand at a time. Each new summand raises the covered range roughly to its square, so three steps reach $5.8 \times 10^{17}$ for $m = 6$ and $8.1 \times 10^{17}$ for $m = 7$.
 
-**简体中文。** $m = 5, 6, 7$ 仍用同样三步，只是自由项更多。$m = 5$ 时，$p_6 + p_7 + p_8$ 覆盖 $299^2 k + 61090$，而 $p_9 + p_{10}$ 遍历模 $299^2$ 的全部剩余类。$m = 6$ 与 $m = 7$ 共用一个等差数列：$p_8 + p_{10} + p_{11}$ 覆盖 $11951^2 k + 82323549$，$p_9 + p_{12}$ 遍历模 $11951^2$ 的全部剩余类，由此处理约 $1.73 \times 10^{17}$ 以上的一切 $n$。以下的部分从小范围的表出发逐次添加一个加项，每次大致把覆盖范围平方，三步即可越过该界。
+**简体中文。** $m = 5, 6, 7$ 仍用同样三步，只是自由项更多。 $m = 5$ 时， $p_6 + p_7 + p_8$ 覆盖 $299^2 k + 61090$，而 $p_9 + p_{10}$ 遍历模 $299^2$ 的全部剩余类。 $m = 6$ 与 $m = 7$ 共用一个等差数列： $p_8 + p_{10} + p_{11}$ 覆盖 $11951^2 k + 82323549$， $p_9 + p_{12}$ 遍历模 $11951^2$ 的全部剩余类，由此处理约 $1.73 \times 10^{17}$ 以上的一切 $n$。以下的部分从小范围的表出发逐次添加一个加项，每次大致把覆盖范围平方，三步即可越过该界。
 
 ### 5.3 The cases $m \ge 8$ / 情形 $m \ge 8$
 
@@ -276,7 +276,7 @@ The right side does not depend on $i$. Four such pairs use eight summands, which
 
 and the lemma in Section 3.3 lets us prescribe both sums within its limits. Two of the remaining $m - 8$ summands take the input 0 or 2, the others take 0 or 1, and together they fill the gaps. This proves Conjecture 2 for $m \ge 13$ and $n \ge 650(3m-3)$. Smaller $n$ are covered by the bounds in Section 5.5 when $m \ge 20$, and by tables for $8 \le m \le 19$. For $m \ge 20$ no table is needed.
 
-**简体中文。** $m \ge 8$ 时无需旋转覆盖。将加项由外向内配对，有 $p_{m+1+i}(x) + p_{2m-i}(x) = (3m-3)T_x + 2x$，右端与 $i$ 无关。四对共用八个加项，这正是论证从 $m = 8$ 开始的原因；第 3.3 节的引理可同时指定 $\sum T_{x_i}$ 与 $\sum x_i$，其余加项取很小的值以填补空隙。由此得到 $m \ge 13$、$n \ge 650(3m-3)$ 的情形；较小的 $n$ 在 $m \ge 20$ 时由第 5.5 节的界处理，在 $8 \le m \le 19$ 时由表处理。
+**简体中文。** $m \ge 8$ 时无需旋转覆盖。将加项由外向内配对，有 $p_{m+1+i}(x) + p_{2m-i}(x) = (3m-3)T_x + 2x$，右端与 $i$ 无关。四对共用八个加项，这正是论证从 $m = 8$ 开始的原因；第 3.3 节的引理可同时指定 $\sum T_{x_i}$ 与 $\sum x_i$，其余加项取很小的值以填补空隙。由此得到 $m \ge 13$、 $n \ge 650(3m-3)$ 的情形；较小的 $n$ 在 $m \ge 20$ 时由第 5.5 节的界处理，在 $8 \le m \le 19$ 时由表处理。
 
 ### 5.4 The equivalence / 等价定理
 
@@ -294,7 +294,7 @@ n \le 4m \lfloor m/8 \rfloor^{2^t} \qquad \text{whenever } m \ge \max\bigl(128,\
 
 The last bound improves an earlier one, $32m \lfloor m/64 \rfloor^{2^t}$, by a factor of about $8^{2^t - 1}$, which is 8, 512, and 2097152 for $t = 1, 2, 3$. All of them come from one idea. If three summands with a small remainder cover an interval, adding one more summand covers a much longer interval, because consecutive values of $p_k$ are close together compared with their size.
 
-**简体中文。** 在定理 A 完成之前，项目已对依赖于 $m$ 的范围证明了猜想 2。其中 $n \le m(m+1)$（$m > 2$）与 $n \le \lfloor m^5/32 \rfloor$（$m \ge 40$）仍用于最终证明；$n \le m^3$（$m \ge 14$）与上式的塔形界已被定理 A 取代，仅作为独立定理保留。后者比旧界 $32m \lfloor m/64 \rfloor^{2^t}$ 约大 $8^{2^t-1}$ 倍，即 $t = 1, 2, 3$ 时分别为 8、512 与 2097152 倍。
+**简体中文。** 在定理 A 完成之前，项目已对依赖于 $m$ 的范围证明了猜想 2。其中 $n \le m(m+1)$（ $m > 2$）与 $n \le \lfloor m^5/32 \rfloor$（ $m \ge 40$）仍用于最终证明； $n \le m^3$（ $m \ge 14$）与上式的塔形界已被定理 A 取代，仅作为独立定理保留。后者比旧界 $32m \lfloor m/64 \rfloor^{2^t}$ 约大 $8^{2^t-1}$ 倍，即 $t = 1, 2, 3$ 时分别为 8、512 与 2097152 倍。
 
 ## 6. Conjecture 4 for $n \le m(m+3)$ / $n \le m(m+3)$ 的猜想 4
 
@@ -314,7 +314,7 @@ p_{m+1}(a) + p_{m+2}(3) = m^2 + 2m + a + 3 .
 
 The files also contain infinite families for Conjecture 4 beyond this range, such as the intervals from $3mT_k + 3k$ to $3mT_k + 3k + m - 3$ for every $k$.
 
-**简体中文。** 记 $Q = T_{x_1} + T_{x_2} + T_{x_3}$，则三项之和为 $(m-1)Q + (T_{x_2} + 2T_{x_3}) + (x_1 + x_2 + x_3)$。高斯定理对每个 $Q$ 给出三元组；余项 $r$ 可取 $m - 2$ 个相邻值，故每个三元组覆盖一段区间。置换三元组只改变中间项；又因 $T_0 = T_1 = 0$，把输入 0 换成 1 恰使和增加 1 而不改变 $Q$。关键在于证明相邻层 $Q$ 与 $Q + 1$ 的区间相接。三元组极不平衡时区间可能不相接；模 3 的论证表明，对每个 $Q \ge 4$ 都存在足够平衡的三元组，由此得到 $n \le m(m+2)$。直至 $m(m+3)$ 的其余各层逐一处理，较小的 $m$ 另行检验；$m = T_a$ 时仍漏掉一个数，由上式直接表示。
+**简体中文。** 记 $Q = T_{x_1} + T_{x_2} + T_{x_3}$，则三项之和为 $(m-1)Q + (T_{x_2} + 2T_{x_3}) + (x_1 + x_2 + x_3)$。高斯定理对每个 $Q$ 给出三元组；余项 $r$ 可取 $m - 2$ 个相邻值，故每个三元组覆盖一段区间。置换三元组只改变中间项；又因 $T_0 = T_1 = 0$，把输入 0 换成 1 恰使和增加 1 而不改变 $Q$。关键在于证明相邻层 $Q$ 与 $Q + 1$ 的区间相接。三元组极不平衡时区间可能不相接；模 3 的论证表明，对每个 $Q \ge 4$ 都存在足够平衡的三元组，由此得到 $n \le m(m+2)$。直至 $m(m+3)$ 的其余各层逐一处理，较小的 $m$ 另行检验； $m = T_a$ 时仍漏掉一个数，由上式直接表示。
 
 ## 7. Conjecture 1 / 猜想 1
 
@@ -356,7 +356,7 @@ The condition in Theorem F (i) depends only on $n$ modulo $20016815 = 5 \cdot 7 
 
 **Conjecture 5.** The conjecture is false at $m = 33$, as shown in PR `#15250` [4]. This does not affect Theorem D, which concerns $m = 4$ and $m = 5$ on single progressions. For $m = 3$, Conjecture 5 for a given $n$ is the same as Conjecture 1, so Theorem F applies to it. The files also contain further identities of the kind in Table 5, for $m = 7$ and for the values $m = 2w^2 + v^2$ with $2w^2 - v^2 = \pm 1$. They are not used in the main results.
 
-**简体中文。** 猜想 3：对 $1 \le k \le 100$ 给出使 $a(n) = k$ 的显式 $n$，最大为 14696；为避免直接计算三重和，我们为每对 $(y, z)$ 提供经检验的平方根。$a$ 的无界性由鸽巢原理得出。猜想 5：该猜想在 $m = 33$ 时不成立（PR `#15250` [4]），但不影响定理 D，后者只涉及 $m = 4$、$m = 5$ 的单个等差数列。$m = 3$ 时，对给定的 $n$，猜想 5 与猜想 1 相同，故定理 F 适用。
+**简体中文。** 猜想 3：对 $1 \le k \le 100$ 给出使 $a(n) = k$ 的显式 $n$，最大为 14696；为避免直接计算三重和，我们为每对 $(y, z)$ 提供经检验的平方根。 $a$ 的无界性由鸽巢原理得出。猜想 5：该猜想在 $m = 33$ 时不成立（PR `#15250` [4]），但不影响定理 D，后者只涉及 $m = 4$、 $m = 5$ 的单个等差数列。 $m = 3$ 时，对给定的 $n$，猜想 5 与猜想 1 相同，故定理 F 适用。
 
 ## 9. Making computations small enough for the kernel / 适合内核的计算
 
@@ -396,7 +396,7 @@ The proofs were developed with assistance from **Gemini** and **Google Antigravi
 
 **Open problems.** Conjecture 1 remains open when $6n+1$ is a square modulo 35 and modulo 13 and has no square divisor greater than 1. By Theorem B, it is all that is left of Conjecture 2. Conjecture 4 is open above the ranges in Table 2. For Conjecture 5, the question is now for which $m$ it holds.
 
-**简体中文。** 孙智伟 [2] 证明了允许 $y$、$z$ 取负整数时的表示定理，猜想 1 则要求自然数。`open-math-agents` 项目 [4] 已在 Lean 4 中形式化 $m \ge 4$ 的猜想 2、猜想 5 的反例、猜想 1 的部分结果以及猜想 4 的一个二次范围；据其说明，猜想 1 已对一切 $n \le 10^9$ 得到验证。三平方和定理与多边形数定理此前已在 Isabelle/HOL [12] 与 Lean 4 [13, 14] 中形式化；$X^2 + 2Y^2 + 3Z^2$ 的完整刻画见 Kitamura [16] 与 Kominers [17]；PR `#342411` 与 `#334339` [15] 证明了包括本文两个型在内的 95 个对角型的正则性。本文关于这两个型的定理仅覆盖所需的同余类。未解问题：$6n+1$ 模 35 与模 13 均为平方且无平方因子时的猜想 1（由定理 B，这也是猜想 2 仅剩的部分）；超出表 2 所列范围的猜想 4；以及猜想 5 究竟对哪些 $m$ 成立。
+**简体中文。** 孙智伟 [2] 证明了允许 $y$、 $z$ 取负整数时的表示定理，猜想 1 则要求自然数。`open-math-agents` 项目 [4] 已在 Lean 4 中形式化 $m \ge 4$ 的猜想 2、猜想 5 的反例、猜想 1 的部分结果以及猜想 4 的一个二次范围；据其说明，猜想 1 已对一切 $n \le 10^9$ 得到验证。三平方和定理与多边形数定理此前已在 Isabelle/HOL [12] 与 Lean 4 [13, 14] 中形式化； $X^2 + 2Y^2 + 3Z^2$ 的完整刻画见 Kitamura [16] 与 Kominers [17]；PR `#342411` 与 `#334339` [15] 证明了包括本文两个型在内的 95 个对角型的正则性。本文关于这两个型的定理仅覆盖所需的同余类。未解问题： $6n+1$ 模 35 与模 13 均为平方且无平方因子时的猜想 1（由定理 B，这也是猜想 2 仅剩的部分）；超出表 2 所列范围的猜想 4；以及猜想 5 究竟对哪些 $m$ 成立。
 
 ## 12. Status of this version / 版本状态
 
@@ -412,8 +412,8 @@ This is the archival description of version 10.1. The text was reorganized on Ja
 2. Z.-W. Sun, *On universal sums of polygonal numbers*, Sci. China Math. **58** (2015), 1367–1396; arXiv:0905.0635 (2009). <https://arxiv.org/abs/0905.0635>
 3. Google DeepMind, *formal-conjectures*, file `FormalConjectures/OEIS/160324.lean`, commit `685248b9d6c7d694d8f07fa39723ebd7d4c32768`. Pull request `#10965` on Conjecture 5 was approved on Dec 23, 2026, and had not been merged on Jan 1, 2027. <https://github.com/google-deepmind/formal-conjectures>
 4. `lefttosolve2/open-math-agents`, Lean 4 proofs for OEIS A160324. Conjecture 2: PRs `#16279`, `#27384` (Nov 28, 2026), `#95512` (Nov 30), `#110140`, `#110705`, `#239245` (Dec 10). Conjecture 5: PR `#15250` (Nov 28). Conjecture 1: PRs `#288559` (Dec 15) and `#409735` (Dec 30). Conjecture 4: PR `#292832` (Dec 31). <https://github.com/lefttosolve2/open-math-agents>
-5. Y. Yu, *Sun's Polygonal Number Conjecture Holds for All $m \ge 22$*, Zenodo (Dec 3, 2026). <https://doi.org/10.5281/zenodo.24769126>
-6. Y. Yu, *Sun's Polygonal Number Conjecture Holds for $m \ge 3$ and $0 \le n \le \max\lbrace m(m+1), cm^{2+\eta}\rbrace$*, Zenodo (Dec 3, 2026). <https://doi.org/10.5281/zenodo.24803509>
+5. Y. Yu, *Sun's Polygonal Number Conjecture Holds for All* $m \ge 22$, Zenodo (Dec 3, 2026). <https://doi.org/10.5281/zenodo.24769126>
+6. Y. Yu, *Sun's Polygonal Number Conjecture Holds for* $m \ge 3$ *and* $0 \le n \le \max\lbrace m(m+1), cm^{2+\eta}\rbrace$, Zenodo (Dec 3, 2026). <https://doi.org/10.5281/zenodo.24803509>
 7. `Ranbaixin/a160324-square-divisors`, Lean proofs for square divisors (Dec 2026). <https://github.com/Ranbaixin/a160324-square-divisors>
 8. The mathlib Community, *Mathlib4* (`v4.36.0`). <https://github.com/leanprover-community/mathlib4>
 9. N. C. Ankeny, *Sums of three squares*, Proc. Amer. Math. Soc. **8** (1957), 316–319.
